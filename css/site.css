@@ -1,0 +1,550 @@
+@font-face{font-family:Sarabun;src:url(../fonts/Sarabun-Regular.woff2?v=66a145d5) format('woff2');font-weight:100 499;font-display:swap}
+@font-face{font-family:Sarabun;src:url(../fonts/Sarabun-SemiBold.woff2?v=3fa67d90) format('woff2');font-weight:500 649;font-display:swap}
+@font-face{font-family:Sarabun;src:url(../fonts/Sarabun-Bold.woff2?v=6c1e3fc9) format('woff2');font-weight:650 900;font-display:swap}
+/* KruSiri v6 · ธีมตำราเวทมนตร์ ขรึม ลึกลับ ไม่น่ารัก (ครูสั่ง 11 ธ.ค. 69: แนว Harry Potter แบบผู้หญิง › "เอาเป็นแบบสมุดเวทย์ ลึกลับ" › "มันน่ารักเกิน")
+   ดำ เบอร์กันดี ม่วงพลัมเข้ม ทองเก่า กระดาษเก่า · ตัวพิมพ์ใหญ่เว้นช่องไฟ มุมเหลี่ยม เส้นทองบาง · ไม่มีมาสคอต ไม่มีสีพาสเทล
+   ธีมของเราเอง ไม่ใช้ชื่อ ตัวละคร หรือตราของ Harry Potter
+   เว็บภาษาอังกฤษทั้งหมด ฟอนต์ Sarabun อย่างเดียว (อยู่ในกฎ Mali/Sarabun เท่านั้น · Mali ดูน่ารักเกินสำหรับธีมนี้) ฝากในเว็บเอง · @font-face สร้างโดย build.py
+   body.dark = หน้าแรก + หน้าเกม (พื้นมืด) · body.paper = หน้าชั้น/หน่วย (พื้นกระดาษเก่า) · หน้าชั้น/หน่วยอยู่ใน pages.css */
+
+:root{
+  --ink:#241420; --text:#3d2f38; --muted:#66555f; --soft:#84747c;
+  --pink:#8f2450; --violet:#4f2f8f;
+  --gold:#d8b76a; --gold2:#b08d3f; --goldhi:#f6e6b4; --rose:#c98aa6;
+  --paper:#f1e6c8; --paper2:#e3d2a4; --pline:#a98a4e; --cream:#f1e6c8; --line:#cdb682;
+  --n0:#08060c; --n1:#110b18; --n2:#1c1226; --wine:#4a1526; --wine2:#2a0c17;
+  --plan:#3a3aa8; --plan-bg:#e2dff2;
+  --media:#8f2450; --media-bg:#f0dbe2;
+  --sheet:#0d5f48; --sheet-bg:#d6e6d8;
+  --glass:rgba(255,250,236,.86); --glass-line:rgba(169,138,78,.42);
+  --r:6px;
+  --sh:0 1px 2px rgba(50,30,10,.1),0 10px 26px rgba(60,40,20,.18);
+  --pad:clamp(16px,3vw,44px); --max:1440px;
+  --hfont:Sarabun,system-ui,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:clamp(15px,calc(.4vw + 10.5px),19px);-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--n0)}
+body{position:relative;margin:0;min-height:100vh;font-family:Sarabun,system-ui,'Segoe UI',sans-serif;color:var(--text);line-height:1.55;overflow-x:clip}
+body.paper{background:
+    radial-gradient(50vmax 40vmax at 100% 0%,rgba(255,255,255,.4),rgba(255,255,255,0) 60%),
+    radial-gradient(60vmax 50vmax at 0% 100%,rgba(140,96,40,.22),rgba(140,96,40,0) 65%),
+    linear-gradient(180deg,#f2e8cd 0%,#e8d9b2 100%)}
+body.dark{color:#e4dccf;background:
+    radial-gradient(60vmax 44vmax at 86% 0%,rgba(92,26,52,.5),rgba(92,26,52,0) 66%),
+    radial-gradient(54vmax 44vmax at 0% 46%,rgba(46,28,84,.42),rgba(46,28,84,0) 66%),
+    radial-gradient(60vmax 44vmax at 60% 100%,rgba(150,104,40,.12),rgba(150,104,40,0) 66%),
+    linear-gradient(180deg,var(--n0) 0%,var(--n1) 46%,#0c0812 100%)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:none;box-shadow:0 0 0 3px #110b18,0 0 0 6px var(--gold)!important}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+.glass{background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--sh)}
+
+/* ---------- แถบบนทุกหน้า: ตราอยู่กลาง เมนูแยกซ้ายขวา มีเส้นทองวิ่งออกสองข้าง ---------- */
+.night{position:relative;color:#fff;background:linear-gradient(180deg,#08060c,#150d1d)}
+.night::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(216,183,106,0),var(--gold) 20%,var(--gold) 80%,rgba(216,183,106,0))}
+.night:not(.has-hero)+main{padding-top:14px}
+.top{position:relative;z-index:3;padding-top:10px;padding-bottom:10px}
+.mainnav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(8px,1.8vw,28px)}
+.nav{display:flex;align-items:center;gap:clamp(2px,1vw,16px);min-width:0}
+.nav-l{justify-content:flex-end}
+.nav-l::before,.nav-r::after{content:"";flex:1;min-width:10px;height:1px;background:linear-gradient(90deg,rgba(216,183,106,0),var(--gold))}
+.nav-r::after{background:linear-gradient(90deg,var(--gold),rgba(216,183,106,0))}
+.nav a,.fs-btn{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;border:0;background:none;
+  font:700 .8rem/1.2 Sarabun,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e6d9b8;cursor:pointer;transition:color .2s,text-shadow .2s}
+.nav a::after,.fs-btn::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .28s}
+.nav a.on{color:var(--goldhi);text-shadow:0 0 16px rgba(216,183,106,.75)}
+.nav a.on::after{transform:scaleX(1)}
+.fs-btn{flex:none;color:#b9ad92;font-size:.7rem}
+@media (hover:hover){
+  .nav a:hover,.fs-btn:hover{color:var(--goldhi);text-shadow:0 0 16px rgba(216,183,106,.75)}
+  .nav a:hover::after,.fs-btn:hover::after{transform:scaleX(1)}
+}
+.brand{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 6px}
+.brand::before{content:"";position:absolute;left:50%;top:0;width:96px;height:96px;margin-left:-48px;margin-top:-14px;border-radius:50%;background:radial-gradient(closest-side,rgba(232,176,92,.34),rgba(232,176,92,0));animation:flicker 5s ease-in-out infinite;pointer-events:none}
+.brand .crest{position:relative;width:66px;height:66px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.7));transition:transform .4s}
+.mono{position:relative;display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;border:1px solid var(--gold);box-shadow:0 0 0 3px #08060c,0 0 0 4px rgba(216,183,106,.5),0 0 24px rgba(216,183,106,.3);
+  background:radial-gradient(circle at 50% 30%,#4a1526,#150910);color:var(--goldhi);font-weight:700;font-size:1.5rem;line-height:1;transition:transform .4s}
+.brand-name{position:relative;font-weight:700;font-size:.66rem;line-height:1.4;letter-spacing:.38em;text-indent:.38em;text-transform:uppercase;color:var(--goldhi)}
+@media (hover:hover){ .brand:hover .crest,.brand:hover .mono{transform:rotate(-8deg) scale(1.08)} }
+
+/* ---------- หน้าแรก: ฉากเต็มจอ (ห้องสมุดปราสาทยามค่ำ) ซ้อนหลายชั้น ขยับตามเมาส์ ----------
+   ชั้นจากหลังไปหน้า: ภาพห้องสมุด (bg_library) › ลำแสงจันทร์ › เทียนลอย (fx_candle) › หมอก › ข้อความ › ตำราเวทมีลำแสงพุ่งขึ้น (hero_grimoire)
+   ยังไม่มีภาพ = ใช้สีไล่ ลำแสง หมอก และแสงเรืองแทน */
+.night.has-hero{overflow:hidden;isolation:isolate;background:
+    radial-gradient(70% 60% at 50% 0%,rgba(92,110,190,.36),rgba(92,110,190,0) 70%),
+    radial-gradient(60% 50% at 50% 100%,rgba(190,120,60,.26),rgba(190,120,60,0) 70%),
+    linear-gradient(180deg,#0a0813 0%,#1a0d1f 55%,#0c0812 100%)}
+.night.has-hero::after{height:2px;z-index:3}
+.stage{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.st-bg{position:absolute;left:-4%;top:-4%;width:108%;height:108%;max-width:none;object-fit:cover;object-position:50% 28%;translate:calc(var(--px,0) * -16px) calc(var(--py,0) * -10px);animation:breathe 36s ease-in-out infinite alternate}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 56% at 50% 46%,rgba(7,5,11,.5),rgba(7,5,11,.2) 60%,rgba(7,5,11,.72) 100%),linear-gradient(180deg,rgba(7,5,11,.78),rgba(7,5,11,0) 22%,rgba(7,5,11,0) 66%,#0b0711 100%)}
+.st-rays{position:absolute;left:50%;top:-14%;width:150vmax;height:150vmax;margin-left:-75vmax;transform-origin:50% 0;mix-blend-mode:screen;
+  background:conic-gradient(from 138deg at 50% 0,rgba(180,198,255,0) 0deg,rgba(180,198,255,.13) 5deg,rgba(180,198,255,0) 11deg,rgba(180,198,255,.07) 19deg,rgba(180,198,255,0) 26deg,rgba(180,198,255,.15) 37deg,rgba(180,198,255,0) 47deg,rgba(180,198,255,.08) 56deg,rgba(180,198,255,0) 63deg,rgba(180,198,255,.12) 74deg,rgba(180,198,255,0) 84deg,rgba(180,198,255,0) 360deg);
+  -webkit-mask-image:radial-gradient(closest-side at 50% 0,#000 10%,transparent 62%);mask-image:radial-gradient(closest-side at 50% 0,#000 10%,transparent 62%);animation:sway 16s ease-in-out infinite alternate}
+.st-fog{position:absolute;left:-30%;right:-30%;bottom:-8%;height:46%;z-index:2;
+  background:radial-gradient(34% 56% at 26% 72%,rgba(196,184,226,.2),rgba(196,184,226,0) 70%),radial-gradient(30% 48% at 62% 84%,rgba(222,188,204,.15),rgba(222,188,204,0) 70%),radial-gradient(26% 44% at 86% 66%,rgba(196,184,226,.13),rgba(196,184,226,0) 70%);animation:fog 30s ease-in-out infinite alternate}
+.st-fog,.st-fog.f2{-webkit-mask-image:linear-gradient(180deg,transparent,#000 34%,#000 62%,transparent);mask-image:linear-gradient(180deg,transparent,#000 34%,#000 62%,transparent)}
+.st-fog.f2{bottom:2%;height:38%;opacity:.7;animation-duration:44s;animation-direction:alternate-reverse}
+/* เทียนลอย: ตำแหน่งและขนาดมาจาก build.py */
+.fc{position:absolute;left:var(--x);top:var(--y);width:var(--w);z-index:1;translate:calc(var(--px,0) * var(--z) * 1px) calc(var(--py,0) * var(--z) * .6px);filter:blur(var(--b,0px))}
+.fc::before{content:"";position:absolute;left:-90%;right:-90%;top:-70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,200,120,.5),rgba(255,200,120,0));animation:flicker 2.6s ease-in-out var(--t) infinite}
+.fc img{position:relative;width:100%;height:auto;animation:bob var(--d) ease-in-out var(--t) infinite alternate}
+.hero{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(min(94vh,880px) - 96px);padding-top:clamp(18px,3vw,40px);padding-bottom:0;text-align:center}
+.hero>*{position:relative;z-index:2}
+.eyebrow{display:inline-block;padding:3px 14px;border-radius:2px;border:1px solid var(--gold2);background:#1f0b13;color:var(--goldhi);font-family:Sarabun,sans-serif;font-weight:600;font-size:.72rem;line-height:1.7;letter-spacing:.2em;text-transform:uppercase}
+.hero .eyebrow{margin:0;border:0;background:none;padding:0;font-size:.78rem;letter-spacing:.32em;color:#d8c592;text-shadow:0 2px 10px #000}
+.hero h1{margin:clamp(12px,1.8vw,22px) 0 0;font-weight:700;text-transform:uppercase}
+.hero h1 small{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,24px);font-weight:600;font-size:clamp(.8rem,.6rem + 1vw,1.35rem);line-height:1.4;letter-spacing:.5em;text-indent:.5em;color:#efe6d2;text-shadow:0 2px 12px #000}
+.hero h1 small::before,.hero h1 small::after{content:"";width:clamp(24px,7vw,110px);height:1px;background:linear-gradient(90deg,rgba(216,183,106,0),var(--gold))}
+.hero h1 small::after{background:linear-gradient(90deg,var(--gold),rgba(216,183,106,0))}
+.h1-big{display:block;margin-top:.12em;font-size:clamp(2.1rem,8.6vw,6.2rem);line-height:1.04;letter-spacing:.05em;filter:drop-shadow(0 4px 18px rgba(0,0,0,.85)) drop-shadow(0 0 34px rgba(232,176,92,.35))}
+.h1-big .w{display:inline-block;white-space:nowrap;margin:0 .16em}
+.h1-big i{display:inline-block;font-style:normal;background:linear-gradient(180deg,#fff8dc 6%,var(--goldhi) 26%,var(--gold) 54%,#9a7024 96%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:letter .8s cubic-bezier(.2,.8,.2,1) calc(var(--n) * 50ms + .15s) backwards,glint 7s ease-in-out calc(var(--n) * 110ms + 2.4s) infinite}
+.lead{margin:clamp(12px,1.6vw,20px) auto 0;max-width:34em;color:#ded4cf;font-size:1.08rem;letter-spacing:.02em;text-wrap:balance;text-shadow:0 2px 12px #000;animation:rise .6s ease-out .8s backwards}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin-top:clamp(16px,2.2vw,28px);animation:rise .6s ease-out 1s backwards}
+.cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 30px;border-radius:3px;font-weight:700;font-size:.9rem;line-height:1.2;letter-spacing:.2em;text-transform:uppercase;transition:transform .15s,box-shadow .15s,background-color .15s}
+.cta.main{background:linear-gradient(180deg,var(--goldhi),var(--gold) 52%,#b08d3f);color:#1b0e14;box-shadow:0 0 30px rgba(216,183,106,.4),inset 0 -2px 0 rgba(90,60,10,.4);animation:pulse 3.2s ease-in-out infinite}
+.cta.main::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0));transform:skewX(-18deg);animation:swipe 4.5s ease-in-out 2s infinite}
+.cta.alt{border:1px solid var(--gold);background:rgba(8,5,12,.55);color:var(--goldhi);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+/* แท่นตำราเวท: ลำแสงพุ่งขึ้นหลังชื่อ */
+.altar{z-index:1!important;width:min(74vw,clamp(240px,30vw,440px));margin-top:clamp(6px,1.4vw,18px);animation:rise 1s ease-out .2s backwards}
+.altar.no-book{width:min(90vw,560px);height:clamp(70px,9vw,120px)}
+.beam{position:absolute;left:50%;bottom:44%;width:340%;height:420%;margin-left:-170%;transform-origin:50% 100%;mix-blend-mode:screen;pointer-events:none;
+  background:conic-gradient(from -20deg at 50% 100%,rgba(255,216,140,0) 0deg,rgba(255,216,140,.2) 9deg,rgba(255,226,160,.6) 20deg,rgba(255,216,140,.2) 31deg,rgba(255,216,140,0) 40deg,rgba(255,216,140,0) 360deg);
+  -webkit-mask-image:radial-gradient(ellipse 50% 100% at 50% 100%,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%);mask-image:radial-gradient(ellipse 50% 100% at 50% 100%,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%);
+  filter:blur(10px);animation:beam 5s ease-in-out infinite}
+.altar.no-book{margin-top:0}
+.altar.no-book .beam{bottom:6%;width:200%;margin-left:-100%;height:640%}
+.halo{position:absolute;left:-30%;right:-30%;bottom:-22%;height:90%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,130,.5),rgba(232,120,170,.16) 56%,rgba(232,120,170,0));animation:flicker 4s ease-in-out infinite;pointer-events:none}
+.altar .book{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 22px 26px rgba(0,0,0,.8));animation:float 7s ease-in-out infinite}
+@keyframes letter{0%{opacity:0;transform:translateY(.3em) scale(1.25);filter:blur(10px) brightness(3)}60%{opacity:1;filter:blur(0) brightness(2.2)}100%{filter:none}}
+@keyframes glint{0%,86%,100%{filter:none}93%{filter:brightness(1.9) drop-shadow(0 0 10px rgba(255,236,170,.9))}}
+@keyframes pulse{50%{box-shadow:0 0 52px rgba(216,183,106,.7),inset 0 -2px 0 rgba(90,60,10,.4)}}
+@keyframes swipe{0%,60%{left:-60%}100%{left:140%}}
+@keyframes beam{0%,100%{opacity:.82;transform:scaleX(1)}50%{opacity:1;transform:scaleX(1.12)}}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes fog{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
+@keyframes bob{from{transform:translateY(-7px) rotate(-1.5deg)}to{transform:translateY(8px) rotate(1.5deg)}}
+@keyframes breathe{from{scale:1}to{scale:1.07}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes flicker{0%,100%{opacity:1}42%{opacity:.72}58%{opacity:.9}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (hover:hover){
+  .cta:hover{transform:translateY(-2px)}
+  .cta.alt:hover{background:rgba(216,183,106,.2)}
+}
+
+/* ---------- หัวข้อส่วน ---------- */
+.sec{padding-top:clamp(28px,3.2vw,50px)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:18px}
+.sec-head h2{margin:0;font-weight:700;font-size:clamp(1.1rem,.9rem + .6vw,1.5rem);line-height:1.3;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.sec-head h2::after{content:"";display:block;width:64px;height:1px;margin-top:8px;background:var(--gold2)}
+.sec-head p{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+.dark .sec-head h2{color:var(--goldhi)}
+.dark .sec-head h2::after{background:var(--gold)}
+.dark .sec-head p{color:#b9adb6}
+.sec-more{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 20px;border-radius:3px;border:1px solid var(--gold);color:var(--goldhi);font-weight:700;font-size:.8rem;line-height:1.2;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;transition:background-color .15s}
+@media (hover:hover){ .sec-more:hover{background:rgba(216,183,106,.16)} }
+
+/* ---------- ตู้ตำรา (ครูสั่ง 11 ธ.ค. 69: "ทำแบบ ชั้นวางตำรา ใส่ลูกเล่นให้มากกว่านี้") ----------
+   .case = ตู้ไม้ (เสาซ้ายขวา + คิ้วบน) · .shelf = ช่องชั้น 1 ช่อง มีแผ่นไม้ใต้ช่อง · .bk = สันตำรา 1 เล่ม = ห้องเรียน 1 ห้อง
+   เนื้อไม้เป็นสีไล่ของ CSS ถ้ามีภาพ assets/art/site/tex_wood.png จะใช้ภาพแทน (.has-wood) */
+.case{--post:clamp(10px,1.3vw,20px);--pk:clamp(14px,1.5vw,22px);position:relative;padding:0 var(--post) var(--post);border-radius:4px;
+  background:linear-gradient(180deg,#0d0709,#070405);box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(216,183,106,.22)}
+.case::before,.case::after{content:"";position:absolute;top:0;bottom:0;width:var(--post);z-index:1;
+  background-color:#2b1911;background-image:linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,214,160,.12) 45%,rgba(0,0,0,.55))}
+.case::before{left:0;border-radius:4px 0 0 4px}
+.case::after{right:0;border-radius:0 4px 4px 0}
+.case-top{position:relative;z-index:2;display:block;height:clamp(16px,1.8vw,26px);margin:0 calc(var(--post) * -1);border-radius:4px 4px 0 0;border-bottom:1px solid var(--gold2);
+  background-color:#2b1911;background-image:linear-gradient(180deg,rgba(255,214,160,.2),rgba(0,0,0,0) 40%,rgba(0,0,0,.5));box-shadow:0 8px 16px rgba(0,0,0,.6)}
+.shelves{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.shelf{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,.6vw,9px);height:clamp(270px,30vw,410px);margin-bottom:var(--pk);padding:clamp(22px,2.4vw,34px) clamp(8px,1.6vw,26px) 0;
+  background:radial-gradient(70% 80% at 50% 100%,rgba(236,164,84,.2),rgba(236,164,84,0) 72%),linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.1))}
+.shelf.s-open{animation:candle 5s ease-in-out infinite}
+/* แผ่นไม้ใต้ช่อง */
+.shelf::after,.game::after,.gfill::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--pk);border-top:1px solid rgba(255,214,160,.4);
+  background-color:#2b1911;background-image:linear-gradient(180deg,rgba(255,214,160,.16),rgba(0,0,0,0) 30%,rgba(0,0,0,.5));box-shadow:0 12px 18px rgba(0,0,0,.65)}
+.has-wood .case::before,.has-wood .case::after{background-image:linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,214,160,.1) 45%,rgba(0,0,0,.55)),url(../img/wood.webp);background-size:auto,360px}
+.has-wood .case-top{background-image:linear-gradient(180deg,rgba(255,214,160,.2),rgba(0,0,0,0) 40%,rgba(0,0,0,.5)),url(../img/wood.webp);background-size:auto,360px}
+.has-wood .shelf::after,.has-wood .game::after,.has-wood .gfill::after{background-image:linear-gradient(180deg,rgba(255,214,160,.16),rgba(0,0,0,0) 30%,rgba(0,0,0,.5)),url(../img/wood.webp);background-size:auto,360px}
+.shelf-tag{position:absolute;left:0;right:0;top:8px;text-align:center;font-size:.62rem;font-weight:600;line-height:1.5;letter-spacing:.24em;text-transform:uppercase;color:#a8996f}
+
+/* สันตำรา */
+.bk{--h:100%;--l1:#4a1a22;--l2:#230a10;position:relative;flex:1 1 0;min-width:0;max-width:172px;height:var(--h);display:flex;flex-direction:column;align-items:center;margin:0;padding:12px 6px 12px;
+  border:0;border-radius:5px 5px 1px 1px;font:inherit;color:#e4dccf;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(255,255,255,.1) 15%,rgba(255,255,255,0) 36%,rgba(0,0,0,.14) 72%,rgba(0,0,0,.62)),linear-gradient(180deg,var(--l1),var(--l2));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.16),3px 0 10px rgba(0,0,0,.5);transform-origin:50% 100%;
+  transition:transform .28s cubic-bezier(.3,1.5,.5,1),box-shadow .28s,filter .28s;animation:shelve .7s cubic-bezier(.2,.9,.3,1.15) backwards;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
+.bk::before,.bk::after{content:"";position:absolute;left:0;right:0;height:8px;border-top:2px solid var(--gold2);border-bottom:1px solid var(--gold2);opacity:.9;pointer-events:none}
+.bk::before{top:44px}
+.bk::after{bottom:58px}
+.bk:nth-child(1){--h:100%}.bk:nth-child(2){--h:92%;flex-grow:.94}.bk:nth-child(3){--h:97%}.bk:nth-child(4){--h:89%;flex-grow:.92}.bk:nth-child(5){--h:95%}
+.bk-no{display:block;height:26px;font-size:.78rem;font-weight:700;line-height:26px;letter-spacing:.14em;color:var(--gold)}
+.bk-mid{display:flex;flex-direction:column;align-items:center;gap:8px;margin:auto 0;padding:0 2px;max-width:100%}
+.bk-name{font-weight:700;font-size:clamp(1.25rem,.6rem + 2vw,2.7rem);line-height:1.05;letter-spacing:.04em;
+  background:linear-gradient(180deg,var(--goldhi) 10%,var(--gold) 50%,#a37a2c 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bk-full{font-size:.68rem;font-weight:600;line-height:1.5;letter-spacing:.2em;text-transform:uppercase;color:#e4dccf}
+.bk-info{font-size:.76rem;line-height:1.4;color:#b9adb6;text-wrap:balance}
+.bk-foot{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--goldhi)}
+/* เล่มที่ยังไม่เปิด: บาง ซีด เอนพิงกัน แตะแล้วสั่น */
+.shelf.s-soon{justify-content:flex-start;padding-left:clamp(12px,1.6vw,24px);padding-right:clamp(12px,1.6vw,24px);border-left:1px solid rgba(0,0,0,.8)}
+.bk.sealed{--l1:#3b3236;--l2:#1a1518;flex:0 0 clamp(40px,4.4vw,60px);height:var(--h);padding:10px 2px;filter:saturate(.55) brightness(.82);cursor:help}
+.bk.sealed:nth-child(2){--h:74%}.bk.sealed:nth-child(3){--h:66%}.bk.sealed:nth-child(4){--h:78%}.bk.sealed:nth-child(5){--h:70%;transform:rotate(-8deg);transform-origin:100% 100%;margin-left:12px}
+.bk.sealed::before{top:34px}
+.bk.sealed::after{bottom:16px}
+.bk.sealed .bk-name{margin-top:2px;font-size:.92rem;letter-spacing:.02em;background:none;color:#cdb98a}
+.bk.sealed .bk-full{margin:auto 0;writing-mode:vertical-rl;font-size:.6rem;letter-spacing:.3em;color:#9d919c}
+.bk.rattle{animation:rattle .5s}
+.orn-pic{position:relative;flex:none;align-self:flex-end;width:clamp(64px,7vw,104px);margin-left:6px}
+.orn-pic img{position:relative;width:100%;height:auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.6))}
+.orn-pic.o-candle::before{content:"";position:absolute;left:-60%;right:-60%;top:-50%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,110,.42),rgba(255,196,110,0));animation:flicker 2.4s ease-in-out infinite}
+/* ป้ายทองเหลืองใต้ชั้น: บอกชื่อเล่มที่ชี้อยู่ */
+.plate{position:relative;z-index:2;width:max-content;max-width:100%;min-height:40px;margin:14px auto 0;padding:9px 26px;border-radius:2px;border:1px solid var(--gold2);
+  background:linear-gradient(180deg,#40300f,#211705);box-shadow:inset 0 1px 0 rgba(255,236,170,.3),0 6px 14px rgba(0,0,0,.6);
+  font-size:.74rem;font-weight:700;line-height:1.6;letter-spacing:.16em;text-transform:uppercase;text-align:center;color:#e9d9a6;transition:color .2s,box-shadow .2s}
+.plate.lit{color:#fff6d2;box-shadow:inset 0 1px 0 rgba(255,236,170,.3),0 0 26px rgba(216,183,106,.45)}
+@media (hover:hover){
+  a.bk:hover,a.bk:focus-visible{z-index:3;transform:translateY(-26px) rotate(-1.5deg);box-shadow:inset 0 2px 0 rgba(255,255,255,.16),0 0 0 1px var(--gold),0 26px 34px rgba(0,0,0,.7),0 0 54px rgba(216,183,106,.4)}
+  .shelf:has(a.bk:hover) a.bk:not(:hover){filter:brightness(.62)}
+  .bk.sealed:hover{filter:saturate(.7) brightness(1)}
+}
+a.bk:active{transform:translateY(-34px) rotate(-1.5deg)}
+@keyframes shelve{from{opacity:0;transform:translateY(-46px) rotate(4deg)}}
+@keyframes rattle{20%{transform:translateX(-3px) rotate(-3deg)}40%{transform:translateX(3px) rotate(3deg)}60%{transform:translateX(-2px) rotate(-2deg)}80%{transform:translateX(2px) rotate(1deg)}}
+@keyframes candle{0%,100%{filter:brightness(1)}37%{filter:brightness(.93)}44%{filter:brightness(1.04)}71%{filter:brightness(.96)}}
+
+/* ---------- ลูกเล่นทั้งหน้า ---------- */
+/* ดาวระยิบหลังเนื้อหา (หน้ามืด) */
+body.dark::before,body.dark::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-repeat:repeat;
+  background-image:radial-gradient(1.2px 1.2px at 12% 18%,rgba(255,240,200,.9),transparent 100%),radial-gradient(1px 1px at 64% 9%,rgba(255,240,200,.75),transparent 100%),radial-gradient(1.4px 1.4px at 83% 52%,rgba(255,225,235,.8),transparent 100%),radial-gradient(1px 1px at 36% 71%,rgba(255,240,200,.7),transparent 100%),radial-gradient(1.2px 1.2px at 7% 88%,rgba(230,220,255,.8),transparent 100%);
+  background-size:420px 380px;animation:twinkle 6s ease-in-out infinite}
+body.dark::after{background-size:310px 290px;background-position:140px 90px;animation-duration:9s;animation-delay:-4s}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:.9}}
+/* ชั้นลูกเล่น: ไม่รับการแตะ */
+.fx{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none}
+.mote{position:absolute;left:var(--x);bottom:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#ffe6a8;box-shadow:0 0 8px 2px rgba(255,214,130,.55);opacity:0;animation:mote var(--d) linear var(--t) infinite}
+@keyframes mote{0%{opacity:0;transform:translate(0,0)}12%{opacity:.75}55%{opacity:.5}100%{opacity:0;transform:translate(var(--w),-104vh)}}
+.lantern{position:absolute;left:-300px;top:-300px;width:600px;height:600px;border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(255,206,140,.14),rgba(255,206,140,0));mix-blend-mode:screen;transition:opacity .6s}
+.spark{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff1c4;box-shadow:0 0 8px 2px rgba(255,205,110,.8);animation:spark .65s ease-out forwards}
+@keyframes spark{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+/* เปลี่ยนหน้าแบบจางเข้าออก (เบราว์เซอร์ที่รองรับ) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .22s ease both}
+::view-transition-new(root){animation:vt-in .34s ease both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
+
+/* สีหนังปกต่อชั้น (--l1/--l2) และสีหัวข้อบนกระดาษ (--acc) · ป้ายสถานะ */
+.c-p4{--l1:#4c1a20;--l2:#230a0f;--acc:#6e1f1c}
+.c-p5{--l1:#18284e;--l2:#0a1124;--acc:#1c3a80}
+.c-m1{--l1:#33194e;--l2:#150a24;--acc:#48267f}
+.c-m2{--l1:#143a2f;--l2:#081a15;--acc:#0e5440}
+.c-m3{--l1:#4a1838;--l2:#200a18;--acc:#7d1d4a}
+.gstate{display:inline-flex;align-items:center;gap:6px;font-size:.68rem;font-weight:600;line-height:1.5;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.gstate::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.gstate.on{color:#9fd3a4}
+.gstate.prep{color:#d9b56a}
+
+/* ---------- ส่วนที่ใช้ร่วมกับหน้าชั้น: ปุ่มหมวด ---------- */
+.glinks{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding:4px 12px 12px}
+.chip{display:flex;align-items:center;gap:8px;min-height:42px;padding:5px 12px;border-radius:3px;border:1px solid var(--line);border-left:3px solid currentColor;background:rgba(255,253,244,.7);font-weight:700;font-size:.86rem;line-height:1.2;transition:filter .15s,transform .15s,box-shadow .15s}
+.chip img,.tab img{display:none}
+.chip .go{margin-left:auto;font-size:1.2em;line-height:1;opacity:.55}
+.k-plan{color:var(--plan)}
+.k-media{color:var(--media)}
+.k-sheet{color:var(--sheet)}
+@media (hover:hover){ .chip:hover{background:#fffdf4;transform:translateX(2px)} }
+
+/* ---------- เกม ---------- */
+.band{position:relative;margin-top:clamp(30px,3.6vw,56px);padding-bottom:clamp(28px,3.2vw,50px);
+  border-top:1px solid rgba(216,183,106,.3);border-bottom:1px solid rgba(216,183,106,.3);
+  background:linear-gradient(180deg,rgba(58,18,36,.5),rgba(16,10,22,.35))}
+.ggrid{--gg:clamp(10px,1.4vw,22px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gg);row-gap:calc(var(--pk) + 26px);padding:clamp(20px,2.2vw,30px) calc(var(--gg) / 2) var(--pk)}
+.game::after,.gfill::after{left:calc(var(--gg) / -2 - 1px);right:calc(var(--gg) / -2 - 1px)}
+.gfill{position:relative;min-height:40px}
+.game{position:relative;display:flex;flex-direction:column;border-radius:3px 3px 0 0;border:1px solid var(--gold2);background:linear-gradient(170deg,#1f1420,#120b16);
+  box-shadow:0 -6px 30px rgba(0,0,0,.5);transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s}
+.gm-cover{border-radius:2px 2px 0 0;position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#110b18;border-bottom:1px solid var(--gold2)}
+.gm-cover img{width:100%;height:100%;object-fit:cover;filter:saturate(.82) brightness(.9);transition:transform .3s,filter .3s}
+.gm-cover::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 50px rgba(8,4,12,.7);pointer-events:none}
+/* แสงวาบผ่านปกเกมตอนชี้ */
+.gm-cover::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,244,210,.38),rgba(255,255,255,0));transform:skewX(-18deg);pointer-events:none}
+.gm-play{position:absolute;z-index:1;right:8px;bottom:8px;padding:4px 14px;border-radius:2px;background:linear-gradient(180deg,var(--goldhi),var(--gold) 52%,#b08d3f);color:#1b0e14;font-weight:700;font-size:.72rem;line-height:1.6;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 4px 12px rgba(0,0,0,.55)}
+.gm-body{display:flex;flex-direction:column;flex:1;gap:5px;padding:12px 14px 14px}
+.gm-t{font-weight:700;font-size:1rem;line-height:1.3;letter-spacing:.04em;color:var(--goldhi)}
+.gm-d{font-size:.84rem;line-height:1.5;color:#b9adb6;text-wrap:pretty}
+.gm-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px}
+.tag{padding:1px 9px;border-radius:2px;border:1px solid rgba(216,183,106,.4);color:#cdb98a;font-size:.68rem;font-weight:600;line-height:1.7;letter-spacing:.08em;white-space:nowrap}
+.tag.kk{border-color:rgba(201,138,166,.6);color:#e0b3c6}
+.tag.cl{border-color:rgba(159,211,164,.5);color:#b5d9b9}
+@media (hover:hover){
+  .game:hover{z-index:2;transform:translateY(-10px) rotate(-.6deg);box-shadow:0 0 0 1px var(--gold),0 -4px 54px rgba(216,183,106,.3)}
+  .game:hover::after{transform:translateY(10px) rotate(.6deg);transform-origin:50% 0}
+  .game:hover .gm-cover::before{left:130%;transition:left .7s ease}
+  .game:hover .gm-cover img{transform:scale(1.06);filter:none}
+}
+
+/* ---------- 3 หมวด (สำหรับครู) ---------- */
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.1vw,16px)}
+.kind{position:relative;padding:20px 22px 22px;border-radius:3px;border:1px solid rgba(216,183,106,.3);border-top:2px solid var(--gold);background:linear-gradient(170deg,#1f1420,#120b16)}
+.kind h3{margin:0;font-weight:700;font-size:.9rem;line-height:1.4;letter-spacing:.2em;text-transform:uppercase;color:var(--goldhi)}
+.kind p{margin:8px 0 0;text-wrap:pretty;font-size:.88rem;line-height:1.55;color:#b9adb6}
+/* มีภาพพื้นกระดาษเก่า (assets/art/site/bg_parchment.png) แล้ว › ใช้เป็นพื้นของแผ่นกระดาษในหน้าชั้น */
+.has-paper .ghero-in{background-image:url(../img/paper.webp);background-size:cover;background-position:50% 50%}
+
+/* ---------- ท้ายหน้า ---------- */
+.foot{margin-top:clamp(30px,3.6vw,56px);padding-top:26px;padding-bottom:max(28px,env(safe-area-inset-bottom));border-top:1px solid rgba(216,183,106,.4);text-align:center;font-size:.8rem;line-height:1.7;color:#9d919c;
+  background:linear-gradient(180deg,#150d1d,#08060c)}
+.foot p{margin:0 auto;max-width:60em;text-wrap:balance}
+.foot .fname{margin-bottom:4px;font-weight:700;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--goldhi)}
+
+/* ---------- ขนาดจอ ---------- */
+@media (max-width:900px){
+  .ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bk-mid{gap:10px}
+  .bk-full{writing-mode:vertical-rl;font-size:.64rem;letter-spacing:.22em}
+  .bk-info{display:none}
+  .orn-pic{display:none}
+  .gfill.f4{display:none}
+}
+/* มือถือแนวนอน / จอเตี้ย */
+@media (max-height:560px) and (orientation:landscape){
+  .cta{min-height:46px}
+  .cta-row{margin-top:14px}
+  .shelf{height:230px}
+  .bk-info{display:none}
+}
+/* แท็บเล็ตแนวตั้งและมือถือ: เมนูลงแถวที่สอง เต็มความกว้าง */
+@media (max-width:700px){
+}
+/* มือถือแนวตั้ง */
+@media (max-width:640px){
+  .shelves{grid-template-columns:minmax(0,1fr)}
+  .shelf{height:250px;gap:5px;padding:20px 6px 0}
+  .shelf.s-soon{height:170px;justify-content:center;border-left:0}
+  .bk{padding:8px 2px 10px}
+  .bk::before{top:34px}
+  .bk::after{bottom:14px}
+  .bk-no{height:22px;font-size:.66rem;line-height:22px;letter-spacing:.06em}
+  .bk-mid{gap:10px}
+  .bk-name{font-size:1.2rem;letter-spacing:.01em}
+  .bk-full{writing-mode:vertical-rl;font-size:.62rem;letter-spacing:.24em}
+  .bk-info,.bk-foot{display:none}
+  .bk.sealed{flex-basis:44px}
+  .orn-pic{width:62px}
+  .plate{padding:8px 16px;font-size:.66rem;letter-spacing:.12em}
+  .kinds{grid-template-columns:1fr}
+  .gm-body{padding:10px 10px 12px}
+  .gm-t{font-size:.92rem}
+  .gm-play{font-size:.66rem;padding:3px 10px}
+  .sec-more{min-height:42px;padding:6px 14px}
+}
+/* มือถือจอแคบ: ซ่อนบรรทัดรองของโลโก้ ให้ปุ่ม Fullscreen อยู่แถวเดียวกับโลโก้ */
+/* ส่วนหัวบนจอเล็ก: ตราอยู่แถวบน เมนู 3 ปุ่มเต็มความกว้างแถวล่าง ปุ่ม Fullscreen มุมขวาบน */
+@media (max-width:700px){
+  .mainnav{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:4px 0}
+  .brand{grid-column:1/-1;grid-row:1;flex-direction:row;justify-content:center;gap:12px}
+  .nav-l{grid-row:2;grid-column:1}
+  .nav-r{grid-row:2;grid-column:2}
+  .brand::before{left:50%;margin-left:-110px}
+  .mono{width:46px;height:46px;font-size:1.25rem}
+  .brand .crest{width:52px;height:52px}
+  .brand-name{font-size:.8rem}
+  .nav{gap:0;border-top:1px solid rgba(216,183,106,.35);border-bottom:1px solid rgba(216,183,106,.35)}
+  .nav-l::before,.nav-r::after{display:none}
+  .nav a{flex:1;padding:6px 4px;letter-spacing:.16em}
+  .nav a::after{left:22%;right:22%}
+  .fs-btn{position:absolute;right:max(var(--pad),env(safe-area-inset-right));top:10px;min-height:40px;padding:4px 10px;border:1px solid rgba(216,183,106,.4);border-radius:3px;font-size:.6rem;letter-spacing:.12em}
+  .fs-btn::after{display:none}
+  .hero{min-height:calc(min(88vh,760px) - 120px)}
+  .hero .eyebrow{font-size:.62rem;letter-spacing:.2em}
+  .cta-row{flex-direction:column;align-self:stretch;align-items:stretch;padding:0 6px}
+}
+@media (max-height:560px) and (orientation:landscape){
+  .hero{min-height:0;padding-top:10px}
+  .h1-big{font-size:clamp(1.8rem,6.4vw,3rem)}
+  .cta{min-height:46px}
+  .altar{width:200px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* KruSiri หน้าชั้นเรียน + หน้าหน่วย + หัวหน้าเกม (ต่อจาก home.css ใช้ตัวแปรชุดเดียวกัน)
+   v6 ธีมตำราเวทมนตร์ ขรึม (11 ธ.ค. 69): หัวหน้าเป็นปกหนังสีของชั้นนั้น (--l1/--l2 จาก .c-<ชั้น>) ตัวอักษรทอง
+   เนื้อหาเป็นหน้ากระดาษเก่า หมึกเข้ม มุมเหลี่ยม เส้นบาง ไม่มีมาสคอต ไม่มีสีพาสเทล */
+
+/* ---------- เส้นทาง ---------- */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 12px;padding:0;list-style:none;font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.crumbs a{display:inline-block;padding:5px 12px;border-radius:2px;border:1px solid var(--pline);color:#4a1526}
+.crumbs a:hover{background:rgba(74,21,38,.08)}
+.crumbs .sep{opacity:.6}
+.crumbs [aria-current]{padding:5px 4px;color:var(--ink)}
+.dark .crumbs a{border-color:rgba(216,183,106,.5);color:var(--goldhi)}
+.dark .crumbs a:hover{background:rgba(216,183,106,.16)}
+.dark .crumbs .sep{color:#b9adb6}
+.dark .crumbs [aria-current]{color:#e4dccf}
+
+/* ---------- ส่วนหัวของหน้าชั้น/หน่วย = ปกหนังของเล่มนั้น ---------- */
+.ghero{position:relative;overflow:hidden;border-radius:3px 12px 12px 3px;border:1px solid var(--gold2);padding:clamp(22px,2.6vw,40px) clamp(22px,3vw,48px);
+  background:radial-gradient(60% 120% at 100% 0%,rgba(216,183,106,.14),rgba(216,183,106,0) 60%),linear-gradient(90deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 26px),linear-gradient(135deg,var(--l1,#3a1224),var(--l2,#170810));
+  box-shadow:0 16px 40px rgba(20,8,16,.45),inset 0 0 90px rgba(0,0,0,.5)}
+.ghero::before{content:"";position:absolute;inset:8px;border:1px solid rgba(216,183,106,.45);border-radius:1px 7px 7px 1px;pointer-events:none}
+.ghero-in{position:relative;z-index:1;max-width:1000px}
+.ghero-text{min-width:0}
+.ghero .eyebrow{border:0;background:none;padding:0;font-size:.72rem;letter-spacing:.3em;color:#cdb98a}
+.ghero h1{margin:8px 0 0;font-weight:700;font-size:clamp(1.6rem,1.1rem + 1.8vw,2.9rem);line-height:1.15;letter-spacing:.06em;text-transform:uppercase;
+  background:linear-gradient(180deg,var(--goldhi) 10%,var(--gold) 50%,#a37a2c 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ghero h1 small{display:block;margin-top:6px;font-weight:500;font-size:.4em;line-height:1.5;letter-spacing:.14em;color:#e4dccf;-webkit-text-fill-color:#e4dccf}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.facts li{padding:2px 11px;border-radius:2px;border:1px solid rgba(216,183,106,.36);color:#cfc4c0;font-size:.78rem;font-weight:500;line-height:1.6}
+.facts li b{font-weight:600;color:var(--goldhi)}
+
+/* ---------- แท็บ 3 หมวด ---------- */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:18px 0 16px;padding:4px;border-radius:4px;background:rgba(255,250,236,.6);border:1px solid var(--pline)}
+.tab{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:6px 12px;border-radius:2px;
+  font-weight:700;font-size:.8rem;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:background-color .15s,color .15s}
+.tab .n{padding:1px 8px;border-radius:2px;border:1px solid rgba(74,21,38,.3);font-size:.7rem;font-weight:600;letter-spacing:.04em}
+.tab.on{background:linear-gradient(180deg,#4a1526,#2a0c17);color:var(--goldhi);box-shadow:0 6px 16px rgba(42,12,23,.35)}
+.tab.on .n{border-color:rgba(216,183,106,.6)}
+@media (hover:hover){ .tab:not(.on):hover{background:rgba(74,21,38,.1);color:#4a1526} }
+.panel-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0 0 12px}
+.panel-h h2{margin:0;font-weight:700;font-size:1rem;line-height:1.4;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.panel-h p{margin:0;font-size:.86rem;color:var(--muted)}
+
+/* ---------- การ์ดหน่วย (หน้ากระดาษ) ---------- */
+.ugrid{display:grid;gap:clamp(10px,1.1vw,16px);grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.ucard{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;border-radius:var(--r);border-top:2px solid var(--wine)}
+.uno{font-weight:700;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:#7d1d4a;line-height:1.5}
+.ucard h3{margin:0;font-weight:700;font-size:1.16rem;line-height:1.3;color:var(--ink)}
+.ucard h3 a{display:inline-flex;align-items:baseline;gap:6px}
+.ucard h3 a .go{font-size:.9em;opacity:.45}
+@media (hover:hover){ .ucard h3 a:hover{color:#7d1d4a} .ucard h3 a:hover .go{opacity:1} }
+.uth{font-size:.86rem;line-height:1.35;color:var(--muted)}
+.umeta{font-size:.76rem;line-height:1.35;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;padding-top:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:3px;font-weight:700;font-size:.8rem;line-height:1.2;letter-spacing:.06em;transition:filter .15s,transform .15s}
+.btn small{font-weight:500;opacity:.8;letter-spacing:0}
+.btn.pdf{background:#4a1526;color:#f6e6b4}
+.btn.doc{background:#1b2a52;color:#e8ecf8}
+.btn.more{border:1px solid var(--pline);color:var(--ink)}
+.btn.play{background:linear-gradient(180deg,var(--goldhi),var(--gold) 52%,#b08d3f);color:#1b0e14;box-shadow:inset 0 -2px 0 rgba(90,60,10,.35)}
+@media (hover:hover){ .btn:hover{filter:brightness(1.12);transform:translateY(-1px)} .btn.more:hover{background:rgba(74,21,38,.08);filter:none} }
+.wip,.ready{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:2px;font-size:.68rem;font-weight:700;line-height:1.7;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.wip{border:1px solid #a8752a;color:#6f4708}
+.ready{border:1px solid #2f7a4a;color:#17592f}
+.wip::before,.ready::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.dark .wip{border-color:rgba(217,181,106,.6);color:#d9b56a}
+
+/* สื่อการสอนในการ์ด */
+.mlist{display:flex;flex-direction:column;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.mlist li{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 12px;border-radius:3px;border-left:2px solid var(--media);background:rgba(143,36,80,.07)}
+.mlist .mt{min-width:0;flex:1}
+.mlist .mname{display:block;font-weight:700;font-size:.88rem;line-height:1.3;color:var(--media)}
+.mlist .midea{display:block;font-size:.76rem;line-height:1.4;color:var(--muted)}
+.mlist .wip,.mlist .btn{flex:none}
+
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.mchip{display:inline-block;padding:2px 10px;border-radius:2px;border:1px solid rgba(143,36,80,.4);color:var(--media);font-size:.78rem;font-weight:600;line-height:1.6}
+a.mchip.ready{border-color:#b08d3f;background:linear-gradient(180deg,var(--goldhi),var(--gold) 52%,#b08d3f);color:#1b0e14;letter-spacing:.04em;text-transform:none}
+a.mchip.ready::before{display:none}
+.mchip.more-n{border-color:var(--pline);color:var(--muted)}
+
+/* ภาพย่อใบงานในการ์ดหน่วย */
+.thumbs{display:flex;gap:6px;margin-top:2px}
+.thumbs img{width:54px;aspect-ratio:1588/2246;object-fit:cover;object-position:top;border-radius:2px;background:#fff;box-shadow:0 0 0 1px var(--pline),0 3px 8px rgba(50,30,10,.2)}
+.thumbs .more-n{display:grid;place-items:center;width:54px;border-radius:2px;border:1px solid var(--pline);font-size:.78rem;font-weight:600;color:var(--sheet)}
+
+/* ---------- หน้าหน่วย ---------- */
+.uinfo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(10px,1.1vw,16px);margin-top:22px}
+.uinfo .wide{grid-column:1/-1}
+.uinfo .concept{margin:0;font-size:.94rem;line-height:1.7;color:var(--text);text-wrap:pretty}
+.box{padding:16px 18px 18px;border-radius:var(--r)}
+.box h2{margin:0 0 10px;font-weight:700;font-size:.82rem;line-height:1.5;letter-spacing:.2em;text-transform:uppercase;color:#4a1526}
+.box h2 small{font-weight:500;font-size:.92em;letter-spacing:.06em;text-transform:none;color:var(--soft)}
+.vocab{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.vocab li{padding:2px 11px;border-radius:2px;border:1px solid var(--line);background:rgba(255,253,244,.8);color:var(--ink);font-weight:500;font-size:.88rem;line-height:1.6}
+.sents{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.sents li{padding:6px 12px;border-left:2px solid var(--gold2);background:rgba(255,253,244,.7);font-size:.88rem;line-height:1.5;color:var(--text)}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.periods{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin:0;padding:0;list-style:none}
+.periods li{display:flex;align-items:flex-start;gap:12px;padding:10px 14px 10px 10px;border-radius:var(--r)}
+.pno{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:2px;background:linear-gradient(180deg,#4a1526,#2a0c17);color:var(--goldhi);font-weight:700;font-size:1.02rem}
+.pt{display:block;font-weight:700;font-size:.92rem;line-height:1.35;color:var(--ink)}
+.pth{display:block;font-size:.8rem;line-height:1.4;color:var(--muted)}
+.pws{display:inline-block;margin-top:3px;font-size:.78rem;font-weight:600;color:var(--sheet)}
+a.pws:hover{text-decoration:underline}
+.sgrid{display:grid;gap:clamp(10px,1.1vw,16px);grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.sheet{display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;transition:transform .18s,box-shadow .18s}
+.sheet .th{display:block;padding:10px 10px 0}
+.sheet .th img{width:100%;aspect-ratio:1588/2246;object-fit:cover;object-position:top;border-radius:2px;background:#fff;box-shadow:0 0 0 1px var(--pline),0 3px 10px rgba(50,30,10,.2)}
+.sheet .meta{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px}
+.sno{font-size:.68rem;font-weight:700;line-height:1.5;letter-spacing:.18em;text-transform:uppercase;color:var(--sheet)}
+.stitle{font-weight:700;font-size:.96rem;line-height:1.3;color:var(--ink)}
+@media (hover:hover){ .sheet:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--gold2),0 16px 32px rgba(50,30,10,.28)} }
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px}
+.pager a{display:flex;flex-direction:column;gap:2px;max-width:48%;padding:10px 18px;border-radius:var(--r)}
+.pager small{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.pager b{font-weight:700;color:var(--ink);line-height:1.3}
+.pager .next{margin-left:auto;text-align:right}
+
+/* ชั้นที่ยังไม่มีเนื้อหา */
+.empty{margin-top:18px;padding:22px 24px;border-radius:var(--r)}
+.empty h2{margin:0;font-weight:700;font-size:1.2rem;line-height:1.3;color:var(--ink)}
+.empty p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.empty .acts{margin-top:10px}
+
+/* ---------- มัธยม: เทอมละ 1 วิชา ---------- */
+.chip .num{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:2px;background:rgba(255,253,244,.9);font-weight:700;font-size:1rem}
+.chip .ct{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.chip .ct small{font-weight:600;font-size:.74rem;opacity:.8}
+.k-s1{border-left-color:#48267f;color:#48267f}
+.k-s2{border-left-color:#7d1d4a;color:#7d1d4a}
+@media (hover:hover){ .chip.k-s1:hover,.chip.k-s2:hover{filter:saturate(1.2) brightness(.98)} }
+
+/* หน้าเลือกภาคเรียน */
+.sem-h{margin-top:20px}
+.sems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}
+.sem{--sa:#48267f;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:clamp(20px,2vw,30px) clamp(20px,2vw,30px) clamp(18px,1.8vw,26px);border-radius:var(--r);border-top:3px solid var(--sa)}
+.sem.s2{--sa:#7d1d4a}
+.bignum{position:absolute;right:clamp(16px,2vw,30px);top:clamp(0px,.6vw,8px);font-weight:700;font-size:clamp(5rem,4rem + 4vw,8.5rem);line-height:1;color:var(--sa);opacity:.12;pointer-events:none}
+.sem-eb{align-self:flex-start;position:relative;padding:2px 12px;border-radius:2px;background:var(--sa);color:#f6e6b4;font-weight:700;font-size:.7rem;line-height:1.7;letter-spacing:.2em;text-transform:uppercase}
+.sem h2{position:relative;margin:4px 0 0;font-weight:700;font-size:clamp(1.6rem,1.2rem + 1.4vw,2.5rem);line-height:1.15;letter-spacing:.02em;color:var(--ink)}
+.sem h2 a{display:inline-flex;align-items:baseline;gap:8px}
+.sem h2 .go{font-size:.6em;color:var(--sa);opacity:.6}
+@media (hover:hover){ .sem h2 a:hover{color:var(--sa)} .sem h2 a:hover .go{opacity:1} }
+.sem-code{position:relative;margin:0;font-size:.9rem;font-weight:600;color:var(--muted)}
+.sem .acts{position:relative;margin-top:2px;padding-top:0}
+.sem .glinks{position:relative;margin-top:10px;padding:0}
+
+/* สลับภาคเรียนในหน้าวิชา */
+.semswitch{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sw{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:5px 16px 5px 6px;border-radius:3px;border:1px solid var(--pline);background:rgba(255,250,236,.6);
+  font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sw .num{display:grid;place-items:center;width:32px;height:32px;border-radius:2px;background:rgba(74,21,38,.1);color:#4a1526;font-weight:700;font-size:.95rem;letter-spacing:0}
+.sw.on{background:linear-gradient(180deg,#4a1526,#2a0c17);color:var(--goldhi);border-color:#2a0c17}
+.sw.on .num{background:var(--gold);color:#1b0e14}
+@media (hover:hover){ a.sw:hover{background:rgba(74,21,38,.1);color:#4a1526} }
+
+/* ใบงานที่ยังไม่มีภาพตัวอย่าง */
+.noth{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;aspect-ratio:1588/2246;border-radius:2px;border:1px solid var(--pline);background:linear-gradient(170deg,#fbf5e2,#efe2bf);
+  font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;text-align:center;color:var(--sheet)}
+
+/* Culture Spot (มัธยม) บนการ์ดหน่วย */
+.ucul{display:inline-block;margin-left:8px;padding:0 8px;border-radius:2px;border:1px solid rgba(125,29,74,.5);color:#7d1d4a;font-weight:700;font-size:.66rem;line-height:1.7;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+
+/* ---------- จอเล็ก ---------- */
+@media (max-width:900px){ .uinfo{grid-template-columns:1fr} }
+@media (max-width:760px){ .sems{grid-template-columns:1fr} }
+@media (max-width:640px){
+  .ghero{padding:22px 20px 22px 24px}
+  .facts li{font-size:.74rem}
+  .tab{flex-direction:column;gap:3px;min-height:60px;padding:6px 4px;font-size:.68rem;letter-spacing:.1em;text-align:center}
+  .tab .n{font-size:.66rem}
+  .ugrid{grid-template-columns:1fr}
+  .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .periods{grid-template-columns:1fr}
+  .pager a{max-width:100%;flex:1 1 140px}
+  .sw{font-size:.72rem}
+}

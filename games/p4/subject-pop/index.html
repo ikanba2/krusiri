@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Subject Pop · P.4 Unit 1 · KruSiri</title>
+<meta name="description" content="Subject Pop: school subjects flashcards with sound and a Red vs Blue team game. KruSiri, P.4 Unit 1 School day.">
+<meta name="theme-color" content="#efe6ff">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Subject Pop">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" href="../../vendor/fonts/Mali-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mali;font-weight:400;font-display:block;src:url(../../vendor/fonts/Mali-400.woff2) format("woff2")}
+@font-face{font-family:Mali;font-weight:600;font-display:block;src:url(../../vendor/fonts/Mali-600.woff2) format("woff2")}
+@font-face{font-family:Sarabun;font-weight:400;font-display:block;src:url(../../vendor/fonts/Sarabun-400.woff2) format("woff2")}
+@font-face{font-family:Sarabun;font-weight:700;font-display:block;src:url(../../vendor/fonts/Sarabun-700.woff2) format("woff2")}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#efe6ff}
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-touch-callout:none;
+  font-family:Mali,Sarabun,system-ui,sans-serif;color:#2a1f5c}
+.ks-back{position:fixed;inset:0;background:url(img/bg.webp) center/cover;filter:blur(14px) saturate(1.1);transform:scale(1.08)}
+.ks-back::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.35)}
+#game{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#game canvas{display:block;border-radius:clamp(0px,1.4vmin,14px)}
+
+/* phones and tablets held upright: the game is landscape */
+#rotate{display:none;position:fixed;inset:0;z-index:20;align-items:center;justify-content:center;padding:24px;background:rgba(239,230,255,.9);text-align:center}
+#rotate .rb{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:340px;padding:28px 26px;border-radius:30px;background:#fff;box-shadow:0 12px 36px rgba(60,30,120,.18)}
+#rotate img{width:110px;height:auto;animation:ks-tilt 2.4s ease-in-out infinite}
+#rotate h2{margin:0;font-weight:600;font-size:1.6rem;line-height:1.2;color:#6d3fd1}
+#rotate p{margin:0;font-family:Sarabun,system-ui,sans-serif;font-size:1.05rem;color:#6b6390}
+#rotate button{margin-top:6px;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:#ece4ff;color:#6d3fd1;font:600 1rem Mali,Sarabun,sans-serif;cursor:pointer}
+@keyframes ks-tilt{0%,30%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:700px){body:not(.rot-off) #rotate{display:flex}}
+@media (prefers-reduced-motion:reduce){#rotate img{animation:none}}
+
+/* iPhone: how to play full screen */
+#ks-ios{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(42,31,92,.5);font-family:Sarabun,system-ui,sans-serif}
+#ks-ios .kb{width:min(540px,100%);max-height:calc(100% - 8px);overflow:auto;padding:20px 22px 18px;border-radius:26px;background:#fff;box-shadow:0 0 0 4px #e4d9ff,0 14px 40px rgba(0,0,0,.3)}
+#ks-ios h3{margin:0 0 4px;font:600 1.35rem/1.25 Mali,Sarabun,sans-serif;color:#6d3fd1}
+#ks-ios p{margin:0 0 12px;font-size:1rem;line-height:1.4;color:#6b6390}
+#ks-ios ol{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#ks-ios li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:#f6f2ff;font-size:1.02rem;line-height:1.35}
+#ks-ios li i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#7c4ddb;color:#fff;font:600 1rem Mali,sans-serif;font-style:normal}
+#ks-ios .bt{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:14px}
+#ks-ios button,#ks-ios a{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border:0;border-radius:999px;font:600 1rem Mali,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+#ks-ios .ok{background:#7c4ddb;color:#fff}
+#ks-ios .no{background:#efedf5;color:#4a4470}
+@media (max-height:440px){#ks-ios ol{grid-template-columns:repeat(3,1fr)}#ks-ios li{flex-direction:column;text-align:center;gap:6px;font-size:.92rem}}
+</style>
+</head>
+<body>
+<div class="ks-back" aria-hidden="true"></div>
+<div id="game"></div>
+<div id="rotate" role="dialog" aria-label="Turn your device sideways">
+  <div class="rb">
+    <img src="img/logo.webp" alt="" width="110" height="110">
+    <h2>Turn your device sideways</h2>
+    <p>Subject Pop plays in landscape.</p>
+    <button type="button" id="rotOff">Play anyway</button>
+  </div>
+</div>
+<script src="../../vendor/phaser-3.90.0.min.js"></script>
+<script>window.KS_DATA = {"words": [{"w": "music", "say": "music", "key": "w-music", "img": "img/w-music.webp?v=71d6eee6"}, {"w": "art", "say": "art", "key": "w-art", "img": "img/w-art.webp?v=cf23520a"}, {"w": "P.E.", "say": "P. E.", "key": "w-pe", "img": "img/w-pe.webp?v=b97c9150"}, {"w": "maths", "say": "maths", "key": "w-maths", "img": "img/w-maths.webp?v=166a42ad"}, {"w": "science", "say": "science", "key": "w-science", "img": "img/w-science.webp?v=4b9f8945"}, {"w": "English", "say": "English", "key": "w-english", "img": "img/w-english.webp?v=59a3b64d"}, {"w": "Thai", "say": "Thai", "key": "w-thai", "img": "img/w-thai.webp?v=4baa84eb"}], "subtitle": "P.4 · Unit 1 · School day", "unitLabel": "Unit 1", "back": "../../../p4/u1/#media"};</script>
+<script>
+/* KruSiri game kit for Phaser 3 (KS)
+   Shared by every KruSiri class game. The canvas is always 1280x720 landscape and scales to fit (Scale.FIT).
+   - Fonts: Mali (headings, cute rounded) + Sarabun (body), self-hosted in games/vendor/fonts
+   - Sound: UI sounds made with Web Audio (no audio files) + English voice with speechSynthesis, Sound on/off is remembered
+   - Fullscreen: Fullscreen API where it exists; iPhone has none, so the button opens an Add to Home Screen guide
+     (the page ships a manifest + Apple meta, so the game opens full screen from the icon); inside a frame with no
+     fullscreen permission it opens the game in a new tab
+   - Phones held upright show "Turn your device sideways" (#rotate in the page shell)
+   - window.KSQA lets the QA script read every button and text on screen (game coordinates) and the game state
+   Every on-screen word is English. */
+(function () {
+  'use strict';
+  var KS = window.KS = {};
+  KS.W = 1280; KS.H = 720;
+  KS.HF = 'Mali'; KS.BF = 'Sarabun';
+  KS.C = {
+    ink: '#2a1f5c', muted: '#6b6390', violet: '#6d3fd1', pink: '#d63c86', good: '#14945f',
+    red: '#e5484d', redDeep: '#b4232a', redBg: '#ffe9ea', blue: '#2f6fe4', blueDeep: '#1b4fb8', blueBg: '#e6efff'
+  };
+  var hex = KS.hex = function (s) { return parseInt(s.slice(1), 16); };
+
+  /* ---------- sound ---------- */
+  var ac = null, muted = false;
+  try { muted = localStorage.getItem('ks_mute') === '1'; } catch (e) { }
+  function actx() {
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  }
+  function tone(f, t0, d, type, vol, f2) {
+    var a = actx(); if (!a) return;
+    var t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + 0.05);
+  }
+  KS.sfx = function (n) {
+    if (muted) { actx(); return; }
+    if (n === 'tap') tone(620, 0, 0.09, 'triangle', 0.14, 900);
+    else if (n === 'pop') tone(500, 0, 0.14, 'sine', 0.22, 1100);
+    else if (n === 'ok') { tone(660, 0, 0.12, 'triangle', 0.2); tone(880, 0.1, 0.12, 'triangle', 0.2); tone(1320, 0.2, 0.22, 'triangle', 0.2); }
+    else if (n === 'no') tone(240, 0, 0.24, 'square', 0.07, 150);
+    else if (n === 'swish') tone(320, 0, 0.2, 'sine', 0.1, 960);
+    else if (n === 'win') { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.12, 0.26, 'triangle', 0.2); }); tone(1568, 0.5, 0.6, 'sine', 0.14); }
+  };
+  var voice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    voice = vs.find(function (v) { return /en-GB/i.test(v.lang) && /female|Libby|Sonia|Hazel|Serena|Google UK English Female/i.test(v.name); }) ||
+      vs.find(function (v) { return /en-GB/i.test(v.lang); }) || vs.find(function (v) { return /en-US/i.test(v.lang); }) ||
+      vs.find(function (v) { return /^en/i.test(v.lang); }) || null;
+  }
+  if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  KS.speak = function (text) {
+    if (muted || !('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = voice ? voice.lang : 'en-GB'; if (voice) u.voice = voice;
+    u.rate = 0.82; u.pitch = 1.05;
+    speechSynthesis.speak(u);
+  };
+  KS.isMuted = function () { return muted; };
+  KS.setMuted = function (m) {
+    muted = m; try { localStorage.setItem('ks_mute', m ? '1' : '0'); } catch (e) { }
+    if (m && window.speechSynthesis) speechSynthesis.cancel();
+  };
+
+  /* ---------- registry (for QA) ---------- */
+  KS.reg = function (scene, kind, id, obj) { (scene.ksReg = scene.ksReg || []).push({ kind: kind, id: id, obj: obj }); obj.ksId = id; return obj; };
+  function shown(o) { while (o) { if (o.visible === false || o.alpha === 0) return false; o = o.parentContainer; } return true; }
+
+  /* ---------- text ---------- */
+  KS.text = function (scene, x, y, str, o) {
+    o = o || {};
+    var st = {
+      fontFamily: o.font === 'body' ? KS.BF : KS.HF, fontSize: (o.size || 28) + 'px', fontStyle: o.weight || (o.font === 'body' ? '700' : '600'),
+      color: o.color || KS.C.ink, align: o.align || 'center', resolution: 2
+    };
+    if (o.wrap) st.wordWrap = { width: o.wrap, useAdvancedWrap: true };
+    if (o.stroke) { st.stroke = o.stroke; st.strokeThickness = o.strokeW || 8; }
+    if (o.lineSpacing) st.lineSpacing = o.lineSpacing;
+    var t = scene.add.text(x, y, str, st);
+    t.setOrigin(o.ox != null ? o.ox : 0.5, o.oy != null ? o.oy : 0.5);
+    if (o.shadow !== false && o.stroke) t.setShadow(0, 4, 'rgba(60,30,120,0.18)', 6, true, false);
+    if (o.id) KS.reg(scene, 'text', o.id, t);
+    return t;
+  };
+
+  /* ---------- panels ---------- */
+  KS.panel = function (scene, x, y, w, h, o) {
+    o = o || {};
+    var g = scene.add.graphics(), r = o.radius != null ? o.radius : 30;
+    if (o.shadow !== false) { g.fillStyle(0x3c1e78, 0.12); g.fillRoundedRect(x, y + 8, w, h, r); }
+    g.fillStyle(o.fill != null ? o.fill : 0xffffff, o.alpha != null ? o.alpha : 0.86); g.fillRoundedRect(x, y, w, h, r);
+    g.lineStyle(o.lineW || 3, o.line != null ? o.line : 0xffffff, o.lineA != null ? o.lineA : 0.95); g.strokeRoundedRect(x, y, w, h, r);
+    if (o.id) KS.reg(scene, 'panel', o.id, g);
+    g.ksRect = { x: x, y: y, w: w, h: h };
+    return g;
+  };
+
+  /* ---------- buttons ---------- */
+  var STY = {
+    main:  { fill: 0x7c4ddb, text: '#ffffff', glow: 0xb99cff },
+    pink:  { fill: 0xe0478f, text: '#ffffff', glow: 0xff9cc8 },
+    soft:  { fill: 0xffffff, text: KS.C.ink, line: 0xe4d9ff },
+    red:   { fill: 0xe5484d, text: '#ffffff', glow: 0xff9ea1 },
+    blue:  { fill: 0x2f6fe4, text: '#ffffff', glow: 0x9cc0ff },
+    redOpt:  { fill: 0xffffff, text: KS.C.redDeep, line: 0xffc4c7 },
+    blueOpt: { fill: 0xffffff, text: KS.C.blueDeep, line: 0xc4d8ff },
+    good:  { fill: 0x16a36a, text: '#ffffff', glow: 0x8fe3bd },
+    off:   { fill: 0xeeedf3, text: '#a29db5', line: 0xe2e0ea, flat: true },
+    pillV: { fill: 0xece4ff, text: KS.C.violet, flat: true },
+    thumb: { fill: 0xffffff, text: KS.C.ink, line: 0xffffff },
+    thumbOn: { fill: 0xffffff, text: KS.C.ink, line: 0x7c4ddb, lineW: 5 }
+  };
+  KS.STY = STY;
+  KS.button = function (scene, x, y, w, h, label, o) {
+    o = o || {};
+    var c = scene.add.container(x, y); c.setSize(w, h);
+    var r = o.radius != null ? o.radius : Math.min(h / 2, 26);
+    var g = scene.add.graphics(); c.add(g);
+    var t = scene.add.text(0, o.sub ? -h * 0.15 : 0, label, {
+      fontFamily: o.font === 'body' ? KS.BF : KS.HF, fontSize: (o.size || 30) + 'px', fontStyle: o.font === 'body' ? '700' : '600',
+      color: '#fff', align: 'center', resolution: 2
+    }).setOrigin(0.5);
+    c.add(t); c.ksLabel = t; c.ksW = w; c.ksH = h;
+    var sub = null;
+    if (o.sub) { sub = scene.add.text(0, h * 0.2, o.sub, { fontFamily: KS.BF, fontSize: (o.subSize || 20) + 'px', fontStyle: '700', color: '#fff', resolution: 2 }).setOrigin(0.5); c.add(sub); c.ksSub = sub; }
+    if (o.image) {
+      var im = scene.add.image(0, 0, o.image); var s = Math.min((w - 14) / im.width, (h - 14) / im.height); im.setScale(s); c.add(im); c.ksImg = im;
+    }
+    c.ksStyle = o.style || 'soft';
+    c.draw = function () {
+      var s = STY[c.ksStyle]; g.clear();
+      if (!s.flat) { g.fillStyle(0x3c1e78, 0.16); g.fillRoundedRect(-w / 2, -h / 2 + 5, w, h, r); }
+      g.fillStyle(s.fill, 1); g.fillRoundedRect(-w / 2, -h / 2, w, h, r);
+      if (s.glow) { g.fillStyle(s.glow, 0.45); g.fillRoundedRect(-w / 2 + 8, -h / 2 + 5, w - 16, Math.max(8, h * 0.3), { tl: Math.max(4, r - 6), tr: Math.max(4, r - 6), bl: 6, br: 6 }); }
+      if (s.line) { g.lineStyle(s.lineW || 3, s.line, 1); g.strokeRoundedRect(-w / 2 + 1.5, -h / 2 + 1.5, w - 3, h - 3, r); }
+      t.setColor(s.text); if (sub) sub.setColor(s.text);
+    };
+    c.draw();
+    c.setStyle = function (s) { c.ksStyle = s; c.draw(); return c; };
+    c.setLabel = function (s) { t.setText(s); return c; };
+    c.ksEnabled = true;
+    c.setEnabled = function (b) { c.ksEnabled = b; if (o.dim !== false) c.setAlpha(b ? 1 : 0.45); return c; };
+    if (!o.static) {
+      c.setInteractive({ useHandCursor: true });
+      var base = 1;
+      c.on('pointerover', function (p) { if (c.ksEnabled && !p.wasTouch) scene.tweens.add({ targets: c, scale: base * 1.04, duration: 120 }); });
+      c.on('pointerout', function () { c.ksDown = false; scene.tweens.add({ targets: c, scale: base, duration: 120 }); });
+      c.on('pointerdown', function (p) {
+        if (!c.ksEnabled) return;
+        c.ksDown = true;
+        scene.tweens.add({ targets: c, scale: base * 0.94, duration: 70, yoyo: true });
+        if (!o.silent) KS.sfx('tap');
+        if (o.fast && o.onTap) o.onTap(p);
+      });
+      c.on('pointerup', function (p) {
+        if (!c.ksEnabled || !c.ksDown) return; c.ksDown = false;
+        if (!o.fast && o.onTap) o.onTap(p);
+      });
+    }
+    KS.reg(scene, o.static ? 'pill' : 'button', o.id || label, c);
+    return c;
+  };
+
+  /* ---------- background + effects ---------- */
+  KS.textures = function (scene) {
+    if (scene.textures.exists('ks-dot')) return;
+    var g = scene.make.graphics({ x: 0, y: 0, add: false });
+    g.fillStyle(0xffffff, 1); g.fillCircle(10, 10, 10); g.generateTexture('ks-dot', 20, 20); g.clear();
+    g.fillStyle(0xffffff, 1); g.fillRoundedRect(0, 0, 12, 20, 4); g.generateTexture('ks-conf', 12, 20); g.destroy();
+  };
+  KS.bg = function (scene) {
+    var im = scene.add.image(KS.W / 2, KS.H / 2, 'bg');
+    im.setScale(Math.max(KS.W / im.width, KS.H / im.height));
+    scene.add.rectangle(KS.W / 2, KS.H / 2, KS.W, KS.H, 0xffffff, 0.28);
+    for (var i = 0; i < 16; i++) {   // soft twinkles
+      var d = scene.add.image(Phaser.Math.Between(20, KS.W - 20), Phaser.Math.Between(20, KS.H - 20), 'ks-dot').setScale(Phaser.Math.FloatBetween(0.15, 0.4)).setAlpha(0);
+      scene.tweens.add({ targets: d, alpha: { from: 0, to: 0.9 }, duration: Phaser.Math.Between(900, 1800), yoyo: true, repeat: -1, delay: Phaser.Math.Between(0, 2400) });
+    }
+  };
+  KS.pop = function (scene, obj, to, d) {
+    obj.setScale(to * 0.55); obj.setAlpha(0.2);
+    scene.tweens.add({ targets: obj, scale: to, alpha: 1, duration: d || 380, ease: 'Back.easeOut' });
+  };
+  KS.bump = function (scene, obj) { scene.tweens.add({ targets: obj, scale: 1.25, duration: 140, yoyo: true, ease: 'Quad.easeOut' }); };
+  KS.shake = function (scene, obj) {
+    var x0 = obj.ksX != null ? obj.ksX : (obj.ksX = obj.x);
+    scene.tweens.add({ targets: obj, x: x0 + 10, duration: 50, yoyo: true, repeat: 3, onComplete: function () { obj.x = x0; } });
+  };
+  KS.burst = function (scene, x, y, colors) {
+    colors = colors || [0xffd23f, 0xff7eb6, 0x8b5cf6, 0x4fc3ff, 0x34d399];
+    var e = scene.add.particles(x, y, 'ks-conf', {
+      speed: { min: 260, max: 620 }, angle: { min: 200, max: 340 }, rotate: { min: 0, max: 360 }, scale: { start: 1, end: 0.5 },
+      lifespan: 1100, gravityY: 900, tint: colors, emitting: false
+    });
+    e.setDepth(200); e.explode(40);
+    scene.time.delayedCall(1400, function () { e.destroy(); });
+  };
+
+  /* ---------- fullscreen ---------- */
+  function fsInfo() {
+    var de = document.documentElement, ua = navigator.userAgent || '';
+    var mm = function (q) { try { return matchMedia(q).matches; } catch (e) { return false; } };
+    var inFrame; try { inFrame = window.top !== window.self; } catch (e) { inFrame = true; }
+    return {
+      api: !!(de.requestFullscreen || de.webkitRequestFullscreen),
+      allowed: !!(document.fullscreenEnabled || document.webkitFullscreenEnabled),
+      stand: navigator.standalone === true || mm('(display-mode: standalone)') || mm('(display-mode: fullscreen)'),
+      ios: /iPhone|iPod|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1),
+      inFrame: inFrame
+    };
+  }
+  KS.fsInfo = fsInfo;
+  KS.isFull = function () { return !!(document.fullscreenElement || document.webkitFullscreenElement); };
+  KS.toggleFull = function () {
+    var s = fsInfo();
+    if (s.stand) return;
+    if (KS.isFull()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    if (s.api && s.allowed) {
+      var de = document.documentElement, p = (de.requestFullscreen || de.webkitRequestFullscreen).call(de);
+      var lock = function () { try { var q = screen.orientation.lock('landscape'); if (q && q.catch) q.catch(function () { }); } catch (e) { } };
+      if (p && p.then) p.then(lock).catch(function () { }); else lock();
+      return;
+    }
+    if (s.ios) { KS.iosGuide(s.inFrame); return; }
+    if (s.inFrame) window.open(location.href, '_blank', 'noopener');
+  };
+  KS.iosGuide = function (inFrame) {
+    if (document.getElementById('ks-ios')) return;
+    var el = document.createElement('div'); el.id = 'ks-ios'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    var html = inFrame
+      ? '<h3>Open the game on its own page</h3><p>iPhone cannot go full screen from inside another page.</p>' +
+        '<ol><li><i>1</i><span>Tap <b>Open in a new tab</b> below.</span></li><li><i>2</i><span>On the new page, tap <b>Fullscreen</b> again.</span></li></ol>' +
+        '<div class="bt"><button type="button" class="no" data-x="1">Close</button><a class="ok" href="' + location.href.replace(/"/g, '%22') + '" target="_blank" rel="noopener">Open in a new tab</a></div>'
+      : '<h3>Play full screen on iPhone</h3><p>Add the game to your Home Screen once, then open it from the icon.</p>' +
+        '<ol><li><i>1</i><span>Tap the <b>Share</b> button in Safari.</span></li><li><i>2</i><span>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</span></li><li><i>3</i><span>Open the game from the new icon.</span></li></ol>' +
+        '<div class="bt"><button type="button" class="ok" data-x="1">Got it</button></div>';
+    el.innerHTML = '<div class="kb">' + html + '</div>';
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button,a') : null;
+      if (e.target === el || (b && (b.dataset.x || b.tagName === 'A'))) setTimeout(function () { el.remove(); }, b && b.tagName === 'A' ? 300 : 0);
+    });
+    ['pointerdown', 'touchstart', 'mousedown'].forEach(function (k) { el.addEventListener(k, function (e) { e.stopPropagation(); }, { passive: true }); });
+    document.body.appendChild(el);
+  };
+
+  /* ---------- top bar: left button, title, Sound, Fullscreen ---------- */
+  KS.topBar = function (scene, o) {
+    o = o || {};
+    if (o.left) KS.button(scene, 24 + o.left.w / 2, 50, o.left.w, 58, o.left.label, { size: 24, font: 'body', style: 'soft', id: o.left.id, onTap: o.left.onTap });
+    if (o.title) KS.text(scene, KS.W / 2, 50, o.title, { size: 36, color: KS.C.violet, stroke: '#ffffff', strokeW: 8, id: 'bar-title' });
+    var fsb = null, s = fsInfo(), right = KS.W - 24;
+    if (!s.stand) {
+      fsb = KS.button(scene, right - 105, 50, 210, 58, KS.isFull() ? 'Exit fullscreen' : 'Fullscreen', { size: 24, font: 'body', id: 'fs', onTap: function () { KS.toggleFull(); } });
+      right -= 222;
+      var upd = function () { if (fsb.scene) fsb.setLabel(KS.isFull() ? 'Exit fullscreen' : 'Fullscreen'); };
+      document.addEventListener('fullscreenchange', upd); document.addEventListener('webkitfullscreenchange', upd);
+      scene.events.once('shutdown', function () { document.removeEventListener('fullscreenchange', upd); document.removeEventListener('webkitfullscreenchange', upd); });
+    }
+    var snd = KS.button(scene, right - 85, 50, 170, 58, muted ? 'Sound off' : 'Sound on', {
+      size: 24, font: 'body', id: 'sound', silent: true,
+      onTap: function () { KS.setMuted(!muted); snd.setLabel(muted ? 'Sound off' : 'Sound on'); KS.sfx('tap'); }
+    });
+  };
+  /* back to the unit page: only when the game is its own page on the site (not inside Google Sites or a frame) */
+  KS.canGoBack = function () {
+    var top; try { top = window.top === window.self; } catch (e) { top = false; }
+    return top && /\/games\//.test(location.pathname) && !fsInfo().stand;
+  };
+
+  /* ---------- start ---------- */
+  KS.start = function (scenes) {
+    var rot = document.getElementById('rotOff');
+    if (rot) rot.addEventListener('click', function () { document.body.classList.add('rot-off'); });
+    var fonts = ['600 40px Mali', '400 40px Mali', '400 20px Sarabun', '700 20px Sarabun'].map(function (f) { return document.fonts ? document.fonts.load(f) : null; });
+    var go = function () {
+      if (KS.game) return;
+      KS.game = new Phaser.Game({
+        type: Phaser.AUTO, parent: 'game', width: KS.W, height: KS.H, backgroundColor: '#efe6ff', banner: false,
+        scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+        input: { activePointers: 4 }, render: { antialias: true, roundPixels: false },
+        scene: scenes
+      });
+    };
+    Promise.race([Promise.all(fonts), new Promise(function (r) { setTimeout(r, 3500); })]).then(go, go);
+    document.addEventListener('pointerdown', function () { actx(); }, { once: true, capture: true });
+  };
+
+  /* ---------- QA hook ---------- */
+  window.KSQA = {
+    ready: function () { return !!(KS.game && KS.game.isBooted && KS.game.scene.getScenes(true).some(function (s) { return s.ksReady; })); },
+    scene: function () { return KS.game.scene.getScenes(true).map(function (s) { return s.scene.key; }).join(','); },
+    items: function () {
+      var out = [];
+      var topDepth = function (o) { while (o.parentContainer) o = o.parentContainer; return o.depth || 0; };
+      KS.game.scene.getScenes(true).forEach(function (sc) {
+        // a modal (for example the results box) covers everything under it: list only what is on top
+        var floor = -1e9;
+        (sc.ksReg || []).forEach(function (r) { if (r.kind === 'modal' && r.obj.active && shown(r.obj)) floor = Math.max(floor, topDepth(r.obj)); });
+        (sc.ksReg || []).forEach(function (r) {
+          var o = r.obj; if (!o.scene || !o.active || !shown(o) || r.kind === 'modal' || topDepth(o) < floor) return;
+          var it = { kind: r.kind, id: r.id, text: '' };
+          if (r.kind === 'button' || r.kind === 'pill') {
+            it.x = o.x - o.ksW / 2; it.y = o.y - o.ksH / 2; it.w = o.ksW; it.h = o.ksH; it.on = o.ksEnabled; it.style = o.ksStyle;
+            it.text = o.ksLabel.text + (o.ksSub ? ' ' + o.ksSub.text : '');
+            var lb = o.ksLabel.getBounds(), sb = o.ksSub ? o.ksSub.getBounds() : null;
+            var L = Math.min(lb.x, sb ? sb.x : 1e9), R = Math.max(lb.right, sb ? sb.right : -1e9), T = Math.min(lb.y, sb ? sb.y : 1e9), B = Math.max(lb.bottom, sb ? sb.bottom : -1e9);
+            it.pad = o.ksLabel.text ? Math.min(L - it.x, it.x + it.w - R) : 99;
+            it.padY = o.ksLabel.text ? Math.min(T - it.y, it.y + it.h - B) : 99;
+          } else if (r.kind === 'panel') {
+            var k = o.ksRect; it.x = k.x; it.y = k.y; it.w = k.w; it.h = k.h;
+          } else {
+            var b = o.getBounds(); it.x = b.x; it.y = b.y; it.w = b.width; it.h = b.height; it.text = o.text || '';
+          }
+          out.push(it);
+        });
+      });
+      return out;
+    },
+    state: function () { return KS.state ? KS.state() : null; },
+    toPage: function (x, y) {
+      var r = KS.game.canvas.getBoundingClientRect();
+      return { x: r.left + x * r.width / KS.W, y: r.top + y * r.height / KS.H };
+    }
+  };
+})();
+
+</script>
+<script>
+/* Subject Pop · P.4 Unit 1 School day · Period 1 (KruSiri, Phaser 3)
+   Flashcards: the picture comes first, the teacher asks "What subject is it?", then taps Say it to show and hear the word.
+               Students repeat: everyone, row by row, one student.
+   Team Match: Red Team vs Blue Team, 7 rounds. A picture pops up, one student per team taps the matching word on their
+               own side. First right answer scores. A wrong tap locks that side for 1.5 seconds. */
+(function () {
+  'use strict';
+  var D = window.KS_DATA, WORDS = D.words, C = KS.C;
+  var CUES = ['Everyone, say it!', 'Row by row!', 'Now one student!', 'Great job!'];
+
+  function fit(img, w, h) { img.setScale(Math.min(w / img.width, h / img.height)); return img.scale; }
+
+  /* ---------------- Boot ---------------- */
+  class Boot extends Phaser.Scene {
+    constructor() { super('Boot'); }
+    preload() {
+      var t = this.add.text(KS.W / 2, KS.H / 2, 'Loading...', { fontFamily: KS.HF, fontSize: '40px', fontStyle: '600', color: C.violet, resolution: 2 }).setOrigin(0.5);
+      this.load.on('progress', function (p) { t.setText('Loading... ' + Math.round(p * 100) + '%'); });
+      this.load.image('bg', 'img/bg.webp');
+      this.load.image('logo', 'img/logo.webp');
+      WORDS.forEach(function (w) { this.load.image(w.key, w.img); }, this);
+    }
+    create() { KS.textures(this); this.scene.start('Title'); }
+  }
+
+  /* ---------------- Title ---------------- */
+  class Title extends Phaser.Scene {
+    constructor() { super('Title'); }
+    create() {
+      var s = this;
+      KS.bg(s);
+      KS.topBar(s, { left: KS.canGoBack() ? { w: 160, label: '‹ ' + D.unitLabel, id: 'back-unit', onTap: function () { location.href = D.back; } } : null });
+      // floating subject pictures around the card (no words, so nothing is given away)
+      [[150, 300, 0], [1130, 290, 2], [170, 560, 4], [1110, 570, 5]].forEach(function (p, i) {
+        var im = s.add.image(p[0], p[1], WORDS[p[2]].key); fit(im, 170, 170);
+        var sc = im.scale; KS.pop(s, im, sc, 500 + i * 120);
+        s.tweens.add({ targets: im, y: p[1] - 14, angle: i % 2 ? 4 : -4, duration: 1600 + i * 200, yoyo: true, repeat: -1, ease: 'Sine.easeInOut', delay: 600 });
+      });
+      KS.panel(s, 300, 120, 680, 540, { radius: 40, id: 'title-card' });
+      var logo = s.add.image(640, 222, 'logo'); fit(logo, 140, 140); KS.pop(s, logo, logo.scale, 500);
+      s.tweens.add({ targets: logo, angle: { from: -5, to: 5 }, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      KS.text(s, 640, 345, 'Subject Pop', { size: 78, color: C.violet, stroke: '#ffffff', strokeW: 10, id: 'game-title' });
+      KS.text(s, 640, 418, D.subtitle, { size: 26, font: 'body', color: C.muted, id: 'game-sub' });
+      KS.button(s, 478, 548, 290, 124, 'Flashcards', { style: 'main', size: 38, sub: 'Learn the words', subSize: 22, id: 'mode-fc', onTap: function () { s.scene.start('Cards'); } });
+      KS.button(s, 802, 548, 290, 124, 'Team Match', { style: 'pink', size: 38, sub: 'Red vs Blue', subSize: 22, id: 'mode-tm', onTap: function () { s.scene.start('Match'); } });
+      KS.state = function () { return { scene: 'Title' }; };
+      s.ksReady = true;
+    }
+  }
+
+  /* ---------------- Flashcards ---------------- */
+  class Cards extends Phaser.Scene {
+    constructor() { super('Cards'); }
+    create() {
+      var s = this; s.i = 0; s.says = 0;
+      KS.bg(s);
+      KS.topBar(s, { left: { w: 150, label: '‹ Menu', id: 'menu', onTap: function () { s.scene.start('Title'); } }, title: 'Flashcards' });
+      KS.panel(s, 190, 94, 900, 456, { radius: 40, id: 'card' });
+      s.count = KS.button(s, 270, 140, 112, 50, '1 / 7', { static: true, style: 'pillV', size: 24, font: 'body', id: 'count' });
+      s.pic = s.add.image(640, 246, WORDS[0].key);
+      s.word = KS.text(s, 640, 428, '', { size: 74, color: C.violet, stroke: '#ffffff', strokeW: 10, id: 'word' });
+      s.cue = KS.text(s, 640, 515, '', { size: 30, font: 'body', color: C.good, id: 'cue' });
+      s.thumbs = WORDS.map(function (w, i) {
+        return KS.button(s, 640 + (i - 3) * 72, 588, 60, 60, '', { image: w.key, style: 'thumb', radius: 16, id: 'th' + (i + 1), silent: true, onTap: function () { KS.sfx('swish'); s.show(i); } });
+      });
+      KS.button(s, 388, 668, 200, 72, '‹ Back', { style: 'soft', size: 30, id: 'prev', onTap: function () { s.show(s.i - 1); } });
+      s.say = KS.button(s, 640, 668, 270, 72, 'Say it', { style: 'main', size: 32, id: 'say', onTap: function () { s.sayIt(); } });
+      KS.button(s, 892, 668, 200, 72, 'Next ›', { style: 'soft', size: 30, id: 'next', onTap: function () { s.show(s.i + 1); } });
+      var kb = s.input.keyboard;
+      kb.on('keydown-RIGHT', function () { s.show(s.i + 1); });
+      kb.on('keydown-LEFT', function () { s.show(s.i - 1); });
+      kb.on('keydown-SPACE', function () { s.sayIt(); });
+      kb.on('keydown-ENTER', function () { s.sayIt(); });
+      s.show(0);
+      KS.state = function () { return { scene: 'Cards', i: s.i, says: s.says, word: s.word.text, cue: s.cue.text, count: s.count.ksLabel.text }; };
+      s.ksReady = true;
+    }
+    show(i) {
+      var s = this, n = WORDS.length;
+      s.i = (i + n) % n; s.says = 0;
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      s.pic.setTexture(WORDS[s.i].key); KS.pop(s, s.pic, fit(s.pic, 380, 236));
+      s.word.setText('What subject is it?').setFontSize(42).setColor(C.muted);
+      s.cue.setText('');
+      s.say.setLabel('Say it');
+      s.count.setLabel((s.i + 1) + ' / ' + n);
+      s.thumbs.forEach(function (b, j) { b.setStyle(j === s.i ? 'thumbOn' : 'thumb'); });
+    }
+    sayIt() {
+      var s = this, w = WORDS[s.i];
+      if (!s.says) {
+        s.word.setText(w.w).setFontSize(80).setColor(C.violet);
+        KS.pop(s, s.word, 1, 320); KS.sfx('pop');
+        s.time.delayedCall(260, function () { KS.speak(w.say); });
+      } else KS.speak(w.say);
+      s.cue.setText(CUES[Math.min(s.says, CUES.length - 1)]);
+      s.says++;
+      s.say.setLabel('Say it again');
+    }
+  }
+
+  /* ---------------- Team Match ---------------- */
+  var TEAMS = {
+    red: { name: 'Red Team', x: 24, bg: 0xffe9ea, line: 0xffc4c7, deep: C.redDeep, opt: 'redOpt', badge: 'red', conf: [0xe5484d, 0xff8fa3, 0xffd23f, 0xffffff] },
+    blue: { name: 'Blue Team', x: 876, bg: 0xe6efff, line: 0xc4d8ff, deep: C.blueDeep, opt: 'blueOpt', badge: 'blue', conf: [0x2f6fe4, 0x7cb2ff, 0xffd23f, 0xffffff] }
+  };
+  class Match extends Phaser.Scene {
+    constructor() { super('Match'); }
+    create() {
+      var s = this;
+      KS.bg(s);
+      KS.topBar(s, { left: { w: 150, label: '‹ Menu', id: 'menu', onTap: function () { s.scene.start('Title'); } }, title: 'Team Match' });
+      s.team = {};
+      Object.keys(TEAMS).forEach(function (k) { s.makeTeam(k); });
+      KS.panel(s, 424, 94, 432, 608, { radius: 36, id: 'mid' });
+      // intro
+      s.intro = [];
+      var lg = s.add.image(640, 196, 'logo'); fit(lg, 120, 120); s.intro.push(lg);
+      s.intro.push(KS.text(s, 640, 300, 'Red Team\nvs Blue Team', { size: 40, color: C.violet, lineSpacing: -4, id: 'intro-title' }));
+      s.intro.push(KS.text(s, 640, 432, 'A picture pops up. Tap the matching word on your side and say it out loud. First right answer wins the point.', { size: 23, font: 'body', weight: '400', color: C.muted, wrap: 360, lineSpacing: 4, id: 'intro-text' }));
+      s.intro.push(KS.button(s, 640, 600, 250, 84, 'Start', { style: 'main', size: 36, id: 'start', onTap: function () { s.startGame(); } }));
+      // play
+      s.play = [];
+      s.round = KS.button(s, 640, 136, 220, 50, 'Round 1 of 7', { static: true, style: 'pillV', size: 24, font: 'body', id: 'round' }); s.play.push(s.round);
+      s.pic = s.add.image(640, 300, WORDS[0].key); s.play.push(s.pic);
+      s.msg = KS.text(s, 640, 474, '', { size: 40, color: C.ink, stroke: '#ffffff', strokeW: 8, id: 'msg' }); s.play.push(s.msg);
+      s.hint = KS.text(s, 640, 530, '', { size: 25, font: 'body', color: C.muted, wrap: 390, id: 'hint' }); s.play.push(s.hint);
+      s.skip = KS.button(s, 640, 630, 240, 76, 'Skip', { style: 'soft', size: 30, id: 'skip', onTap: function () { s.skipRound(); } }); s.play.push(s.skip);
+      s.nextB = KS.button(s, 640, 630, 280, 76, 'Next round ›', { style: 'main', size: 30, id: 'tmnext', onTap: function () { s.nextRound(); } }); s.play.push(s.nextB);
+      s.setPhase('intro');
+      s.makeResult();
+      s.input.keyboard.on('keydown-SPACE', function () { if (s.phase === 'play' && s.over) s.nextRound(); });
+      s.input.keyboard.on('keydown-ENTER', function () { if (s.phase === 'play' && s.over) s.nextRound(); });
+      KS.state = function () {
+        return { scene: 'Match', phase: s.phase, round: s.r, total: s.deck ? s.deck.length : 0, cur: s.cur ? s.cur.w : null, over: s.over,
+          score: { red: s.team.red.score, blue: s.team.blue.score }, lock: { red: s.team.red.locked, blue: s.team.blue.locked },
+          msg: s.msg.text, hint: s.hint.text, next: s.nextB.visible ? s.nextB.ksLabel.text : null,
+          win: s.result.visible ? { title: s.winTitle.text, score: s.winScore.text } : null };
+      };
+      s.ksReady = true;
+    }
+    makeTeam(k) {
+      var s = this, T = TEAMS[k], x = T.x, tm = { score: 0, locked: false, opts: [] };
+      KS.panel(s, x, 94, 380, 608, { fill: T.bg, alpha: 0.92, line: 0xffffff, radius: 36, id: 'panel-' + k });
+      tm.panelGlow = s.add.graphics(); tm.panelGlow.lineStyle(6, KS.hex(k === 'red' ? C.red : C.blue), 1); tm.panelGlow.strokeRoundedRect(x, 94, 380, 608, 36); tm.panelGlow.setAlpha(0);
+      KS.text(s, x + 30, 150, T.name, { size: 36, color: T.deep, ox: 0, id: 'name-' + k });
+      tm.badge = KS.button(s, x + 380 - 30 - 52, 150, 104, 72, '0', { static: true, style: T.badge, size: 50, id: 'score-' + k });
+      for (var i = 0; i < 4; i++) {
+        (function (i) {
+          var b = KS.button(s, x + 190, 254 + i * 116, 332, 100, '', { style: T.opt, size: 40, fast: true, dim: false, silent: true, id: k + '-' + i, onTap: function () { s.pick(k, i); } });
+          b.ksX = b.x; tm.opts.push(b);
+        })(i);
+      }
+      tm.lock = s.add.container(x + 190, 428);
+      var lr = s.add.graphics(); lr.fillStyle(0xffffff, 0.72); lr.fillRoundedRect(-170, -236, 340, 472, 26);
+      var lt = KS.text(s, 0, 0, 'Wait...', { size: 56, color: T.deep, stroke: '#ffffff', strokeW: 10, id: 'lock-' + k });
+      tm.lock.add([lr, lt]); tm.lock.setVisible(false); tm.lock.setDepth(5);
+      s.team[k] = tm;
+    }
+    setPhase(p) {
+      var s = this; s.phase = p;
+      s.intro.forEach(function (o) { o.setVisible(p === 'intro'); });
+      s.play.forEach(function (o) { o.setVisible(p === 'play'); });
+      Object.keys(s.team).forEach(function (k) { s.team[k].opts.forEach(function (b) { b.setVisible(p === 'play'); }); });
+    }
+    startGame() {
+      var s = this;
+      s.deck = Phaser.Utils.Array.Shuffle(WORDS.slice()); s.r = 0;
+      Object.keys(s.team).forEach(function (k) { s.team[k].score = 0; s.team[k].badge.setLabel('0'); });
+      s.result.setVisible(false);
+      s.setPhase('play'); s.nextRound();
+    }
+    nextRound() {
+      var s = this;
+      if (s.r >= s.deck.length) return s.finish();
+      s.cur = s.deck[s.r]; s.r++; s.over = false;
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      s.round.setLabel('Round ' + s.r + ' of ' + s.deck.length);
+      s.pic.setTexture(s.cur.key); KS.pop(s, s.pic, fit(s.pic, 360, 250), 420);
+      s.msg.setText('').setColor(C.ink);
+      s.hint.setText('What subject is it?');
+      s.nextB.setVisible(false); s.skip.setVisible(true);
+      Object.keys(s.team).forEach(function (k) {
+        var tm = s.team[k], others = Phaser.Utils.Array.Shuffle(WORDS.filter(function (w) { return w !== s.cur; })).slice(0, 3);
+        tm.words = Phaser.Utils.Array.Shuffle(others.concat([s.cur]));
+        tm.opts.forEach(function (b, i) { b.setLabel(tm.words[i].w).setStyle(TEAMS[k].opt).setEnabled(true); b.x = b.ksX; b.setScale(1); });
+        tm.locked = false; tm.lock.setVisible(false); tm.panelGlow.setAlpha(0);
+        if (tm.unlock) { tm.unlock.remove(); tm.unlock = null; }
+      });
+      KS.sfx('pop');
+    }
+    pick(k, i) {
+      var s = this, tm = s.team[k], b = tm.opts[i], w = tm.words[i];
+      if (s.over || tm.locked || !b.ksEnabled || s.phase !== 'play') return;
+      if (w === s.cur) {
+        s.over = true;
+        tm.score++; tm.badge.setLabel(String(tm.score)); KS.bump(s, tm.badge);
+        s.lockAll(); s.markRight();
+        s.tweens.add({ targets: tm.panelGlow, alpha: 1, duration: 200 });
+        s.msg.setText(TEAMS[k].name + ' scores!').setColor(TEAMS[k].deep); KS.pop(s, s.msg, 1, 300);
+        s.hint.setText('Say it together: ' + s.cur.w);
+        KS.sfx('ok'); KS.burst(s, b.x, b.y - 20, TEAMS[k].conf);
+        var say = s.cur.say; s.time.delayedCall(450, function () { KS.speak(say); });
+        s.endRound();
+      } else {
+        b.setEnabled(false).setStyle('off'); KS.shake(s, b); KS.sfx('no');
+        tm.locked = true; tm.lock.setVisible(true); tm.lock.setScale(0.9); s.tweens.add({ targets: tm.lock, scale: 1, duration: 160 });
+        tm.unlock = s.time.delayedCall(1500, function () { tm.locked = false; tm.lock.setVisible(false); tm.unlock = null; });
+      }
+    }
+    lockAll() {
+      var s = this;
+      Object.keys(s.team).forEach(function (k) {
+        var tm = s.team[k]; tm.opts.forEach(function (b) { b.ksEnabled = false; });
+        tm.locked = false; tm.lock.setVisible(false); if (tm.unlock) { tm.unlock.remove(); tm.unlock = null; }
+      });
+    }
+    markRight() {
+      var s = this;
+      Object.keys(s.team).forEach(function (k) { var tm = s.team[k]; tm.opts.forEach(function (b, i) { if (tm.words[i] === s.cur) b.setStyle('good'); }); });
+    }
+    endRound() {
+      var s = this;
+      s.skip.setVisible(false); s.nextB.setVisible(true);
+      s.nextB.setLabel(s.r >= s.deck.length ? 'See results ›' : 'Next round ›');
+    }
+    skipRound() {
+      var s = this; if (s.over) return;
+      s.over = true; s.lockAll(); s.markRight();
+      s.msg.setText(s.cur.w).setColor(C.violet); KS.pop(s, s.msg, 1, 300);
+      s.hint.setText('No points this round. Say it together!');
+      KS.speak(s.cur.say); s.endRound();
+    }
+    makeResult() {
+      var s = this, c = s.add.container(0, 0).setDepth(100);
+      var dim = s.add.rectangle(KS.W / 2, KS.H / 2, KS.W, KS.H, 0x2a1f5c, 0.45).setInteractive();
+      var box = s.add.container(KS.W / 2, KS.H / 2);
+      var g = s.add.graphics(); g.fillStyle(0x3c1e78, 0.18); g.fillRoundedRect(-320, -200, 640, 400, 40); g.fillStyle(0xffffff, 1); g.fillRoundedRect(-320, -208, 640, 400, 40);
+      s.winTitle = KS.text(s, 0, -110, 'Red Team wins!', { size: 64, color: C.violet, stroke: '#ffffff', strokeW: 10, id: 'win-title' });
+      s.winScore = KS.text(s, 0, -28, 'Red 0 · Blue 0', { size: 34, font: 'body', color: C.ink, id: 'win-score' });
+      box.add([g, s.winTitle, s.winScore]);
+      c.add([dim, box]);
+      s.resultBox = box; s.result = c; c.setVisible(false); KS.reg(s, 'modal', 'result', c);
+      s.resultBtns = [
+        KS.button(s, 640 - 140, 448, 250, 80, 'Play again', { style: 'main', size: 32, id: 'again', onTap: function () { s.startGame(); } }),
+        KS.button(s, 640 + 140, 448, 250, 80, 'Flashcards', { style: 'soft', size: 32, id: 'win-cards', onTap: function () { s.scene.start('Cards'); } })
+      ];
+      s.resultBtns.forEach(function (b) { b.setDepth(101); b.setVisible(false); });
+      var sv = c.setVisible.bind(c);
+      c.setVisible = function (v) { sv(v); s.resultBtns.forEach(function (b) { b.setVisible(v); }); return c; };
+    }
+    finish() {
+      var s = this, r = s.team.red.score, b = s.team.blue.score;
+      s.winTitle.setText(r === b ? "It's a tie!" : (r > b ? 'Red Team wins!' : 'Blue Team wins!')).setColor(r === b ? C.violet : (r > b ? C.redDeep : C.blueDeep));
+      s.winScore.setText('Red ' + r + ' · Blue ' + b);
+      s.result.setVisible(true); KS.pop(s, s.resultBox, 1, 420);
+      KS.sfx('win'); KS.burst(s, 640, 200); s.time.delayedCall(300, function () { KS.burst(s, 420, 260); KS.burst(s, 860, 260); });
+    }
+  }
+
+  KS.start([Boot, Title, Cards, Match]);
+})();
+
+</script>
+</body>
+</html>

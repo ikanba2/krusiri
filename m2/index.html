@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M.2 · KruSiri</title>
+<meta name="description" content="English for Secondary 2: choose Semester 1 or Semester 2. Kru Siripohn&#x27;s English Classroom.">
+<meta name="theme-color" content="#140b22">
+<link rel="icon" href="../img/logo.webp?v=1702b715">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preload" href="../fonts/Sarabun-Bold.woff2?v=6c1e3fc9" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Sarabun-Regular.woff2?v=66a145d5" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=390bfb9b">
+</head>
+<body class="paper">
+<div class="fx" id="fx" aria-hidden="true"></div>
+<div class="night">
+<header class="wrap top"><nav class="mainnav" aria-label="Main menu">
+  <div class="nav nav-l"><a href="../">Home</a><a href="../#classes" class="on" aria-current="page">Classes</a></div>
+  <a class="brand" href="../" aria-label="KruSiri home"><span class="mono" aria-hidden="true">K</span><span class="brand-name">KruSiri</span></a>
+  <div class="nav nav-r"><a href="../games/">Games</a><button class="fs-btn" id="fsBtn" type="button" hidden>Fullscreen</button></div>
+</nav></header>
+
+</div>
+<main>
+<section class="wrap" style="padding-top:4px"><ol class="crumbs"><li><a href="../">Home</a></li><li class="sep" aria-hidden="true">›</li><li><span aria-current="page">M.2</span></li></ol><div class="ghero c-m2"><div class="ghero-in"><div class="ghero-text"><span class="eyebrow">English Classroom</span><h1>M.2<small>Secondary 2</small></h1><ul class="facts"><li><b>2</b> semesters</li><li>One English course each semester</li></ul></div></div></div></section><section class="wrap"><div class="panel-h sem-h"><h2>Choose a semester</h2><p>M.2 has a separate English course each semester.</p></div><div class="sems"><article class="sem glass s1"><span class="bignum" aria-hidden="true">1</span><span class="sem-eb">Semester 1</span><h2><a href="s1/">English 3 <span class="go" aria-hidden="true">›</span></a></h2><p class="sem-code">Course code E22101 · Secondary 2</p><div class="acts"><span class="ready">6 of 6 units ready</span></div><div class="glinks"><a class="chip k-plan" href="s1/#plans"><span>Lesson Plans</span><span class="go" aria-hidden="true">›</span></a><a class="chip k-media" href="s1/#media"><span>Class Games</span><span class="go" aria-hidden="true">›</span></a><a class="chip k-sheet" href="s1/#sheets"><span>Worksheets</span><span class="go" aria-hidden="true">›</span></a></div></article><article class="sem glass s2"><span class="bignum" aria-hidden="true">2</span><span class="sem-eb">Semester 2</span><h2><a href="s2/">English 4 <span class="go" aria-hidden="true">›</span></a></h2><p class="sem-code">Course code E22102 · Secondary 2</p><div class="acts"><span class="ready">6 of 6 units ready</span></div><div class="glinks"><a class="chip k-plan" href="s2/#plans"><span>Lesson Plans</span><span class="go" aria-hidden="true">›</span></a><a class="chip k-media" href="s2/#media"><span>Class Games</span><span class="go" aria-hidden="true">›</span></a><a class="chip k-sheet" href="s2/#sheets"><span>Worksheets</span><span class="go" aria-hidden="true">›</span></a></div></article></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p class="fname">KruSiri · Kru Siripohn&#x27;s English Classroom</p>
+  <p>Wat Tha Chumnum School · Ang Thong Primary Educational Service Area Office</p>
+  <p>Units, vocabulary and key sentences follow the class textbooks: Smile (Aksorn) for primary and Team Up in English for secondary. All lesson plans, worksheets and games are original.</p>
+  <p>Illustrations and logo made with AI (ChatGPT) · Website built with help from Claude</p>
+</div></footer>
+<script>
+/* Fullscreen button: shown only when the browser and the embedding frame allow it (iPhone has no Fullscreen API) */
+(function(){
+  var b=document.getElementById('fsBtn'), d=document, el=d.documentElement;
+  if(!(d.fullscreenEnabled||d.webkitFullscreenEnabled)) return;
+  b.hidden=false;
+  function on(){return d.fullscreenElement||d.webkitFullscreenElement}
+  function sync(){b.textContent=on()?'Exit fullscreen':'Fullscreen'}
+  b.addEventListener('click',function(){
+    if(on()){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
+    else{var r=el.requestFullscreen||el.webkitRequestFullscreen; var p=r&&r.call(el); if(p&&p.catch)p.catch(function(){})}
+  });
+  d.addEventListener('fullscreenchange',sync); d.addEventListener('webkitfullscreenchange',sync);
+})();
+/* Section tabs: picked from #plans #media #sheets in the URL (no scrolling, so an embedding Google Site does not jump) */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]')); if(!tabs.length) return;
+  var panels=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'))});
+  function show(k,save){
+    var hit=tabs.some(function(t){return t.getAttribute('data-k')===k}); if(!hit) k=tabs[0].getAttribute('data-k');
+    tabs.forEach(function(t,i){var on=t.getAttribute('data-k')===k; t.setAttribute('aria-selected',on?'true':'false'); t.classList.toggle('on',on); t.tabIndex=on?0:-1; panels[i].hidden=!on});
+    if(save&&history.replaceState) history.replaceState(null,'','#'+k);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(e){e.preventDefault(); show(t.getAttribute('data-k'),true)});
+    t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!n) return; var j=(i+n+tabs.length)%tabs.length; tabs[j].focus(); show(tabs[j].getAttribute('data-k'),true)});
+  });
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+  show(location.hash.slice(1));
+})();
+/* Bookshelf: the brass plate under the shelf names the book under the pointer; sealed books rattle when tapped */
+(function(){
+  var p=document.getElementById('plate'); if(!p) return; var d=p.textContent;
+  [].forEach.call(document.querySelectorAll('[data-plate]'),function(b){
+    function on(){p.textContent=b.getAttribute('data-plate'); p.classList.add('lit')}
+    function off(){p.textContent=d; p.classList.remove('lit')}
+    b.addEventListener('pointerenter',on); b.addEventListener('focus',on);
+    b.addEventListener('pointerleave',off); b.addEventListener('blur',off);
+    if(b.classList.contains('sealed')) b.addEventListener('click',function(){on(); b.classList.remove('rattle'); void b.offsetWidth; b.classList.add('rattle')});
+  });
+})();
+/* Effects: lantern light follows the mouse on dark pages; gold sparks where you tap. Off when the device asks for less motion. */
+(function(){
+  var fx=document.getElementById('fx'); if(!fx||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var l=document.getElementById('lantern'), x=0, y=0, q=false;
+  if(l) addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse') return; x=e.clientX; y=e.clientY;
+    if(!q){q=true; requestAnimationFrame(function(){q=false; l.style.transform='translate('+x+'px,'+y+'px)'; l.style.opacity=1})}
+  },{passive:true});
+  var st=document.getElementById('stage'), sx=0, sy=0, sq=false;
+  if(st) addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse') return; sx=e.clientX/innerWidth*2-1; sy=e.clientY/innerHeight*2-1;
+    if(!sq){sq=true; requestAnimationFrame(function(){sq=false; st.style.setProperty('--px',sx.toFixed(3)); st.style.setProperty('--py',sy.toFixed(3))})}
+  },{passive:true});
+  addEventListener('pointerdown',function(e){
+    for(var i=0;i<9;i++){
+      var s=document.createElement('i'), a=Math.PI*2*i/9+Math.random()*.6, r=34+Math.random()*46;
+      s.className='spark'; s.style.left=e.clientX+'px'; s.style.top=e.clientY+'px';
+      s.style.setProperty('--dx',Math.cos(a)*r+'px'); s.style.setProperty('--dy',Math.sin(a)*r+'px');
+      fx.appendChild(s); setTimeout(function(n){return function(){n.remove()}}(s),700);
+    }
+  },{passive:true});
+})();
+</script>
+</body>
+</html>

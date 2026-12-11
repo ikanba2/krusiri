@@ -1,0 +1,22 @@
+{
+ "name": "Subject Pop · KruSiri",
+ "short_name": "Subject Pop",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#efe6ff",
+ "theme_color": "#efe6ff",
+ "icons": [
+  {
+   "src": "img/icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
