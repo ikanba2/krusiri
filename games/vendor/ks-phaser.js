@@ -60,7 +60,7 @@
     text = KS.sayable(text); if (!text) return;
     var u = new SpeechSynthesisUtterance(text);
     u.lang = voice ? voice.lang : 'en-GB'; if (voice) u.voice = voice;
-    u.rate = 0.82; u.pitch = 1.05;
+    u.rate = 0.68; u.pitch = 1.02;
     speechSynthesis.speak(u);
   };
   KS.isMuted = function () { return muted; };

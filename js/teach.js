@@ -11,10 +11,12 @@
   var voice = null, synth = window.speechSynthesis;
   function pickVoice() { if (!synth) return; var vs = synth.getVoices(); voice = vs.filter(function (v) { return /en[-_]GB/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null; }
   if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; }
+  /* reading speed: slow by default (the teacher asked 12 Dec 2026), the Voice button changes it */
+  var RATES = [['Voice: slow', 0.66], ['Voice: very slow', 0.5], ['Voice: normal', 0.9]], speed = Math.max(0, Math.min(2, parseInt(pref('speed') || '0', 10) || 0));
   function sayable(t) { return String(t).replace(/[_＿]{2,}|\(\s*\)|\.{4,}/g, ' blank ').replace(/[_*#|~^<>{}\[\]\\]/g, ' ').replace(/\s*\/\s*/g, ' or ').replace(/\s+/g, ' ').trim(); }
   function speak(t, done) {
     if (!synth) { if (done) setTimeout(done, 900); return; }
-    synth.cancel(); var u = new SpeechSynthesisUtterance(sayable(t)); u.lang = voice ? voice.lang : 'en-GB'; if (voice) u.voice = voice; u.rate = 0.85;
+    synth.cancel(); var u = new SpeechSynthesisUtterance(sayable(t)); u.lang = voice ? voice.lang : 'en-GB'; if (voice) u.voice = voice; u.rate = RATES[speed][1] * (/\s/.test(String(t).trim()) ? 1 : 0.9);
     if (done) { u.onend = done; u.onerror = done; } synth.speak(u);
   }
   function beep() { try { var C = window.AudioContext || window.webkitAudioContext, c = new C(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(0.25, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.9); o.start(); o.stop(c.currentTime + 0.9); } catch (e) { } }
@@ -36,7 +38,9 @@
   var timerB = h('button', 't-btn t-timer', '00:00', { type: 'button', 'aria-label': 'Timer. Tap to start or pause. Double tap to reset.' });
   var notesB = h('button', 't-btn t-ghost', 'Teacher notes', { type: 'button', 'aria-pressed': String(notes) });
   var fsB = h('button', 't-btn t-ghost t-fs', 'Fullscreen', { type: 'button' });
-  add(top, back, ttl, timerB, notesB, document.fullscreenEnabled ? fsB : null);
+  var spB = h('button', 't-btn t-ghost t-speed', RATES[speed][0], { type: 'button', 'aria-label': 'Reading speed' });
+  spB.onclick = function () { speed = (speed + 1) % 3; pref('speed', String(speed)); spB.textContent = RATES[speed][0]; speak('This is how fast I read.'); };
+  add(top, back, ttl, timerB, spB, notesB, document.fullscreenEnabled ? fsB : null);
   var prevB = h('button', 't-btn t-ghost t-nav', '‹ Back', { type: 'button' }), nextB = h('button', 't-btn t-go t-nav', 'Next ›', { type: 'button' }), dots = h('div', 't-dots', null, { 'aria-hidden': 'true' });
   add(foot, prevB, dots, nextB);
   add(app, top, tabs, main, foot);
@@ -102,30 +106,42 @@
     return box;
   }
 
-  var hideW = false, zoom = -1;
+  /* word cards that flip: front = picture, back = picture + how to read it + the word */
+  var zoom = -1, flipped = {};
+  function flipCard(w, i, big) {
+    var c = h('button', 't-flip' + (big ? ' big' : '') + (w.img ? '' : ' txt') + (flipped[i] ? ' on' : ''), null, { type: 'button', 'aria-label': 'Word card ' + (i + 1) + '. Tap to flip.' });
+    c.style.setProperty('--n', i % 5);
+    var inn = h('span', 't-flip-in'), f = h('span', 't-face t-front'), b = h('span', 't-face t-bk');
+    if (w.img) add(f, h('img', null, null, { src: w.img, alt: '', loading: big ? 'eager' : 'lazy' })); else add(f, h('span', 't-fw', w.w));
+    add(f, h('span', 't-ftap', 'Flip'));
+    if (w.img) add(b, h('img', null, null, { src: w.img, alt: '', loading: 'lazy' }));
+    if (w.r) add(b, h('span', 't-fr', w.r, { lang: 'th' }));
+    add(b, h('span', 't-fw', w.w));
+    c.onclick = function () { flipped[i] = !flipped[i]; c.classList.toggle('on', flipped[i]); if (flipped[i]) speak(w.say || w.w); };
+    return add(c, add(inn, f, b));
+  }
   function vWords() {
-    var box = h('section', 't-view'), pics = L.words.some(function (w) { return w.img; }), head = add(h('div', 't-vhead'), h('h2', 't-h2', 'Word cards'));
-    if (pics) { var hb = h('button', 't-btn t-ghost', hideW ? 'Show the words' : 'Hide the words', { type: 'button' }); hb.onclick = function () { hideW = !hideW; render(); }; add(head, hb); }
-    var grid = h('div', 't-words' + (hideW ? ' hide' : ''));
-    L.words.forEach(function (w, i) {
-      var c = h('button', 't-word' + (w.img ? '' : ' txt'), null, { type: 'button' });
-      if (w.img) add(c, h('img', null, null, { src: w.img, alt: '', loading: 'lazy' }));
-      add(c, h('span', null, w.w)); c.onclick = function () { zoom = i; drawZoom(); }; grid.appendChild(c);
-    });
-    return add(box, head, grid, h('p', 't-hint', 'Tap a card to make it big and hear the word.'));
+    var box = h('section', 't-view'), head = add(h('div', 't-vhead'), h('h2', 't-h2', 'Word cards'));
+    var all = L.words.every(function (_, i) { return flipped[i]; });
+    var fb = h('button', 't-btn t-ghost', all ? 'Show the pictures' : 'Flip all', { type: 'button' }); fb.onclick = function () { L.words.forEach(function (_, i) { flipped[i] = !all; }); render(); };
+    var bb = h('button', 't-btn t-go t-bigcards', 'Big cards', { type: 'button' }); bb.onclick = function () { zoom = 0; drawZoom(); };
+    add(head, fb, bb);
+    var grid = h('div', 't-words');
+    L.words.forEach(function (w, i) { grid.appendChild(flipCard(w, i)); });
+    return add(box, head, grid, h('p', 't-hint', 'Tap a card to flip it and hear the word. Big cards shows one card at a time.'));
   }
   var zoomEl = null;
+  function closeZoom() { zoom = -1; drawZoom(); if (view === 'words') render(); }
   function drawZoom() {
     if (zoomEl) { zoomEl.remove(); zoomEl = null; }
     if (zoom < 0) return;
     var w = L.words[zoom]; zoomEl = h('div', 't-zoom', null, { role: 'dialog', 'aria-label': 'Word card' });
-    var card = h('div', 't-zoom-card'); if (w.img) add(card, h('img', null, null, { src: w.img, alt: '' }));
-    var word = h('p', 't-zoom-w' + (hideW && w.img ? ' cover' : ''), w.w); word.onclick = function () { word.classList.remove('cover'); };
+    var card = h('div', 't-zoom-card'), fc = flipCard(w, zoom, true);
     var row = h('div', 't-row'), p = h('button', 't-btn t-ghost', '‹', { type: 'button', 'aria-label': 'Previous word' }), n = h('button', 't-btn t-ghost', '›', { type: 'button', 'aria-label': 'Next word' }), sy = h('button', 't-btn t-go', 'Say it', { type: 'button' }), cl = h('button', 't-btn t-ghost', 'Close', { type: 'button' });
     p.onclick = function () { zoom = (zoom + L.words.length - 1) % L.words.length; drawZoom(); }; n.onclick = function () { zoom = (zoom + 1) % L.words.length; drawZoom(); };
-    sy.onclick = function () { word.classList.remove('cover'); speak(w.say || w.w); }; cl.onclick = function () { zoom = -1; drawZoom(); };
-    add(row, p, sy, n, cl); add(card, word, row); add(zoomEl, card); zoomEl.onclick = function (e) { if (e.target === zoomEl) { zoom = -1; drawZoom(); } };
-    app.appendChild(zoomEl); if (!hideW || !w.img) speak(w.say || w.w);
+    sy.onclick = function () { speak(w.say || w.w); }; cl.onclick = closeZoom;
+    add(row, p, sy, n, cl); add(card, h('p', 't-count', (zoom + 1) + ' of ' + L.words.length), fc, row); add(zoomEl, card); zoomEl.onclick = function (e) { if (e.target === zoomEl) closeZoom(); };
+    app.appendChild(zoomEl);
   }
 
   function vSents() { var box = h('section', 't-view'), list = h('div', 't-says t-sents'); L.sents.forEach(function (s) { list.appendChild(sayBtn(s)); }); return add(box, add(h('div', 't-vhead'), h('h2', 't-h2', 'Key sentences')), list, h('p', 't-hint', 'Tap a sentence to hear it. The class says it after you.')); }
@@ -199,7 +215,7 @@
   fsB.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () { }); };
   document.addEventListener('fullscreenchange', function () { fsB.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen'; });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (gameEl) closeGame(); else if (zoom >= 0) { zoom = -1; drawZoom(); } return; }
+    if (e.key === 'Escape') { if (gameEl) closeGame(); else if (zoom >= 0) closeZoom(); return; }
     if (gameEl || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
     if (zoom >= 0) { if (e.key === 'ArrowRight') { zoom = (zoom + 1) % L.words.length; drawZoom(); } if (e.key === 'ArrowLeft') { zoom = (zoom + L.words.length - 1) % L.words.length; drawZoom(); } return; }
     if (view !== 'steps') return;

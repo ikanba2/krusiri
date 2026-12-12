@@ -294,25 +294,34 @@ body.live.menu-open{overflow:hidden}
   .live .kd .sh{top:10px}
 }
 
-/* ---------- Choose your class v3 (12 ธ.ค. 69 ครูสั่ง: ภาพเดียวสวย ๆ) การ์ดชั้น = ภาพ GPT เต็มใบ 1 ภาพ ชื่อชั้นวางบนแถบสีของชั้นด้านล่าง ---------- */
-.cls-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.cls-chips i{font-style:normal;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.22);font-size:.82rem;font-weight:700;line-height:1.1;white-space:nowrap}
-.cls.has-pic{aspect-ratio:3/4.7;gap:12px;padding:clamp(14px,1.5vw,20px);background:var(--c2)}
-.cls.has-pic::before{display:none}
-.cls-pic{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform .7s var(--ease)}
-.cls.has-pic::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 34%,color-mix(in srgb,var(--c2) 72%,transparent) 56%,var(--c2) 74%,var(--c3))}
-.cls.has-pic .cls-name{font-size:clamp(2.2rem,3.9vw,3.4rem);text-shadow:0 2px 0 rgba(10,18,60,.25)}
-.cls.has-pic .cls-go{gap:6px}
-.cls.has-pic:hover .cls-pic,.cls.has-pic:focus-visible .cls-pic{transform:scale(1.09)}
-@media (max-width:1100px) and (min-width:761px){.l-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ---------- Choose your class v4 (12 ธ.ค. 69 ครูสั่ง: ออกแบบใหม่ ให้สวยงามมีภาพประกอบ) โปสการ์ดภาพฉากของแต่ละชั้น ป้ายชื่อชั้นสีของชั้นทับมุมภาพ ---------- */
+.l-row{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(18px,2.2vw,30px) clamp(14px,1.8vw,24px)}
+.cls2{grid-column:span 2;position:relative;display:flex;flex-direction:column;border-radius:28px;background:#fff;text-decoration:none;box-shadow:0 8px 0 var(--c2),0 30px 40px -26px rgba(23,32,79,.7);transition:translate .35s var(--pop),box-shadow .3s}
+.cls2:nth-child(-n+2){grid-column:span 3}
+.live a.cls2{color:var(--ink)}
+.cls2-pic{display:block;overflow:hidden;border-radius:28px 28px 0 0;aspect-ratio:16/10;background:var(--c1)}
+.cls2:nth-child(-n+2) .cls2-pic{aspect-ratio:16/8.2}
+.cls2-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .7s var(--ease)}
+.cls2-badge{position:absolute;left:clamp(14px,1.6vw,22px);top:clamp(12px,1.4vw,18px);padding:.12em .42em .18em;border-radius:20px;color:#fff;background:linear-gradient(160deg,var(--c1),var(--c2));
+  font:600 clamp(2rem,3.6vw,3.2rem)/1 var(--hand);letter-spacing:-.03em;box-shadow:0 5px 0 var(--c3),0 0 0 4px #fff;rotate:-4deg;transition:rotate .35s var(--pop),scale .35s var(--pop)}
+.cls2-body{display:flex;flex-direction:column;gap:2px;padding:14px clamp(16px,1.8vw,24px) 18px;padding-right:118px}
+.cls2-full{font:600 clamp(1.3rem,2vw,1.7rem)/1.2 var(--hand);color:var(--c3)}
+.cls-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cls-chips i{font-style:normal;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--c1) 16%,#fff);color:var(--c3);font-size:.86rem;font-weight:700;line-height:1.1;white-space:nowrap}
+.cls2-go{position:absolute;right:clamp(14px,1.6vw,22px);bottom:20px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;line-height:1;color:#fff;background:var(--c2);box-shadow:0 4px 0 var(--c3);transition:background .25s,transform .25s var(--pop)}
+.cls2:hover,.cls2:focus-visible{translate:0 -8px;box-shadow:0 12px 0 var(--c2),0 40px 46px -26px rgba(23,32,79,.8)}
+.cls2:hover .cls2-pic img,.cls2:focus-visible .cls2-pic img{transform:scale(1.08)}
+.cls2:hover .cls2-badge,.cls2:focus-visible .cls2-badge{rotate:3deg;scale:1.1}
+.cls2:hover .cls2-go,.cls2:focus-visible .cls2-go{background:var(--sun);color:var(--ink);box-shadow:0 4px 0 var(--sun2);transform:scale(1.06)}
+@media (max-width:980px) and (min-width:761px){.cls2,.cls2:nth-child(-n+2){grid-column:span 3}.cls2:last-child{grid-column:2/span 4}}
 @media (max-width:760px){
-  .l-row{grid-template-columns:1fr;gap:16px}
-  .cls.has-pic{aspect-ratio:16/11;min-height:0;flex-direction:column;align-items:stretch;justify-content:flex-end;padding:16px}
-  .cls.has-pic .cls-pic{object-position:50% 30%}
-  .cls.has-pic::after{background:linear-gradient(180deg,transparent 30%,color-mix(in srgb,var(--c2) 70%,transparent) 58%,var(--c2) 84%)}
-  .cls.has-pic .cls-name{font-size:2.5rem}
-  .cls.has-pic .cls-chips{margin-top:6px;padding-right:96px}
-  .cls.has-pic .cls-go{position:absolute;right:16px;bottom:16px}
+  .l-row{grid-template-columns:1fr;gap:22px}
+  .cls2,.cls2:nth-child(-n+2){grid-column:auto}
+  .cls2-pic,.cls2:nth-child(-n+2) .cls2-pic{aspect-ratio:16/9}
+  .cls2-badge{font-size:2.2rem}
+  .cls2-body{padding:12px 16px 16px;padding-right:108px}
+  .cls2-go{right:14px;bottom:18px;min-height:40px;padding:0 16px}
+  .cls2:hover,.cls2:focus-visible{translate:0 -4px}
 }
 
 

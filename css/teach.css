@@ -287,3 +287,32 @@ body.teach{margin:0;font-family:var(--f);color:var(--ink);background:var(--bg);o
   .t-start-st{width:30%;bottom:-10%}
 }
 @media (prefers-reduced-motion:reduce){.t-pic,.t-start-st,.t-end-st{animation:none!important}}
+
+/* ===== flip word cards (12 ธ.ค. 69 ครูสั่ง: หน้าแรกเป็นภาพ หน้า 2 เป็นภาพ + คำอ่าน + คำศัพท์) ===== */
+.t-words{grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:18px}
+.t-flip{--wk:#ff6a5c;--wk2:#d94a3d;--wt:#fff;aspect-ratio:1/1.12;padding:0;border:0;background:none;cursor:pointer;perspective:1000px;border-radius:26px}
+.t-flip[style*="--n: 1"],.t-flip[style*="--n:1"]{--wk:#2f6fe4;--wk2:#1e4fc0}
+.t-flip[style*="--n: 2"],.t-flip[style*="--n:2"]{--wk:#12a594;--wk2:#0c7d70}
+.t-flip[style*="--n: 3"],.t-flip[style*="--n:3"]{--wk:#ffc83d;--wk2:#f5a800;--wt:#1b2659}
+.t-flip[style*="--n: 4"],.t-flip[style*="--n:4"]{--wk:#7758ee;--wk2:#5a3fd0}
+.t-flip-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,1.3,.5,1)}
+.t-flip.on .t-flip-in{transform:rotateY(180deg)}
+.t-flip:hover .t-flip-in{transform:rotateY(12deg) translateY(-4px)}
+.t-flip.on:hover .t-flip-in{transform:rotateY(168deg) translateY(-4px)}
+.t-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 12px;border-radius:26px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.t-front{background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--wk) 22%,#fff) 0 46%,#fff 47%);box-shadow:inset 0 0 0 6px var(--wk),0 8px 0 var(--wk2)}
+.t-front img{width:74%;height:74%;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(23,32,79,.22))}
+.t-ftap{position:absolute;right:12px;bottom:12px;padding:4px 12px;border-radius:999px;background:var(--wk);color:var(--wt);font:700 .82rem/1.2 var(--f)}
+.t-bk{transform:rotateY(180deg);background:linear-gradient(160deg,var(--wk),var(--wk2));color:var(--wt);box-shadow:0 8px 0 var(--wk2)}
+.t-bk img{flex:0 1 46%;min-height:0;width:auto;max-width:64%;object-fit:contain;padding:6px;border-radius:18px;background:#fff}
+.t-fr{padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--ink);font:700 clamp(1.05rem,1.7vw,1.35rem)/1.3 var(--f);text-align:center}
+.t-fw{font:600 clamp(1.3rem,2.4vw,1.9rem)/1.12 var(--hand);text-align:center;overflow-wrap:anywhere}
+.t-flip.txt .t-front .t-fw{color:var(--wk2);font-size:clamp(1.4rem,2.6vw,2.1rem)}
+.t-flip.txt .t-bk .t-fw{font-size:clamp(1.5rem,2.8vw,2.2rem)}
+.t-flip.big{width:min(520px,100%,58vh);aspect-ratio:1/1.05}
+.t-flip.big .t-fr{font-size:clamp(1.3rem,3vw,2rem);padding:6px 20px}
+.t-flip.big .t-fw,.t-flip.big.txt .t-fw{font-size:clamp(2.4rem,6.5vw,4.4rem)}
+.t-flip.big .t-ftap{font-size:1rem;padding:6px 16px}
+.t-zoom-card{width:min(640px,100%)}
+@media (max-width:760px){.t-words{gap:14px}.t-vhead .t-btn{min-height:42px;padding:0 14px;font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){.t-flip-in{transition:none!important}}
