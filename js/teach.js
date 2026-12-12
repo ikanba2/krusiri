@@ -1,0 +1,201 @@
+/* KruSiri Teach mode: one lesson on one page. Data comes from window.LESSON (site/teach.py). */
+(function () {
+  'use strict';
+  var L = window.LESSON, app = document.getElementById('app'), KEY = 'ks-teach-' + L.grade + '-' + L.unit + '-' + L.no;
+  function h(tag, cls, text, attrs) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); return e; }
+  function add(p) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) p.appendChild(arguments[i]); return p; }
+  function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(KEY + k); sessionStorage.setItem(KEY + k, v); } catch (e) { return null; } }
+  function pref(k, v) { try { if (v === undefined) return localStorage.getItem('ks-teach-' + k); localStorage.setItem('ks-teach-' + k, v); } catch (e) { return null; } }
+
+  /* ---------- voice ---------- */
+  var voice = null, synth = window.speechSynthesis;
+  function pickVoice() { if (!synth) return; var vs = synth.getVoices(); voice = vs.filter(function (v) { return /en[-_]GB/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null; }
+  if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; }
+  function sayable(t) { return String(t).replace(/[_＿]{2,}|\(\s*\)|\.{4,}/g, ' blank ').replace(/[_*#|~^<>{}\[\]\\]/g, ' ').replace(/\s*\/\s*/g, ' or ').replace(/\s+/g, ' ').trim(); }
+  function speak(t, done) {
+    if (!synth) { if (done) setTimeout(done, 900); return; }
+    synth.cancel(); var u = new SpeechSynthesisUtterance(sayable(t)); u.lang = voice ? voice.lang : 'en-GB'; if (voice) u.voice = voice; u.rate = 0.85;
+    if (done) { u.onend = done; u.onerror = done; } synth.speak(u);
+  }
+  function beep() { try { var C = window.AudioContext || window.webkitAudioContext, c = new C(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(0.25, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.9); o.start(); o.stop(c.currentTime + 0.9); } catch (e) { } }
+
+  /* ---------- the steps of the plan ---------- */
+  var steps = [{ kind: 'start' }];
+  L.stages.forEach(function (st) { st.steps.forEach(function (s, i) { steps.push({ kind: 'step', stage: st.name, k: i + 1, of: st.steps.length, s: s }); }); });
+  steps.push({ kind: 'end' });
+  var total = steps.length - 2, cur = Math.min(parseInt(store('step') || '0', 10) || 0, steps.length - 1), view = 'steps', notes = pref('notes') === '1';
+  var TOOLS = [['steps', 'Steps', true], ['words', 'Words', L.words.length], ['sents', 'Sentences', L.sents.length], ['read', 'Read', L.read.length], ['quiz', 'Practice', L.quiz.length], ['game', L.games.length > 1 ? 'Games' : 'Game', L.games.length], ['sheet', 'Worksheet', !!L.sheet]].filter(function (t) { return t[2]; });
+  var NAME = { words: 'Word cards', sents: 'Key sentences', read: 'Reading', quiz: 'Practice', sheet: 'Worksheet' };
+
+  /* ---------- frame ---------- */
+  app.textContent = '';
+  var top = h('header', 't-top'), tabs = h('nav', 't-tabs', null, { 'aria-label': 'Lesson tools' }), main = h('main', 't-main'), foot = h('footer', 't-foot');
+  var back = h('a', 't-btn t-ghost t-back', '‹ Unit', { href: L.back });
+  var ttl = add(h('div', 't-title'), h('small', null, L.who), h('b', null, L.title));
+  var timerB = h('button', 't-btn t-timer', '00:00', { type: 'button', 'aria-label': 'Timer. Tap to start or pause. Double tap to reset.' });
+  var notesB = h('button', 't-btn t-ghost', 'Teacher notes', { type: 'button', 'aria-pressed': String(notes) });
+  var fsB = h('button', 't-btn t-ghost t-fs', 'Fullscreen', { type: 'button' });
+  add(top, back, ttl, timerB, notesB, document.fullscreenEnabled ? fsB : null);
+  var prevB = h('button', 't-btn t-ghost t-nav', '‹ Back', { type: 'button' }), nextB = h('button', 't-btn t-go t-nav', 'Next ›', { type: 'button' }), dots = h('div', 't-dots', null, { 'aria-hidden': 'true' });
+  add(foot, prevB, dots, nextB);
+  add(app, top, tabs, main, foot);
+  var tabB = {};
+  TOOLS.forEach(function (t) { var b = tabB[t[0]] = h('button', 't-tab', t[1], { type: 'button' }); b.onclick = function () { show(t[0]); }; tabs.appendChild(b); });
+  steps.forEach(function (_, i) { var d = h('i'); d.onclick = function () { go(i); }; dots.appendChild(d); });
+
+  /* ---------- timer ---------- */
+  var left = 0, base = 0, tick = null;
+  function fmt(s) { var m = Math.floor(s / 60); s = s % 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+  function drawTimer() { timerB.textContent = fmt(left); timerB.classList.toggle('run', !!tick); timerB.classList.toggle('done', left === 0 && base > 0); }
+  function stopTimer() { if (tick) clearInterval(tick); tick = null; drawTimer(); }
+  function setTimer(mins) { stopTimer(); base = left = Math.round(mins * 60); drawTimer(); }
+  function startTimer() { if (tick || left <= 0) return; tick = setInterval(function () { left--; if (left <= 0) { left = 0; stopTimer(); beep(); } drawTimer(); }, 1000); drawTimer(); }
+  timerB.onclick = function () { if (tick) stopTimer(); else { if (left === 0) left = base; startTimer(); } };
+  timerB.ondblclick = function () { stopTimer(); left = base; drawTimer(); };
+
+  /* ---------- views ---------- */
+  function show(v) { view = v; if (synth) synth.cancel(); render(); }
+  function go(i) { cur = Math.max(0, Math.min(steps.length - 1, i)); store('step', String(cur)); view = 'steps'; if (synth) synth.cancel(); var st = steps[cur]; setTimer(st.kind === 'step' ? st.s.min : 0); render(); }
+  function toolBtn(t) {
+    var g = /^game:(\d+)$/.exec(t), b;
+    if (g) { var gm = L.games[+g[1]]; b = h('button', 't-btn t-tool', 'Play: ' + gm.name, { type: 'button' }); b.onclick = function () { openGame(gm); }; }
+    else { b = h('button', 't-btn t-tool', NAME[t], { type: 'button' }); b.onclick = function () { show(t); }; }
+    return b;
+  }
+  function sayBtn(t, cls) { var b = h('button', cls || 't-say', t, { type: 'button' }); b.onclick = function () { [].forEach.call(main.querySelectorAll('.speaking'), function (x) { x.classList.remove('speaking'); }); b.classList.add('speaking'); speak(b.dataset.say || t, function () { b.classList.remove('speaking'); }); }; return b; }
+
+  function vSteps() {
+    var st = steps[cur], box = h('section', 't-view t-step');
+    if (st.kind === 'start') {
+      box.classList.add('t-start');
+      var txt = add(h('div', 't-start-txt'), h('p', 't-eyebrow', L.who), h('h1', 't-h1', L.title), h('p', 't-sub', L.unit));
+      var facts = h('ul', 't-facts'); [[total, total === 1 ? 'step' : 'steps'], [L.mins, 'minutes'], [L.words.length, 'words'], [L.quiz.length, 'questions']].forEach(function (f) { if (f[0]) add(facts, add(h('li'), h('b', null, String(f[0])), document.createTextNode(' ' + f[1]))); });
+      add(txt, facts);
+      if (L.goals.length) { var gl = h('ul', 't-goals'); L.goals.forEach(function (g) { gl.appendChild(h('li', null, g)); }); add(txt, h('h2', 't-h2', 'Today I can'), gl); }
+      var sb = h('button', 't-btn t-go t-big', 'Start the lesson ›', { type: 'button' }); sb.onclick = function () { go(1); }; add(txt, sb);
+      add(box, txt, L.cover ? add(h('div', 't-start-pic'), h('img', null, null, { src: L.cover, alt: '' })) : null);
+    } else if (st.kind === 'end') {
+      box.classList.add('t-end');
+      add(box, h('p', 't-eyebrow', L.who), h('h1', 't-h1', 'Well done, class!'), h('p', 't-sub', 'That is the end of ' + L.title + '.'));
+      var row = h('div', 't-row'); var gb = sayBtn('Goodbye, class. See you next time!'); add(row, gb);
+      add(box, row);
+      var links = h('div', 't-row');
+      if (L.next) add(links, h('a', 't-btn t-go t-big', 'Next period ›', { href: L.next }));
+      add(links, h('a', 't-btn t-ghost t-big', 'Back to the unit', { href: L.back })); add(box, links);
+    } else {
+      var s = st.s, meta = h('div', 't-meta');
+      add(meta, h('span', 't-stage', st.stage), h('span', 't-count', 'Step ' + cur + ' of ' + total));
+      var mb = h('button', 't-btn t-min', s.min + ' min · start timer', { type: 'button' }); mb.onclick = function () { left = base; startTimer(); }; add(meta, mb); add(box, meta);
+      if (s.say.length) { add(box, h('h2', 't-h2', 'Class talk')); var says = h('div', 't-says'); s.say.forEach(function (q) { says.appendChild(sayBtn(q)); }); add(box, says, h('p', 't-hint', 'Tap a sentence to hear it. The teacher asks and the class answers.')); }
+      else add(box, h('h2', 't-h2', 'Activity time'), h('p', 't-quiet', 'Run the activity with the class. Use the tools below, or open Teacher notes for the steps.'));
+      if (s.tools.length) { var tl = h('div', 't-tools'); add(tl, h('span', 't-tools-h', 'Use now')); s.tools.forEach(function (t) { tl.appendChild(toolBtn(t)); }); add(box, tl); }
+      if (notes) add(box, add(h('aside', 't-note', null, { lang: 'th' }), h('b', null, s.note[0]), h('p', null, s.note[1])));
+    }
+    return box;
+  }
+
+  var hideW = false, zoom = -1;
+  function vWords() {
+    var box = h('section', 't-view'), pics = L.words.some(function (w) { return w.img; }), head = add(h('div', 't-vhead'), h('h2', 't-h2', 'Word cards'));
+    if (pics) { var hb = h('button', 't-btn t-ghost', hideW ? 'Show the words' : 'Hide the words', { type: 'button' }); hb.onclick = function () { hideW = !hideW; render(); }; add(head, hb); }
+    var grid = h('div', 't-words' + (hideW ? ' hide' : ''));
+    L.words.forEach(function (w, i) {
+      var c = h('button', 't-word' + (w.img ? '' : ' txt'), null, { type: 'button' });
+      if (w.img) add(c, h('img', null, null, { src: w.img, alt: '', loading: 'lazy' }));
+      add(c, h('span', null, w.w)); c.onclick = function () { zoom = i; drawZoom(); }; grid.appendChild(c);
+    });
+    return add(box, head, grid, h('p', 't-hint', 'Tap a card to make it big and hear the word.'));
+  }
+  var zoomEl = null;
+  function drawZoom() {
+    if (zoomEl) { zoomEl.remove(); zoomEl = null; }
+    if (zoom < 0) return;
+    var w = L.words[zoom]; zoomEl = h('div', 't-zoom', null, { role: 'dialog', 'aria-label': 'Word card' });
+    var card = h('div', 't-zoom-card'); if (w.img) add(card, h('img', null, null, { src: w.img, alt: '' }));
+    var word = h('p', 't-zoom-w' + (hideW && w.img ? ' cover' : ''), w.w); word.onclick = function () { word.classList.remove('cover'); };
+    var row = h('div', 't-row'), p = h('button', 't-btn t-ghost', '‹', { type: 'button', 'aria-label': 'Previous word' }), n = h('button', 't-btn t-ghost', '›', { type: 'button', 'aria-label': 'Next word' }), sy = h('button', 't-btn t-go', 'Say it', { type: 'button' }), cl = h('button', 't-btn t-ghost', 'Close', { type: 'button' });
+    p.onclick = function () { zoom = (zoom + L.words.length - 1) % L.words.length; drawZoom(); }; n.onclick = function () { zoom = (zoom + 1) % L.words.length; drawZoom(); };
+    sy.onclick = function () { word.classList.remove('cover'); speak(w.say || w.w); }; cl.onclick = function () { zoom = -1; drawZoom(); };
+    add(row, p, sy, n, cl); add(card, word, row); add(zoomEl, card); zoomEl.onclick = function (e) { if (e.target === zoomEl) { zoom = -1; drawZoom(); } };
+    app.appendChild(zoomEl); if (!hideW || !w.img) speak(w.say || w.w);
+  }
+
+  function vSents() { var box = h('section', 't-view'), list = h('div', 't-says t-sents'); L.sents.forEach(function (s) { list.appendChild(sayBtn(s)); }); return add(box, add(h('div', 't-vhead'), h('h2', 't-h2', 'Key sentences')), list, h('p', 't-hint', 'Tap a sentence to hear it. The class says it after you.')); }
+
+  var readI = 0, reading = false;
+  function vRead() {
+    var box = h('section', 't-view'), head = add(h('div', 't-vhead'), h('h2', 't-h2', 'Reading')), r = L.read[readI] || L.read[0];
+    if (L.read.length > 1) { var pick = h('div', 't-row'); L.read.forEach(function (x, i) { var b = h('button', 't-btn ' + (i === readI ? 't-go' : 't-ghost'), x.title + (L.read.filter(function (y) { return y.title === x.title; }).length > 1 ? ' ' + (i + 1) : ''), { type: 'button' }); b.onclick = function () { readI = i; show('read'); }; pick.appendChild(b); }); add(head, pick); }
+    var page = h('div', 't-page'), lines = r.lines.map(function (t) { var b = sayBtn(t, 't-line'); page.appendChild(b); return b; });
+    var all = h('button', 't-btn t-go', 'Read to the class', { type: 'button' });
+    all.onclick = function () {
+      if (reading) { reading = false; if (synth) synth.cancel(); all.textContent = 'Read to the class'; lines.forEach(function (b) { b.classList.remove('speaking'); }); return; }
+      reading = true; all.textContent = 'Stop'; var i = 0;
+      (function nx() { lines.forEach(function (b) { b.classList.remove('speaking'); }); if (!reading || i >= lines.length || !page.isConnected) { reading = false; all.textContent = 'Read to the class'; return; } var b = lines[i++]; b.classList.add('speaking'); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); speak(b.textContent, nx); })();
+    };
+    reading = false; return add(box, head, page, add(h('div', 't-row'), all));
+  }
+
+  var qi = 0, score = 0, qdone = false;
+  function vQuiz() {
+    var box = h('section', 't-view t-quiz'), n = L.quiz.length;
+    if (qi >= n) { var ag = h('button', 't-btn t-go t-big', 'Play again', { type: 'button' }); ag.onclick = function () { qi = 0; score = 0; render(); }; return add(box, h('h2', 't-h1', 'Great work!'), h('p', 't-sub', 'First-try score: ' + score + ' out of ' + n), add(h('div', 't-row'), ag)); }
+    var q = L.quiz[qi], opts = q.opts.slice(), first = true; if (!(opts.length === 2 && opts[0] === 'True')) opts.sort(function () { return Math.random() - 0.5; });
+    var qt = h('p', 't-q', q.q), row = h('div', 't-opts n' + opts.length), nx = h('button', 't-btn t-go t-big', qi + 1 < n ? 'Next question ›' : 'See the score ›', { type: 'button' }); nx.hidden = true; nx.onclick = function () { qi++; render(); };
+    opts.forEach(function (o, i) {
+      var b = h('button', 't-opt c' + (i % 4), o, { type: 'button' });
+      b.onclick = function () {
+        if (qdone) return;
+        if (o === q.a) { qdone = true; b.classList.add('ok'); if (first) score++; var full = (q.q.match(/___/g) || []).length === 1 ? q.q.replace('___', q.a) : q.a; if (full !== q.a) { qt.textContent = ''; var parts = q.q.split('___'); add(qt, document.createTextNode(parts[0]), h('mark', null, q.a), document.createTextNode(parts[1])); } speak(opts[0] === 'True' && opts.length === 2 ? q.a : full); nx.hidden = false; nx.focus(); }
+        else { first = false; b.classList.add('no'); b.disabled = true; }
+      };
+      row.appendChild(b);
+    });
+    qdone = false;
+    var hear = h('button', 't-btn t-ghost', 'Hear it', { type: 'button' }); hear.onclick = function () { speak(q.q); };
+    return add(box, add(h('div', 't-vhead'), h('h2', 't-h2', 'Practice'), h('span', 't-count', 'Question ' + (qi + 1) + ' of ' + n), hear), qt, row, add(h('div', 't-row'), nx));
+  }
+
+  function vGame() {
+    var box = h('section', 't-view'), grid = h('div', 't-games');
+    L.games.forEach(function (g) { var c = h('button', 't-game-card', null, { type: 'button' }); var im = h('img', null, null, { src: g.cover, alt: '', loading: 'lazy' }); im.onerror = function () { im.remove(); }; add(c, im, h('b', null, g.name), h('span', 't-btn t-go', 'Play')); c.onclick = function () { openGame(g); }; grid.appendChild(c); });
+    return add(box, add(h('div', 't-vhead'), h('h2', 't-h2', L.games.length > 1 ? 'Class games' : 'Class game')), grid, h('p', 't-hint', 'The game opens on top of the lesson. Close it to come back to your step.'));
+  }
+  var gameEl = null;
+  function openGame(g) {
+    if (synth) synth.cancel(); closeGame();
+    gameEl = h('div', 't-gamebox', null, { role: 'dialog', 'aria-label': g.name });
+    var bar = h('div', 't-gamebar'), cl = h('button', 't-btn t-go', '‹ Back to the lesson', { type: 'button' }); cl.onclick = closeGame;
+    add(bar, cl, h('b', null, g.name), h('a', 't-btn t-ghost', 'Open in a new tab', { href: g.url, target: '_blank', rel: 'noopener' }));
+    add(gameEl, bar, h('iframe', null, null, { src: g.url, title: g.name, allow: 'fullscreen; autoplay', allowfullscreen: '' })); app.appendChild(gameEl); cl.focus();
+  }
+  function closeGame() { if (gameEl) { gameEl.remove(); gameEl = null; } }
+
+  function vSheet() {
+    var s = L.sheet, box = h('section', 't-view t-sheet'), txt = add(h('div', 't-sheet-txt'), h('h2', 't-h2', 'Worksheet ' + s.id), h('p', 't-sub', s.title), h('p', 't-quiet', 'Open the A4 worksheet to show it on the screen or to print it.'), h('a', 't-btn t-go t-big', 'Open the worksheet PDF', { href: s.url, target: '_blank', rel: 'noopener' }));
+    return add(box, s.thumb ? add(h('a', 't-sheet-pic', null, { href: s.url, target: '_blank', rel: 'noopener', 'aria-label': 'Open worksheet ' + s.id }), h('img', null, null, { src: s.thumb, alt: '' })) : null, txt);
+  }
+
+  var VIEWS = { steps: vSteps, words: vWords, sents: vSents, read: vRead, quiz: vQuiz, game: vGame, sheet: vSheet };
+  function render() {
+    main.textContent = ''; main.appendChild(VIEWS[view]()); main.scrollTop = 0;
+    Object.keys(tabB).forEach(function (k) { tabB[k].classList.toggle('on', k === view); if (k === view) tabB[k].setAttribute('aria-current', 'true'); else tabB[k].removeAttribute('aria-current'); });
+    foot.hidden = view !== 'steps'; prevB.disabled = cur === 0; nextB.hidden = cur === steps.length - 1; nextB.textContent = cur === 0 ? 'Start ›' : 'Next ›';
+    [].forEach.call(dots.children, function (d, i) { d.className = i === cur ? 'on' : i < cur ? 'past' : ''; });
+    notesB.setAttribute('aria-pressed', String(notes)); notesB.classList.toggle('on', notes);
+    timerB.hidden = !(view === 'steps' && steps[cur].kind === 'step') && !tick;
+  }
+  prevB.onclick = function () { go(cur - 1); }; nextB.onclick = function () { go(cur + 1); };
+  notesB.onclick = function () { notes = !notes; pref('notes', notes ? '1' : '0'); render(); };
+  fsB.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () { }); };
+  document.addEventListener('fullscreenchange', function () { fsB.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen'; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { if (gameEl) closeGame(); else if (zoom >= 0) { zoom = -1; drawZoom(); } return; }
+    if (gameEl || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if (zoom >= 0) { if (e.key === 'ArrowRight') { zoom = (zoom + 1) % L.words.length; drawZoom(); } if (e.key === 'ArrowLeft') { zoom = (zoom + L.words.length - 1) % L.words.length; drawZoom(); } return; }
+    if (view !== 'steps') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') go(cur + 1); if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(cur - 1);
+  });
+  window.KSTEACH = { state: function () { return { view: view, step: cur, steps: steps.length, tools: TOOLS.map(function (t) { return t[0]; }) }; }, go: go, show: show };
+  go(cur);
+})();

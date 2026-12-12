@@ -518,3 +518,10 @@ body.live.menu-open{overflow:hidden}
 /* กดแล้วยุบเล็กน้อย */
 .kd:active,.inner .ucard:active,.game:active,.l-game:active,.inner a.mchip:active,.inner .chip:active{scale:.97;transition:scale .08s}
 @media (prefers-reduced-motion:reduce){.ksw body::before{display:none}.ksw main{animation:none}}
+
+/* Teach button on each period (v12 · โหมดสอน) */
+.inner .periods li .pbody{flex:1;min-width:0}
+.inner .pteach{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;
+  box-shadow:0 4px 0 var(--blue2);transition:transform .2s var(--pop)}
+.inner .pteach:hover{transform:translateY(-2px)}
+.inner .pteach:active{scale:.96}
