@@ -20,13 +20,16 @@
     return sp.act('idle');
   }
   K.mkHero = mkHero;
+  /* waist-up view: a big character cut off at the line y = cut */
+  function halfHero(s, key, x, cut, H) { var m = D.heroes[key], sp = mkHero(s, key, x, cut + H * 0.45, H); sp.setCrop(0, 0, m.fw, m.fh * 0.55); return sp; }
+  K.halfHero = halfHero;
   function stage(s, dim) { s.act.dim = s.act.dim != null ? s.act.dim : (dim || 0); K.back(s); K.bar(s); }
   function banner(s, w, y) {
-    y = y || 100; KS.panel(s, 640 - w / 2, y, w, 84, { radius: 28, alpha: 0.96, id: 'banner' });
-    s.qt = KS.text(s, 640 - 60, y + 42, '', { size: 34, color: C.ink, id: 'q' }); s.qw = w - 190;
-    KS.button(s, 640 + w / 2 - 78, y + 42, 124, 60, 'Hear', { style: 'sun', size: 24, id: 'hear', onTap: function () { if (s.sayText) KS.speak(s.sayText); } });
+    y = y || 92; KS.panel(s, 640 - w / 2, y, w, 104, { radius: 28, alpha: 0.96, id: 'banner' });
+    s.qt = KS.text(s, 640 - 60, y + 52, '', { size: 46, color: C.ink, id: 'q' }); s.qw = w - 190;
+    KS.button(s, 640 + w / 2 - 78, y + 52, 128, 68, 'Hear', { style: 'sun', size: 28, id: 'hear', onTap: function () { if (s.sayText) KS.speak(s.sayText); } });
   }
-  function setQ(s, text, say, quiet) { s.qt.setText(text).setScale(1); shrink(s.qt, s.qw); s.sayText = say || text; if (!quiet && s.act.speak !== false) s.time.delayedCall(250, function () { KS.speak(s.sayText); }); }
+  function setQ(s, text, say, quiet) { var q = s.qt; q.setScale(1).setFontSize(46).setWordWrapWidth(null).setAlign('center').setText(text); if (q.width > s.qw) { q.setFontSize(38).setWordWrapWidth(s.qw, true); if (q.height > 96) q.setScale(96 / q.height); } s.sayText = say || text; if (!quiet && s.act.speak !== false) s.time.delayedCall(250, function () { KS.speak(s.sayText); }); }
   function huds(s) { s.score = 0; s.lives = 3; s.hScore = K.hud(s, 'score', 310, 'Score 0'); s.hLives = K.hud(s, 'lives', 970, 'Lives 3'); }
   function gain(s, n, x, y) { s.score += n; s.hScore.setLabel('Score ' + s.score); KS.bump(s, s.hScore); KS.sfx('ok'); if (x != null) KS.burst(s, x, y); }
   function lose(s) { s.lives--; s.hLives.setLabel('Lives ' + Math.max(0, s.lives)); KS.sfx('no'); s.cameras.main.shake(160, 0.006); if (s.lives <= 0 && !s.over) { s.over = true; s.time.delayedCall(900, function () { K.results(s, 'Game over', 'Score ' + s.score, 'Best ' + K.best(s.act.id, s.score)); }); return true; } return false; }
@@ -39,8 +42,8 @@
     b.ksImg = s.add.image(0, -14, 'logo'); b.add(b.ksImg); b.ksLabel.setColor(C.ink);
     b.setItem = function (it) {
       var w0 = typeof it === 'string' ? it : it.w, k = typeof it === 'string' ? (s.act.optArt && s.act.optArt[it]) : it.k, pic = K.has(s, k);
-      b.ksItem = w0; b.ksImg.setVisible(pic); b.ksLabel.setScale(1).setText(o.noLabel && pic ? '' : w0).setFontSize(pic ? Math.min(26, h * 0.16) : Math.min(34, h * 0.3)).setWordWrapWidth(w0.indexOf(' ') < 0 ? null : w - 20, true);
-      if (pic) { b.ksImg.setTexture('a-' + k); fit(b.ksImg, w - 24, h - (o.noLabel ? 20 : 60)); b.ksImg.setY(o.noLabel ? 0 : -16); b.ksLabel.setY(h / 2 - 24); } else b.ksLabel.setY(0);
+      b.ksItem = w0; b.ksImg.setVisible(pic); b.ksLabel.setScale(1).setText(o.noLabel && pic ? '' : w0).setFontSize(pic ? Math.min(32, h * 0.19) : Math.min(46, h * 0.36)).setWordWrapWidth(w0.indexOf(' ') < 0 ? null : w - 20, true);
+      if (pic) { b.ksImg.setTexture('a-' + k); fit(b.ksImg, w - 24, h - (o.noLabel ? 20 : 60)); b.ksImg.setY(o.noLabel ? 0 : -16); b.ksLabel.setY(h / 2 - 27); } else b.ksLabel.setY(0);
       shrink(b.ksLabel, w - 16); if (!pic && b.ksLabel.height * b.ksLabel.scaleY > h - 14) b.ksLabel.setScale((h - 14) / b.ksLabel.height); return b;
     };
     return it != null ? b.setItem(it) : b;
@@ -52,9 +55,9 @@
     create() {
       var s = this, a = s.act; s.pal = null; s.hero2 = null; stage(s); s.teams = a.mode === 'teams'; s.items = items(s); s.r = 0; s.opts = []; s.pts = [0, 0]; s.turn = 0;
       if (s.teams) { s.score = 0; s.lives = 9; s.hA = K.hud(s, 'red', 310, 'Red 0', 'pillR'); s.hB = K.hud(s, 'blue', 970, 'Blue 0', 'pillB'); } else huds(s);
-      banner(s, 980); s.gy = 548;
-      s.hero = mkHero(s, a.hero || D.cast[0], s.teams ? 200 : 250, s.gy, 290);
-      if (s.teams) { s.hero2 = mkHero(s, a.hero2 || D.cast[1], 1080, s.gy, 290); s.hero2.setFlipX(true); }
+      banner(s, 980); s.gy = 548; s.cut = 566; s.HH = s.teams ? 560 : 640;
+      s.hero = halfHero(s, a.hero || D.cast[0], s.teams ? 200 : 250, s.cut, s.HH);
+      if (s.teams) { s.hero2 = halfHero(s, a.hero2 || D.cast[1], 1080, s.cut, s.HH); s.hero2.setFlipX(true); }
       s.pals = a.pals || [D.cast[1] || D.cast[0]]; s.mi = 0; s.per = Math.ceil(s.items.length / s.pals.length); s.barG = s.add.graphics();
       s.spawn(); s.deal();
       KS.state = function () { var b = s.opts.filter(function (o) { return o.ksOpt === s.it.a; })[0]; return { scene: 'Battle', round: s.r + 1, of: s.items.length, tap: s.lock ? null : b && b.ksId, lives: s.lives, score: s.score, pts: s.pts, over: s.over }; };
@@ -64,7 +67,7 @@
     spawn() {
       var s = this, x = s.teams ? 640 : 1010, old = s.pal, key = s.pals[s.mi % s.pals.length], human = key.indexOf('h_') === 0;
       if (old) s.tweens.add({ targets: old, alpha: 0, x: old.x + (s.teams ? 0 : 120), duration: 320, onComplete: function () { old.destroy(); } });
-      var p = s.pal = mkHero(s, key, s.teams ? 640 : 1420, s.gy, s.act.palH || (human ? 290 : 300)); if (human && !s.teams) p.setFlipX(true);
+      var p = s.pal = human ? halfHero(s, key, s.teams ? 640 : 1500, s.cut, s.HH) : mkHero(s, key, s.teams ? 640 : 1420, s.gy, s.act.palH || 300); if (human && !s.teams) p.setFlipX(true); p.ksY = p.y;
       s.px = x; s.got = 0; s.seen = 0; s.need = Math.min(s.per, s.items.length - s.r);
       if (s.teams) { p.setAlpha(0); s.tweens.add({ targets: p, alpha: 1, duration: 400 }); } else { p.act('walk'); s.tweens.add({ targets: p, x: x, duration: 900, onComplete: function () { if (p.active) p.act('talk'); } }); }
       s.drawBar();
@@ -76,7 +79,7 @@
       setQ(s, (s.teams ? (s.turn ? 'Blue: ' : 'Red: ') : '') + (it.q || s.act.ask), it.say || it.q);
       s.qt.setColor(s.teams ? (s.turn ? C.blueDeep : C.redDeep) : C.ink);
       if (p.cur() !== 'walk') p.act('talk'); s.time.delayedCall(1900, function () { if (p.active && p === s.pal && p.cur() === 'talk') p.act('idle'); });
-      o.forEach(function (t, i) { var b = KS.button(s, 50 + w / 2 + i * (w + 14), 632, w, 116, t, { style: ['main', 'pink', 'teal', 'vio'][i % 4], size: 32, radius: 28, id: 'opt-' + i, fast: true, onTap: function () { s.pick(b, t); } }); b.ksOpt = t; b.ksLabel.setWordWrapWidth(w - 24, true).setAlign('center'); if (b.ksLabel.height > 100) b.ksLabel.setScale(100 / b.ksLabel.height); shrink2(b.ksLabel, w - 20); s.opts.push(b); KS.pop(s, b, 1, 240 + i * 50); });
+      o.forEach(function (t, i) { var b = KS.button(s, 50 + w / 2 + i * (w + 14), 632, w, 116, t, { style: ['main', 'pink', 'teal', 'vio'][i % 4], size: 44, radius: 28, id: 'opt-' + i, fast: true, onTap: function () { s.pick(b, t); } }); b.ksOpt = t; b.ksLabel.setWordWrapWidth(w - 24, true).setAlign('center'); if (b.ksLabel.height > 100) b.ksLabel.setScale(100 / b.ksLabel.height); shrink2(b.ksLabel, w - 20); s.opts.push(b); KS.pop(s, b, 1, 240 + i * 50); });
     }
     next(wait) {
       var s = this; s.seen++; var done = s.seen >= s.need;
@@ -86,8 +89,8 @@
       var s = this, me = s.teams && s.turn ? s.hero2 : s.hero, p = s.pal; if (s.lock || s.over) return;
       if (t === s.it.a) {
         s.lock = true; b.setStyle('good'); me.act('talk'); if (s.act.sayAnswer !== false) KS.speak(t);
-        s.got++; s.drawBar(); p.act('yes', 'idle'); s.tweens.add({ targets: p, y: s.gy - 26, duration: 150, yoyo: true, ease: 'Sine.easeOut' });
-        if (s.teams) { s.pts[s.turn]++; (s.turn ? s.hB : s.hA).setLabel((s.turn ? 'Blue ' : 'Red ') + s.pts[s.turn]); KS.sfx('ok'); KS.burst(s, me.x, s.gy - 300); } else gain(s, 10, s.px, s.gy - 300);
+        s.got++; s.drawBar(); p.act('yes', 'idle'); s.tweens.add({ targets: p, y: p.ksY - 22, duration: 150, yoyo: true, ease: 'Sine.easeOut' });
+        if (s.teams) { s.pts[s.turn]++; (s.turn ? s.hB : s.hA).setLabel((s.turn ? 'Blue ' : 'Red ') + s.pts[s.turn]); KS.sfx('ok'); KS.burst(s, me.x, 300); } else gain(s, 10, s.px, 300);
         s.time.delayedCall(700, function () { if (me.active && !s.over) me.act('cheer'); });
         s.next(1500);
       } else if (s.teams) {

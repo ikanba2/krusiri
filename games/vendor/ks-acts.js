@@ -34,16 +34,16 @@
     } else KS.bg(s);
   }
   function bar(s) { KS.topBar(s, { left: { w: 150, label: '‹ Menu', id: 'menu', onTap: function () { stopTalk(); s.scene.start('Title'); } }, title: s.act.label }); shrink(s.ksReg[s.ksReg.length - (KS.fsInfo().stand ? 2 : 3)].obj, 430); }
-  function hud(s, id, x, label, style) { return KS.button(s, x, 50, 150, 50, label, { static: true, style: style || 'pillV', size: 22, font: 'body', id: id }); }
+  function hud(s, id, x, label, style) { return KS.button(s, x, 50, 150, 50, label, { static: true, style: style || 'pillV', size: 26, font: 'body', id: id }); }
   function results(s, title, big, line) {
     var c = s.add.container(0, 0).setDepth(300); KS.reg(s, 'modal', 'results', c);
     c.add(s.add.rectangle(640, 360, 1280, 720, 0x17204f, 0.55).setInteractive());
     c.add(KS.panel(s, 320, 150, 640, 420, { radius: 40, alpha: 1, id: 'res-card' }));
     c.add(shrink(KS.text(s, 640, 222, title, { size: 52, color: C.violet, id: 'res-title' }), 580));
     c.add(shrink(KS.text(s, 640, 304, big, { size: 60, color: C.ink, id: 'res-score' }), 580));
-    c.add(KS.text(s, 640, 372, line, { size: 26, font: 'body', color: C.muted, id: 'res-line' }));
-    c.add(KS.button(s, 500, 480, 250, 86, 'Play again', { style: 'main', size: 32, id: 'again', onTap: function () { s.scene.restart(); } }));
-    c.add(KS.button(s, 780, 480, 250, 86, 'Menu', { style: 'soft', size: 32, id: 'res-menu', onTap: function () { s.scene.start('Title'); } }));
+    c.add(KS.text(s, 640, 372, line, { size: 31, font: 'body', color: C.muted, id: 'res-line' }));
+    c.add(KS.button(s, 500, 480, 250, 86, 'Play again', { style: 'main', size: 38, id: 'again', onTap: function () { s.scene.restart(); } }));
+    c.add(KS.button(s, 780, 480, 250, 86, 'Menu', { style: 'soft', size: 38, id: 'res-menu', onTap: function () { s.scene.start('Title'); } }));
     c.setAlpha(0); s.tweens.add({ targets: c, alpha: 1, duration: 260 });
     KS.sfx('win'); KS.burst(s, 640, 200); s.time.delayedCall(260, function () { KS.burst(s, 400, 260); KS.burst(s, 880, 260); });
   }
@@ -79,7 +79,7 @@
       var logo = s.add.image(640, 170, 'logo'); fit(logo, 104, 104);
       s.tweens.add({ targets: logo, angle: { from: -5, to: 5 }, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       shrink(KS.text(s, 640, 264, D.title, { size: 64, color: C.violet, stroke: '#ffffff', strokeW: 10, id: 'game-title' }), 780);
-      shrink(KS.text(s, 640, 322, D.subtitle, { size: 23, font: 'body', color: C.muted, id: 'game-sub' }), 780);
+      shrink(KS.text(s, 640, 322, D.subtitle, { size: 27, font: 'body', color: C.muted, id: 'game-sub' }), 780);
       var cols = n <= 2 ? n : n <= 4 ? 2 : 3, rows = Math.ceil(n / cols), bw = cols === 3 ? 262 : 380, bh = rows > 1 ? 112 : 130, gx = 16, gy = 16;
       var y0 = 360 + (336 - rows * bh - (rows - 1) * gy) / 2 + bh / 2;
       ACTS.forEach(function (a, i) {
@@ -98,12 +98,12 @@
     create() {
       var s = this, W = s.W = s.act.words; s.i = 0; s.open = false; back(s); bar(s);
       KS.panel(s, 190, 94, 900, 456, { radius: 40, alpha: 0.95, id: 'card' });
-      s.count = KS.button(s, 280, 140, 130, 50, '', { static: true, style: 'pillV', size: 24, font: 'body', id: 'count' });
+      s.count = KS.button(s, 280, 140, 130, 50, '', { static: true, style: 'pillV', size: 28, font: 'body', id: 'count' });
       s.pic = s.add.image(640, 270, 'logo'); s.word = KS.text(s, 640, 470, '', { size: 64, color: C.ink, id: 'word' });
-      KS.button(s, 250, 624, 200, 92, 'Back', { style: 'soft', size: 32, id: 'prev', onTap: function () { s.go(-1); } });
-      s.show = KS.button(s, 510, 624, 280, 92, 'Show the word', { style: 'sun', size: 30, id: 'show', onTap: function () { s.reveal(); } });
-      KS.button(s, 790, 624, 240, 92, 'Say it', { style: 'main', size: 32, id: 'say', onTap: function () { s.reveal(); KS.speak(W[s.i].say || W[s.i].w); } });
-      KS.button(s, 1040, 624, 200, 92, 'Next', { style: 'pink', size: 32, id: 'next', onTap: function () { s.go(1); } });
+      KS.button(s, 250, 624, 200, 92, 'Back', { style: 'soft', size: 38, id: 'prev', onTap: function () { s.go(-1); } });
+      s.show = KS.button(s, 510, 624, 280, 92, 'Show the word', { style: 'sun', size: 35, id: 'show', onTap: function () { s.reveal(); } });
+      KS.button(s, 790, 624, 240, 92, 'Say it', { style: 'main', size: 38, id: 'say', onTap: function () { s.reveal(); KS.speak(W[s.i].say || W[s.i].w); } });
+      KS.button(s, 1040, 624, 200, 92, 'Next', { style: 'pink', size: 38, id: 'next', onTap: function () { s.go(1); } });
       s.draw();
       KS.state = function () { return { scene: 'Cards', i: s.i, n: W.length, open: s.open }; }; s.ksReady = true;
     }
@@ -130,11 +130,11 @@
       if (s.wide) KS.panel(s, 40, 100, 1200, 356, { radius: 32, alpha: 0.95, id: 'prompt' });
       else KS.panel(s, 40, 100, 430, 590 - s.skinH, { radius: 36, alpha: 0.95, id: 'prompt' });
       s.px = s.wide ? 640 : 255; s.pcy = s.wide ? 278 : 100 + (590 - s.skinH) / 2;
-      s.round = KS.text(s, s.wide ? 150 : 255, 136, '', { size: 22, font: 'body', color: C.muted, id: 'round' });
+      s.round = KS.text(s, s.wide ? 150 : 255, 136, '', { size: 26, font: 'body', color: C.muted, id: 'round' });
       s.pic = s.add.image(s.px, s.pcy - 40, 'logo').setVisible(false);
       s.clue = KS.text(s, s.px, s.pcy - 30, '', { size: 44, color: C.ink, id: 'clue', wrap: 390, lineSpacing: 4 }).setVisible(false);
-      s.ask = KS.text(s, s.px, s.wide ? 420 : 100 + (590 - s.skinH) - 150, '', { size: 25, font: 'body', color: C.muted, id: 'ask', wrap: s.wide ? 1100 : 390 });
-      if (!s.wide) s.hear = KS.button(s, 255, 100 + (590 - s.skinH) - 62, 220, 76, 'Hear it', { style: 'sun', size: 28, id: 'hear', onTap: function () { if (s.sayText) KS.speak(s.sayText); } });
+      s.ask = KS.text(s, s.px, s.wide ? 420 : 100 + (590 - s.skinH) - 150, '', { size: 30, font: 'body', color: C.muted, id: 'ask', wrap: s.wide ? 1100 : 390 });
+      if (!s.wide) s.hear = KS.button(s, 255, 100 + (590 - s.skinH) - 62, 220, 76, 'Hear it', { style: 'sun', size: 33, id: 'hear', onTap: function () { if (s.sayText) KS.speak(s.sayText); } });
       if (a.skin) s.track();
       s.deal();
       KS.state = function () { return { scene: 'Choose', kind: s.kind, round: s.r + 1, of: s.items.length, answer: s.ans, score: s.score, lives: s.lives, pts: s.pts, turn: s.turn, over: s.over, wait: !!s.wait }; };
@@ -146,12 +146,12 @@
       s.goal = s.items.length;
       if (a.skin === 'fuel') {
         s.fuelG = s.add.graphics(); s.tok = [s.add.image(110, y + 3, has(s, a.token) ? A(a.token) : 'logo')]; fit(s.tok[0], 74, 74);
-        KS.text(s, 1160, y + 3, 'GO!', { size: 30, color: C.pink, id: 'goal' });
+        KS.text(s, 1160, y + 3, 'GO!', { size: 35, color: C.pink, id: 'goal' });
       } else {
         var g = s.add.graphics(); g.lineStyle(3, 0xd6e0ff, 1); g.lineBetween(70, y + 3, 1150, y + 3);
-        KS.text(s, 1186, y + 3, 'Finish', { size: 22, font: 'body', color: C.muted, id: 'goal' });
+        KS.text(s, 1186, y + 3, 'Finish', { size: 26, font: 'body', color: C.muted, id: 'goal' });
         s.goal = Math.ceil(s.items.length / 2);
-        s.tok = [KS.button(s, 100, y - 16, 92, 34, 'Red', { static: true, style: 'red', size: 18, font: 'body', id: 'run-red' }), KS.button(s, 100, y + 22, 92, 34, 'Blue', { static: true, style: 'blue', size: 18, font: 'body', id: 'run-blue' })];
+        s.tok = [KS.button(s, 100, y - 16, 92, 34, 'Red', { static: true, style: 'red', size: 21, font: 'body', id: 'run-red' }), KS.button(s, 100, y + 22, 92, 34, 'Blue', { static: true, style: 'blue', size: 21, font: 'body', id: 'run-blue' })];
       }
     }
     move() {
@@ -181,18 +181,18 @@
       var showPic = has(s, it.k) && (k === 'pic' || k === 'tiles' || k === 'text' || k === 'clues');
       if (k === 'table') s.table(it);
       else if (k === 'missing') s.missing(it);
-      else if (k === 'clues') { s.clueN = 1; s.drawClues(); s.extra.push(KS.button(s, 255, s.pcy + 96, 230, 60, 'Next clue', { style: 'soft', size: 24, id: 'more', onTap: function () { if (s.clueN < it.clues.length) { s.clueN++; s.used++; s.drawClues(); } } })); }
+      else if (k === 'clues') { s.clueN = 1; s.drawClues(); s.extra.push(KS.button(s, 255, s.pcy + 96, 230, 60, 'Next clue', { style: 'soft', size: 28, id: 'more', onTap: function () { if (s.clueN < it.clues.length) { s.clueN++; s.used++; s.drawClues(); } } })); }
       else {
         if (showPic) { s.pic.setTexture(A(it.k)).setVisible(true).setPosition(s.px, s.pcy - (it.q ? 90 : 50)); KS.pop(s, s.pic, fit(s.pic, 350, it.q ? 210 : 290), 300); }
         var txt = k === 'listen' ? 'Listen!' : (it.q || (showPic ? '' : it.a));
-        if (txt) { s.clue.setVisible(true).setText(txt).setFontSize(txt.length > 60 ? 28 : txt.length > 28 ? 34 : 44).setPosition(s.px, showPic ? s.pcy + 70 : s.pcy - 50); s.clue.setScale(1); if (s.clue.height > (showPic ? 130 : 300)) s.clue.setScale((showPic ? 130 : 300) / s.clue.height); }
+        if (txt) { s.clue.setVisible(true).setText(txt).setFontSize(txt.length > 60 ? 34 : txt.length > 28 ? 40 : 50).setPosition(s.px, showPic ? s.pcy + 70 : s.pcy - 50); s.clue.setScale(1); if (s.clue.height > (showPic ? 130 : 300)) s.clue.setScale((showPic ? 130 : 300) / s.clue.height); }
         if (k === 'tiles') s.tiles();
       }
       var opts = it.opts || a.opts, picOpt = !!a.optArt, list = (a.fixed || opts.length === 2 && (opts[0] === 'True' || opts[0] === 'Yes')) ? opts.slice() : shuffle(opts);
       if (list.length > 4) { list = shuffle([it.a].concat(shuffle(list.filter(function (o) { return o !== it.a; })).slice(0, 3))); }
       var pos = s.grid(list.length, picOpt);
       list.forEach(function (o, i) {
-        var p = pos[i], b = KS.button(s, p[0], p[1], p[2], p[3], picOpt ? '' : o, { style: picOpt ? 'pic' : STYLES[i % 4], size: 34, radius: 30, id: 'opt-' + i, fast: true, onTap: function () { s.pick(b, o); } });
+        var p = pos[i], b = KS.button(s, p[0], p[1], p[2], p[3], picOpt ? '' : o, { style: picOpt ? 'pic' : STYLES[i % 4], size: 40, radius: 30, id: 'opt-' + i, fast: true, onTap: function () { s.pick(b, o); } });
         if (picOpt) {
           var key = a.optArt[o], im = s.add.image(0, -18, s.textures.exists('b-' + key) ? 'b-' + key : A(key)); fit(im, p[2] - 24, p[3] - 74); b.add(im);
           var t = s.add.text(0, p[3] / 2 - 30, o, { fontFamily: KS.HF, fontSize: '28px', fontStyle: '600', color: C.ink, resolution: 2 }).setOrigin(0.5); shrink(t, p[2] - 20); b.add(t); b.ksLabel = t;
@@ -201,11 +201,11 @@
       });
       KS.sfx('swish'); if (k === 'listen' || a.speak) s.time.delayedCall(350, function () { KS.speak(s.sayText); });
     }
-    drawClues() { var s = this; s.clue.setVisible(true).setFontSize(30).setText(s.it.clues.slice(0, s.clueN).join('\n')).setPosition(s.px, s.pcy - 90).setScale(1); if (s.clue.height > 250) s.clue.setScale(250 / s.clue.height); }
+    drawClues() { var s = this; s.clue.setVisible(true).setFontSize(38).setText(s.it.clues.slice(0, s.clueN).join('\n')).setPosition(s.px, s.pcy - 90).setScale(1); if (s.clue.height > 250) s.clue.setScale(250 / s.clue.height); }
     tiles() {   // the picture hides behind 9 tiles: tap a tile to peek
       var s = this, n = 3, w = 116, x0 = s.px - w * 1.5, y0 = s.pic.y - w * 1.5;
       for (var i = 0; i < 9; i++) (function (i) {
-        var b = KS.button(s, x0 + (i % n + 0.5) * w, y0 + (Math.floor(i / n) + 0.5) * w, w - 4, w - 4, String(i + 1), { style: STYLES[i % 4], size: 30, radius: 14, id: 'tile-' + i, onTap: function () { s.used++; KS.sfx('pop'); b.setVisible(false); b.setEnabled(false); } });
+        var b = KS.button(s, x0 + (i % n + 0.5) * w, y0 + (Math.floor(i / n) + 0.5) * w, w - 4, w - 4, String(i + 1), { style: STYLES[i % 4], size: 35, radius: 14, id: 'tile-' + i, onTap: function () { s.used++; KS.sfx('pop'); b.setVisible(false); b.setEnabled(false); } });
         s.extra.push(b);
       })(i);
       fit(s.pic, 340, 340); s.pic.setY(y0 + w * 1.5); s.clue.setVisible(false);
@@ -221,13 +221,13 @@
       var s = this, t = s.act.table, cw = Math.min(200, 1000 / t.cols.length), rh = Math.min(92, 208 / t.rows.length), x0 = 640 - (t.cols.length * cw + 130) / 2 + 130, y0 = 168;
       if (s.tb) return; s.tb = true;   // drawn once
       var g = s.add.graphics(); g.lineStyle(2, 0xd6e0ff, 1);
-      t.cols.forEach(function (c, i) { KS.text(s, x0 + (i + 0.5) * cw, y0 - 20, c, { size: 24, color: C.violet, id: 'col-' + i }); });
+      t.cols.forEach(function (c, i) { KS.text(s, x0 + (i + 0.5) * cw, y0 - 20, c, { size: 28, color: C.violet, id: 'col-' + i }); });
       t.rows.forEach(function (r, j) {
-        KS.text(s, x0 - 66, y0 + (j + 0.5) * rh + 8, r, { size: 22, font: 'body', color: C.ink, id: 'row-' + j });
+        KS.text(s, x0 - 66, y0 + (j + 0.5) * rh + 8, r, { size: 26, font: 'body', color: C.ink, id: 'row-' + j });
         t.cols.forEach(function (c, i) {
           g.strokeRoundedRect(x0 + i * cw + 4, y0 + j * rh + 12, cw - 8, rh - 8, 12); var v = t.cells[j][i];
-          if (has(s, t.art && t.art[v])) { var im = s.add.image(x0 + (i + 0.3) * cw, y0 + (j + 0.5) * rh + 8, A(t.art[v])); fit(im, rh - 20, rh - 20); KS.text(s, x0 + (i + 0.68) * cw, y0 + (j + 0.5) * rh + 8, v, { size: 19, font: 'body', color: C.ink }); }
-          else KS.text(s, x0 + (i + 0.5) * cw, y0 + (j + 0.5) * rh + 8, v, { size: 22, font: 'body', color: C.ink });
+          if (has(s, t.art && t.art[v])) { var im = s.add.image(x0 + (i + 0.3) * cw, y0 + (j + 0.5) * rh + 8, A(t.art[v])); fit(im, rh - 20, rh - 20); KS.text(s, x0 + (i + 0.68) * cw, y0 + (j + 0.5) * rh + 8, v, { size: 22, font: 'body', color: C.ink }); }
+          else KS.text(s, x0 + (i + 0.5) * cw, y0 + (j + 0.5) * rh + 8, v, { size: 26, font: 'body', color: C.ink });
         });
       });
       s.clue.setVisible(false);
@@ -281,9 +281,9 @@
       });
       var hub = s.add.graphics(); hub.fillStyle(0xffffff, 1); hub.fillCircle(cx, cy, 34); hub.fillStyle(0x1b2659, 1); hub.fillTriangle(cx - 22, cy - r - 22, cx + 22, cy - r - 22, cx, cy - r + 26);
       s.out = KS.text(s, 940, 300, a.intro || 'Spin the wheel!', { size: 46, color: C.ink, id: 'out', wrap: 540, lineSpacing: 6 });
-      s.tip = KS.text(s, 940, 470, a.tip || '', { size: 26, font: 'body', color: C.muted, id: 'tip', wrap: 520 });
-      s.spinB = KS.button(s, 810, 610, 250, 96, 'Spin', { style: 'pink', size: 40, id: 'spin', onTap: function () { s.spin(); } });
-      KS.button(s, 1080, 610, 230, 96, 'Say it', { style: 'main', size: 32, id: 'say', onTap: function () { if (s.cur != null) KS.speak(a.say ? a.say[s.cur] : seg[s.cur]); } });
+      s.tip = KS.text(s, 940, 470, a.tip || '', { size: 31, font: 'body', color: C.muted, id: 'tip', wrap: 520 });
+      s.spinB = KS.button(s, 810, 610, 250, 96, 'Spin', { style: 'pink', size: 47, id: 'spin', onTap: function () { s.spin(); } });
+      KS.button(s, 1080, 610, 230, 96, 'Say it', { style: 'main', size: 38, id: 'say', onTap: function () { if (s.cur != null) KS.speak(a.say ? a.say[s.cur] : seg[s.cur]); } });
       s.cur = null; s.n = 0;
       KS.state = function () { return { scene: 'Wheel', spins: s.n, busy: !!s.busy, cur: s.cur }; }; s.ksReady = true;
     }
@@ -305,7 +305,7 @@
     create() {
       var s = this, a = s.act; a.dim = a.dim != null ? a.dim : 0.05; back(s); bar(s); s.seen = {}; s.card = null;
       a.items.forEach(function (it, i) {
-        var p = a.spots[i], b = KS.button(s, p[0], p[1], p[2] || 96, p[3] || 96, String(i + 1), { style: STYLES[i % 5], size: 40, radius: 22, id: 'door-' + i, onTap: function () { s.open(i, b); } });
+        var p = a.spots[i], b = KS.button(s, p[0], p[1], p[2] || 96, p[3] || 96, String(i + 1), { style: STYLES[i % 5], size: 47, radius: 22, id: 'door-' + i, onTap: function () { s.open(i, b); } });
         s.tweens.add({ targets: b, y: p[1] - 6, duration: 900 + i * 130, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       });
       s.hCount = hud(s, 'count', 330, '0 / ' + a.items.length);
@@ -317,8 +317,8 @@
       c.add(s.add.rectangle(640, 360, 1280, 720, 0x17204f, 0.5).setInteractive()); c.add(KS.panel(s, 340, 110, 600, 520, { radius: 40, alpha: 1, id: 'door-panel' }));
       if (has(s, it.k)) { var im = s.add.image(640, 290, A(it.k)); fit(im, 420, 260); c.add(im); KS.pop(s, im, im.scale, 360); }
       c.add(shrink(KS.text(s, 640, has(s, it.k) ? 468 : 320, it.w, { size: 54, color: C.ink, id: 'door-word', wrap: 540 }), 540));
-      c.add(KS.button(s, 510, 566, 220, 80, 'Say it', { style: 'main', size: 30, id: 'say', onTap: function () { KS.speak(it.say || it.w); } }));
-      c.add(KS.button(s, 770, 566, 220, 80, 'Close', { style: 'soft', size: 30, id: 'close', onTap: function () { c.destroy(); s.card = null; if (Object.keys(s.seen).length === s.act.items.length && !s.cheered) { s.cheered = true; s.over = true; KS.sfx('win'); KS.burst(s, 640, 200); } } }));
+      c.add(KS.button(s, 510, 566, 220, 80, 'Say it', { style: 'main', size: 35, id: 'say', onTap: function () { KS.speak(it.say || it.w); } }));
+      c.add(KS.button(s, 770, 566, 220, 80, 'Close', { style: 'soft', size: 35, id: 'close', onTap: function () { c.destroy(); s.card = null; if (Object.keys(s.seen).length === s.act.items.length && !s.cheered) { s.cheered = true; s.over = true; KS.sfx('win'); KS.burst(s, 640, 200); } } }));
       KS.sfx('pop'); KS.speak(it.say || it.w);
     }
   }
@@ -330,7 +330,7 @@
       var s = this, a = s.act; back(s); bar(s); s.rows = a.rows || 1; s.cols = a.cols || 5; s.r = 0; s.score = 0; s.total = a.rounds || 6; s.objs = [];
       s.hScore = hud(s, 'score', 330, 'Score 0'); s.hRound = hud(s, 'round', 950, '');
       KS.panel(s, 60, 100, 1160, 150, { radius: 32, alpha: 0.96, id: 'task' });
-      s.task = KS.text(s, 520, 175, '', { size: 38, color: C.ink, id: 'task-text', wrap: 760 });
+      s.task = KS.text(s, 520, 175, '', { size: 45, color: C.ink, id: 'task-text', wrap: 760 });
       s.hand = s.add.image(1090, 175, 'logo'); KS.button(s, 960, 175, 0, 0, '', { static: true, style: 'slot', id: 'hand-pad' }).setVisible(false);
       s.deal();
       KS.state = function () { return { scene: 'Shelf', round: s.r + 1, of: s.total, valid: s.valid, score: s.score, over: s.over }; }; s.ksReady = true;
@@ -379,14 +379,14 @@
       var pw = has(s, a.k) ? 800 : 1160; KS.panel(s, 60, 100, pw, 500, { radius: 36, alpha: 0.96, id: 'page' });
       if (has(s, a.k)) { KS.panel(s, 880, 100, 340, 500, { radius: 36, alpha: 0.96, id: 'pic-card' }); var im = s.add.image(1050, 350, A(a.k)); fit(im, 300, 440); }
       else if (a.pic && s.textures.exists('b-' + a.pic)) { /* scene picture is the background */ }
-      var size = T.length > 9 ? 25 : T.length > 7 ? 28 : 31, y = 128, lh;
+      var size = T.length > 9 ? 34 : T.length > 7 ? 38 : 42, y = 128, lh;
       var mk = function () { s.lines.forEach(function (l) { l.destroy(); }); s.lines = []; y = 128; T.forEach(function (t, i) {
         var l = s.add.text(92, y, t, { fontFamily: KS.BF, fontSize: size + 'px', fontStyle: '400', color: C.ink, resolution: 2, wordWrap: { width: pw - 64, useAdvancedWrap: true }, padding: { x: 6, y: 3 } }).setInteractive({ useHandCursor: true });
         l.on('pointerdown', function () { s.stop(); s.read(i, false); }); KS.reg(s, 'text', 'line-' + i, l); s.lines.push(l); y += l.height + 2; }); };
       mk(); while (y > 590 && size > 17) { s.ksReg = s.ksReg.filter(function (r) { return !/^line-/.test(r.id); }); size -= 2; mk(); }
-      s.playB = KS.button(s, 250, 650, 300, 84, 'Read to me', { style: 'main', size: 30, id: 'play', onTap: function () { if (s.playing) s.stop(); else { s.playing = true; s.playB.setLabel('Stop'); s.read(s.cur + 1 >= T.length ? 0 : s.cur + 1, true); } } });
-      KS.button(s, 560, 650, 280, 84, 'Next sentence', { style: 'soft', size: 28, id: 'next', onTap: function () { s.stop(); s.read((s.cur + 1) % T.length, false); } });
-      if (a.quiz != null) KS.button(s, 960, 650, 400, 84, ACTS[a.quiz].label, { style: 'pink', size: 28, id: 'quiz', onTap: function () { s.stop(); s.scene.start(SCENE[ACTS[a.quiz].type], { i: a.quiz }); } });
+      s.playB = KS.button(s, 250, 650, 300, 84, 'Read to me', { style: 'main', size: 35, id: 'play', onTap: function () { if (s.playing) s.stop(); else { s.playing = true; s.playB.setLabel('Stop'); s.read(s.cur + 1 >= T.length ? 0 : s.cur + 1, true); } } });
+      KS.button(s, 560, 650, 280, 84, 'Next sentence', { style: 'soft', size: 33, id: 'next', onTap: function () { s.stop(); s.read((s.cur + 1) % T.length, false); } });
+      if (a.quiz != null) KS.button(s, 960, 650, 400, 84, ACTS[a.quiz].label, { style: 'pink', size: 33, id: 'quiz', onTap: function () { s.stop(); s.scene.start(SCENE[ACTS[a.quiz].type], { i: a.quiz }); } });
       s.events.once('shutdown', stopTalk);
       KS.state = function () { return { scene: 'Reader', cur: s.cur, n: T.length, playing: s.playing }; }; s.ksReady = true;
     }
@@ -410,15 +410,15 @@
       var s = this, a = s.act; back(s); bar(s); s.items = (a.keep ? a.sentences.slice() : shuffle(a.sentences)).slice(0, a.rounds || 6); s.r = 0; s.score = 0; s.slots = []; s.tiles = [];
       s.hScore = hud(s, 'score', 330, 'Score 0'); s.hRound = hud(s, 'round', 950, '');
       KS.panel(s, 60, 100, 1160, 590, { radius: 40, alpha: 0.95, id: 'board' });
-      KS.text(s, 640, 180, a.tip || 'Tap the words in the right order', { size: 30, font: 'body', color: C.muted, id: 'tip' });
-      KS.button(s, 1080, 160, 190, 70, 'Hear it', { style: 'sun', size: 26, id: 'hear', onTap: function () { KS.speak(s.say); } });
+      KS.text(s, 640, 180, a.tip || 'Tap the words in the right order', { size: 35, font: 'body', color: C.muted, id: 'tip' });
+      KS.button(s, 1080, 160, 190, 70, 'Hear it', { style: 'sun', size: 31, id: 'hear', onTap: function () { KS.speak(s.say); } });
       s.deal(); KS.state = function () { return { scene: 'Order', round: s.r + 1, of: s.items.length, next: s.parts[s.k], score: s.score, over: s.over }; }; s.ksReady = true;
     }
     row(parts, y, style, stat, idp) {
       var s = this, out = [], rows = [[]], x = 0, ws = parts.map(function (p) { return Math.max(90, Math.round(p.length * 19 + 44)); });
       parts.forEach(function (p, i) { if (x + ws[i] > 1080 && rows[rows.length - 1].length) { rows.push([]); x = 0; } rows[rows.length - 1].push(i); x += ws[i] + 12; });
       rows.forEach(function (rw, ri) { var tot = rw.reduce(function (t, i) { return t + ws[i] + 12; }, -12), cx = 640 - tot / 2; rw.forEach(function (i) {
-        var b = KS.button(s, cx + ws[i] / 2, y + ri * 82, ws[i], 70, stat ? '' : parts[i], { style: style, size: 30, radius: 18, static: stat, id: idp + i, fast: true, onTap: function () { s.tap(b); } }); b.ksPart = parts[i]; cx += ws[i] + 12; out.push(b); }); });
+        var b = KS.button(s, cx + ws[i] / 2, y + ri * 82, ws[i], 70, stat ? '' : parts[i], { style: style, size: 35, radius: 18, static: stat, id: idp + i, fast: true, onTap: function () { s.tap(b); } }); b.ksPart = parts[i]; cx += ws[i] + 12; out.push(b); }); });
       out.rows = rows.length; return out;
     }
     deal() {
@@ -443,12 +443,12 @@
       var s = this, a = s.act; back(s); bar(s); s.n = 0; s.who = a.leader || 'Simon';
       KS.panel(s, 150, 100, 980, 440, { radius: 40, alpha: 0.96, id: 'card' });
       s.pic = s.add.image(640, 230, 'logo').setVisible(false);
-      s.lead = KS.text(s, 640, 190, 'Listen to ' + s.who + '!', { size: 40, color: C.pink, id: 'lead' });
+      s.lead = KS.text(s, 640, 190, 'Listen to ' + s.who + '!', { size: 47, color: C.pink, id: 'lead' });
       s.cmd = KS.text(s, 640, 330, 'Tap Next to start', { size: 60, color: C.ink, id: 'cmd', wrap: 900 });
-      s.rule = KS.text(s, 640, 480, 'Do it only when ' + s.who + ' says.', { size: 26, font: 'body', color: C.muted, id: 'rule' });
+      s.rule = KS.text(s, 640, 480, 'Do it only when ' + s.who + ' says.', { size: 31, font: 'body', color: C.muted, id: 'rule' });
       s.hCount = hud(s, 'count', 330, '0');
-      KS.button(s, 420, 624, 300, 92, 'Say it', { style: 'main', size: 32, id: 'say', onTap: function () { if (s.line) KS.speak(s.line); } });
-      KS.button(s, 860, 624, 300, 92, 'Next', { style: 'pink', size: 36, id: 'next', onTap: function () { s.next(); } });
+      KS.button(s, 420, 624, 300, 92, 'Say it', { style: 'main', size: 38, id: 'say', onTap: function () { if (s.line) KS.speak(s.line); } });
+      KS.button(s, 860, 624, 300, 92, 'Next', { style: 'pink', size: 42, id: 'next', onTap: function () { s.next(); } });
       KS.state = function () { return { scene: 'Simon', n: s.n }; }; s.ksReady = true;
     }
     next() {
@@ -469,12 +469,12 @@
       var s = this, a = s.act; back(s); bar(s); s.items = shuffle(a.items).slice(0, a.rounds || 6); s.r = 0; s.score = 0;
       s.hScore = hud(s, 'score', 330, 'Score 0'); s.hRound = hud(s, 'round', 950, '');
       KS.panel(s, 60, 100, 500, 590, { radius: 36, alpha: 0.96, id: 'shop' }); KS.panel(s, 580, 100, 640, 590, { radius: 36, alpha: 0.96, id: 'till' });
-      s.pic = s.add.image(310, 290, 'logo'); s.name = KS.text(s, 310, 470, '', { size: 40, color: C.ink, id: 'name' }); s.tag = KS.button(s, 310, 580, 260, 96, '', { static: true, style: 'sun', size: 50, id: 'price' });
-      KS.text(s, 900, 150, 'Tap the coins to pay', { size: 26, font: 'body', color: C.muted, id: 'tip' });
+      s.pic = s.add.image(310, 290, 'logo'); s.name = KS.text(s, 310, 470, '', { size: 47, color: C.ink, id: 'name' }); s.tag = KS.button(s, 310, 580, 260, 96, '', { static: true, style: 'sun', size: 50, id: 'price' });
+      KS.text(s, 900, 150, 'Tap the coins to pay', { size: 31, font: 'body', color: C.muted, id: 'tip' });
       s.sum = KS.text(s, 900, 230, '', { size: 64, color: C.violet, id: 'sum' });
-      [100, 50, 20, 10, 5].forEach(function (v, i) { KS.button(s, 664 + i * 118, 380, 104, 104, price(v).replace('.00', ''), { style: v >= 100 ? 'sun' : 'soft', size: 30, radius: 52, id: 'coin-' + v, fast: true, onTap: function () { if (!s.busy) { s.paid += v; s.draw(); KS.sfx('pop'); } } }); });
-      KS.button(s, 760, 580, 250, 92, 'Start again', { style: 'soft', size: 28, id: 'clear', onTap: function () { if (!s.busy) { s.paid = 0; s.draw(); } } });
-      KS.button(s, 1040, 580, 250, 92, 'Pay', { style: 'pink', size: 36, id: 'pay', onTap: function () { s.pay(); } });
+      [100, 50, 20, 10, 5].forEach(function (v, i) { KS.button(s, 664 + i * 118, 380, 104, 104, price(v).replace('.00', ''), { style: v >= 100 ? 'sun' : 'soft', size: 35, radius: 52, id: 'coin-' + v, fast: true, onTap: function () { if (!s.busy) { s.paid += v; s.draw(); KS.sfx('pop'); } } }); });
+      KS.button(s, 760, 580, 250, 92, 'Start again', { style: 'soft', size: 33, id: 'clear', onTap: function () { if (!s.busy) { s.paid = 0; s.draw(); } } });
+      KS.button(s, 1040, 580, 250, 92, 'Pay', { style: 'pink', size: 42, id: 'pay', onTap: function () { s.pay(); } });
       s.deal(); KS.state = function () { return { scene: 'Money', round: s.r + 1, of: s.items.length, price: s.it.p, paid: s.paid, over: s.over }; }; s.ksReady = true;
     }
     draw() { this.sum.setText(price(this.paid)); }
@@ -494,11 +494,11 @@
       var s = this, a = s.act; back(s); bar(s); s.i = 0; s.v = [0, 0];
       KS.panel(s, 60, 100, 440, 590, { radius: 36, alpha: 0.96, id: 'item' }); KS.panel(s, 520, 100, 700, 590, { radius: 36, alpha: 0.96, id: 'chart' });
       s.pic = s.add.image(280, 300, 'logo'); s.name = KS.text(s, 280, 480, '', { size: 44, color: C.ink, id: 'name', wrap: 400 });
-      KS.button(s, 280, 610, 300, 84, 'Next', { style: 'soft', size: 30, id: 'next', onTap: function () { s.i = (s.i + 1) % a.items.length; s.v = [0, 0]; s.draw(); KS.sfx('swish'); } });
-      s.q = KS.text(s, 870, 150, '', { size: 30, color: C.violet, id: 'q', wrap: 640 }); s.g = s.add.graphics();
+      KS.button(s, 280, 610, 300, 84, 'Next', { style: 'soft', size: 35, id: 'next', onTap: function () { s.i = (s.i + 1) % a.items.length; s.v = [0, 0]; s.draw(); KS.sfx('swish'); } });
+      s.q = KS.text(s, 870, 150, '', { size: 35, color: C.violet, id: 'q', wrap: 640 }); s.g = s.add.graphics();
       s.n = [KS.text(s, 700, 0, '0', { size: 44, color: C.ink, id: 'n0' }), KS.text(s, 1040, 0, '0', { size: 44, color: C.ink, id: 'n1' })];
-      s.b = a.a.map(function (lab, i) { return KS.button(s, 700 + i * 340, 610, 300, 96, lab, { style: i ? 'pink' : 'main', size: 32, id: 'vote-' + i, fast: true, onTap: function () { s.v[i]++; KS.sfx('pop'); s.draw(); } }); });
-      s.say = KS.text(s, 870, 220, '', { size: 26, font: 'body', color: C.muted, id: 'say', wrap: 640 });
+      s.b = a.a.map(function (lab, i) { return KS.button(s, 700 + i * 340, 610, 300, 96, lab, { style: i ? 'pink' : 'main', size: 38, id: 'vote-' + i, fast: true, onTap: function () { s.v[i]++; KS.sfx('pop'); s.draw(); } }); });
+      s.say = KS.text(s, 870, 220, '', { size: 31, font: 'body', color: C.muted, id: 'say', wrap: 640 });
       s.draw(); KS.state = function () { return { scene: 'Vote', i: s.i, v: s.v }; }; s.ksReady = true;
     }
     draw() {
@@ -513,15 +513,15 @@
   /* ---------------- picker: choose step by step, then read the result ---------------- */
   class Picker extends Act {
     constructor() { super('Picker'); }
-    create() { var s = this; back(s); bar(s); s.step = 0; s.ch = []; s.objs = []; KS.panel(s, 60, 100, 1160, 590, { radius: 40, alpha: 0.95, id: 'board' }); s.head = KS.text(s, 640, 160, '', { size: 40, color: C.violet, id: 'head' }); s.draw(); KS.state = function () { return { scene: 'Picker', step: s.step, of: s.act.steps.length, over: s.over }; }; s.ksReady = true; }
+    create() { var s = this; back(s); bar(s); s.step = 0; s.ch = []; s.objs = []; KS.panel(s, 60, 100, 1160, 590, { radius: 40, alpha: 0.95, id: 'board' }); s.head = KS.text(s, 640, 160, '', { size: 47, color: C.violet, id: 'head' }); s.draw(); KS.state = function () { return { scene: 'Picker', step: s.step, of: s.act.steps.length, over: s.over }; }; s.ksReady = true; }
     draw() {
       var s = this, a = s.act; s.objs.forEach(function (o) { o.destroy(); }); s.objs = [];
       if (s.step >= a.steps.length) {
         s.over = true; s.head.setText(a.done || 'Our team'); var lines = a.out.map(function (t) { return t.replace(/\{(\d)\}/g, function (_, i) { return s.ch[+i].w; }); });
         var pk = s.ch.filter(function (c) { return has(s, c.k); })[0]; if (pk) { var im = s.add.image(300, 400, A(pk.k)); fit(im, 360, 360); s.objs.push(im); KS.pop(s, im, im.scale, 400); }
-        var t = KS.text(s, pk ? 800 : 640, 380, lines.join('\n'), { size: 36, color: C.ink, id: 'poster', wrap: pk ? 720 : 1000, lineSpacing: 10 }); if (t.height > 330) t.setScale(330 / t.height); s.objs.push(t);
-        s.objs.push(KS.button(s, 660, 620, 260, 84, 'Read it', { style: 'main', size: 30, id: 'say', onTap: function () { KS.speak(lines.join(' ')); } }));
-        s.objs.push(KS.button(s, 960, 620, 260, 84, 'Start again', { style: 'soft', size: 28, id: 'again', onTap: function () { s.scene.restart(); } }));
+        var t = KS.text(s, pk ? 800 : 640, 380, lines.join('\n'), { size: 42, color: C.ink, id: 'poster', wrap: pk ? 720 : 1000, lineSpacing: 10 }); if (t.height > 330) t.setScale(330 / t.height); s.objs.push(t);
+        s.objs.push(KS.button(s, 660, 620, 260, 84, 'Read it', { style: 'main', size: 35, id: 'say', onTap: function () { KS.speak(lines.join(' ')); } }));
+        s.objs.push(KS.button(s, 960, 620, 260, 84, 'Start again', { style: 'soft', size: 33, id: 'again', onTap: function () { s.scene.restart(); } }));
         KS.sfx('win'); KS.burst(s, 640, 200); return;
       }
       var st = a.steps[s.step], n = st.opts.length, w = Math.min(250, 1080 / n - 16); s.head.setText(st.q);
