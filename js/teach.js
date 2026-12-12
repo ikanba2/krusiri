@@ -112,6 +112,9 @@
     var c = h('button', 't-flip' + (big ? ' big' : '') + (w.img ? '' : ' txt') + (flipped[i] ? ' on' : ''), null, { type: 'button', 'aria-label': 'Word card ' + (i + 1) + '. Tap to flip.' });
     c.style.setProperty('--n', i % 5);
     var inn = h('span', 't-flip-in'), f = h('span', 't-face t-front'), b = h('span', 't-face t-bk');
+    /* longest word (and longest part of the Thai reading) sets the text size, so a word is never cut in the middle */
+    c.style.setProperty('--len', Math.max(4, Math.max.apply(null, String(w.w).split(/\s+/).map(function (x) { return x.length; }))));
+    if (w.r) c.style.setProperty('--rlen', Math.min(13, Math.max(6, Math.max.apply(null, String(w.r).split(/\s+/).map(function (x) { return x.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '').length; })))));
     if (w.img) add(f, h('img', null, null, { src: w.img, alt: '', loading: big ? 'eager' : 'lazy' })); else add(f, h('span', 't-fw', w.w));
     add(f, h('span', 't-ftap', 'Flip'));
     if (w.img) add(b, h('img', null, null, { src: w.img, alt: '', loading: 'lazy' }));

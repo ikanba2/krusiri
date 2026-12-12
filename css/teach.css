@@ -316,3 +316,11 @@ body.teach{margin:0;font-family:var(--f);color:var(--ink);background:var(--bg);o
 .t-zoom-card{width:min(640px,100%)}
 @media (max-width:760px){.t-words{gap:14px}.t-vhead .t-btn{min-height:42px;padding:0 14px;font-size:.95rem}}
 @media (prefers-reduced-motion:reduce){.t-flip-in{transition:none!important}}
+
+/* ===== no broken words on flip cards (ครูสั่ง 12 ธ.ค. 69: อย่าให้คำตก) ขนาดตัวหนังสือคิดจากคำที่ยาวที่สุดเทียบกับความกว้างการ์ด ===== */
+.t-flip{container-type:inline-size}
+.t-flip .t-fw,.t-flip.txt .t-front .t-fw,.t-flip.txt .t-bk .t-fw{overflow-wrap:normal;word-break:keep-all;hyphens:none;max-width:100%;font-size:min(clamp(1.3rem,2.4vw,1.9rem),calc(128cqw / var(--len,6)))}
+.t-flip.txt .t-front .t-fw,.t-flip.txt .t-bk .t-fw{font-size:min(clamp(1.5rem,2.8vw,2.2rem),calc(128cqw / var(--len,6)))}
+.t-flip .t-fr{max-width:100%;word-break:keep-all;overflow-wrap:normal;border-radius:14px;font-size:max(.78rem,min(clamp(1.05rem,1.7vw,1.35rem),calc(118cqw / var(--rlen,8))))}
+.t-flip.big .t-fw,.t-flip.big.txt .t-fw{font-size:min(clamp(2.4rem,6.5vw,4.4rem),calc(128cqw / var(--len,6)))}
+.t-flip.big .t-fr{font-size:min(clamp(1.3rem,3vw,2rem),calc(112cqw / var(--rlen,8)))}
