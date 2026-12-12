@@ -381,8 +381,8 @@
       else if (a.pic && s.textures.exists('b-' + a.pic)) { /* scene picture is the background */ }
       var size = T.length > 9 ? 34 : T.length > 7 ? 38 : 42, y = 128, lh;
       var mk = function () { s.lines.forEach(function (l) { l.destroy(); }); s.lines = []; y = 128; T.forEach(function (t, i) {
-        var l = s.add.text(92, y, t, { fontFamily: KS.BF, fontSize: size + 'px', fontStyle: '400', color: C.ink, resolution: 2, wordWrap: { width: pw - 64, useAdvancedWrap: true }, padding: { x: 6, y: 3 } }).setInteractive({ useHandCursor: true });
-        l.on('pointerdown', function () { s.stop(); s.read(i, false); }); KS.reg(s, 'text', 'line-' + i, l); s.lines.push(l); y += l.height + 2; }); };
+        var l = s.add.text(92, y, t, { fontFamily: KS.BF, fontSize: size + 'px', fontStyle: '400', color: C.ink, resolution: 2, wordWrap: { width: pw - 64, useAdvancedWrap: true }, padding: { x: 6, y: 1 } }).setInteractive({ useHandCursor: true });
+        l.on('pointerdown', function () { s.stop(); s.read(i, false); }); KS.reg(s, 'text', 'line-' + i, l); s.lines.push(l); y += l.height; }); };
       mk(); while (y > 590 && size > 17) { s.ksReg = s.ksReg.filter(function (r) { return !/^line-/.test(r.id); }); size -= 2; mk(); }
       s.playB = KS.button(s, 250, 650, 300, 84, 'Read to me', { style: 'main', size: 35, id: 'play', onTap: function () { if (s.playing) s.stop(); else { s.playing = true; s.playB.setLabel('Stop'); s.read(s.cur + 1 >= T.length ? 0 : s.cur + 1, true); } } });
       KS.button(s, 560, 650, 280, 84, 'Next sentence', { style: 'soft', size: 33, id: 'next', onTap: function () { s.stop(); s.read((s.cur + 1) % T.length, false); } });
