@@ -21,7 +21,8 @@
 
   /* ---------- the steps of the plan ---------- */
   var steps = [{ kind: 'start' }];
-  L.stages.forEach(function (st) { st.steps.forEach(function (s, i) { steps.push({ kind: 'step', stage: st.name, k: i + 1, of: st.steps.length, s: s }); }); });
+  var TONES = ['warm', 'learn', 'wrap'], ART = L.art || {};
+  L.stages.forEach(function (st, si) { st.steps.forEach(function (s, i) { steps.push({ kind: 'step', stage: st.name, tone: TONES[Math.min(si, 2)], k: i + 1, of: st.steps.length, s: s }); }); });
   steps.push({ kind: 'end' });
   var total = steps.length - 2, cur = Math.min(parseInt(store('step') || '0', 10) || 0, steps.length - 1), view = 'steps', notes = pref('notes') === '1';
   var TOOLS = [['steps', 'Steps', true], ['words', 'Words', L.words.length], ['sents', 'Sentences', L.sents.length], ['read', 'Read', L.read.length], ['quiz', 'Practice', L.quiz.length], ['game', L.games.length > 1 ? 'Games' : 'Game', L.games.length], ['sheet', 'Worksheet', !!L.sheet]].filter(function (t) { return t[2]; });
@@ -40,8 +41,8 @@
   add(foot, prevB, dots, nextB);
   add(app, top, tabs, main, foot);
   var tabB = {};
-  TOOLS.forEach(function (t) { var b = tabB[t[0]] = h('button', 't-tab', t[1], { type: 'button' }); b.onclick = function () { show(t[0]); }; tabs.appendChild(b); });
-  steps.forEach(function (_, i) { var d = h('i'); d.onclick = function () { go(i); }; dots.appendChild(d); });
+  TOOLS.forEach(function (t) { var b = tabB[t[0]] = h('button', 't-tab k-' + t[0], t[1], { type: 'button' }); b.onclick = function () { show(t[0]); }; tabs.appendChild(b); });
+  steps.forEach(function (s, i) { var d = h('i'); d.dataset.tone = s.tone || 'edge'; d.onclick = function () { go(i); }; dots.appendChild(d); });
 
   /* ---------- timer ---------- */
   var left = 0, base = 0, tick = null;
@@ -58,8 +59,8 @@
   function go(i) { cur = Math.max(0, Math.min(steps.length - 1, i)); store('step', String(cur)); view = 'steps'; if (synth) synth.cancel(); var st = steps[cur]; setTimer(st.kind === 'step' ? st.s.min : 0); render(); }
   function toolBtn(t) {
     var g = /^game:(\d+)$/.exec(t), b;
-    if (g) { var gm = L.games[+g[1]]; b = h('button', 't-btn t-tool', 'Play: ' + gm.name, { type: 'button' }); b.onclick = function () { openGame(gm); }; }
-    else { b = h('button', 't-btn t-tool', NAME[t], { type: 'button' }); b.onclick = function () { show(t); }; }
+    if (g) { var gm = L.games[+g[1]]; b = h('button', 't-btn t-tool k-game', 'Play: ' + gm.name, { type: 'button' }); b.onclick = function () { openGame(gm); }; }
+    else { b = h('button', 't-btn t-tool k-' + t, NAME[t], { type: 'button' }); b.onclick = function () { show(t); }; }
     return b;
   }
   function sayBtn(t, cls) { var b = h('button', cls || 't-say', t, { type: 'button' }); b.onclick = function () { [].forEach.call(main.querySelectorAll('.speaking'), function (x) { x.classList.remove('speaking'); }); b.classList.add('speaking'); speak(b.dataset.say || t, function () { b.classList.remove('speaking'); }); }; return b; }
@@ -73,9 +74,11 @@
       add(txt, facts);
       if (L.goals.length) { var gl = h('ul', 't-goals'); L.goals.forEach(function (g) { gl.appendChild(h('li', null, g)); }); add(txt, h('h2', 't-h2', 'Today I can'), gl); }
       var sb = h('button', 't-btn t-go t-big', 'Start the lesson ›', { type: 'button' }); sb.onclick = function () { go(1); }; add(txt, sb);
-      add(box, txt, L.cover ? add(h('div', 't-start-pic'), h('img', null, null, { src: L.cover, alt: '' })) : null);
+      var sp = h('div', 't-start-art'); if (L.cover) add(sp, add(h('div', 't-start-pic'), h('img', null, null, { src: L.cover, alt: '' }))); else if (ART.friends) add(sp, h('img', 't-end-st', null, { src: ART.friends, alt: '' }));
+      add(box, txt, sp);
     } else if (st.kind === 'end') {
       box.classList.add('t-end');
+      if (ART.friends) add(box, h('img', 't-end-st', null, { src: ART.friends, alt: '' }));
       add(box, h('p', 't-eyebrow', L.who), h('h1', 't-h1', 'Well done, class!'), h('p', 't-sub', 'That is the end of ' + L.title + '.'));
       var row = h('div', 't-row'); var gb = sayBtn('Goodbye, class. See you next time!'); add(row, gb);
       add(box, row);
@@ -83,11 +86,16 @@
       if (L.next) add(links, h('a', 't-btn t-go t-big', 'Next period ›', { href: L.next }));
       add(links, h('a', 't-btn t-ghost t-big', 'Back to the unit', { href: L.back })); add(box, links);
     } else {
-      var s = st.s, meta = h('div', 't-meta');
-      add(meta, h('span', 't-stage', st.stage), h('span', 't-count', 'Step ' + cur + ' of ' + total));
+      var s = st.s, meta = h('div', 't-meta'), body = h('div', 't-body'), col = h('div', 't-col');
+      add(meta, add(h('span', 't-num'), h('b', null, String(cur)), document.createTextNode(' of ' + total)), h('span', 't-stage', st.stage));
       var mb = h('button', 't-btn t-min', s.min + ' min · start timer', { type: 'button' }); mb.onclick = function () { left = base; startTimer(); }; add(meta, mb); add(box, meta);
-      if (s.say.length) { add(box, h('h2', 't-h2', 'Class talk')); var says = h('div', 't-says'); s.say.forEach(function (q) { says.appendChild(sayBtn(q)); }); add(box, says, h('p', 't-hint', 'Tap a sentence to hear it. The teacher asks and the class answers.')); }
-      else add(box, h('h2', 't-h2', 'Activity time'), h('p', 't-quiet', 'Run the activity with the class. Use the tools below, or open Teacher notes for the steps.'));
+      if (s.say.length) { add(col, h('h2', 't-h2', 'Class talk')); var says = h('div', 't-says'); s.say.forEach(function (q) { says.appendChild(sayBtn(q)); }); add(col, says, h('p', 't-hint', 'Tap a sentence to hear it. The teacher asks and the class answers.')); }
+      else add(col, h('h2', 't-h2', 'Activity time'), h('p', 't-quiet', 'Run the activity with the class. Use the tools below, or open Teacher notes for the steps.'));
+      /* picture for the step: a word card of the lesson (a new one each step), or one of the site drawings */
+      var wp = L.words.filter(function (w) { return w.img; }), side = h('div', 't-side');
+      if (wp.length) { var w = wp[(cur - 1) % wp.length], wb = h('button', 't-pic', null, { type: 'button', 'aria-label': 'Hear the word ' + w.w }); add(wb, h('img', null, null, { src: w.img, alt: '' }), h('span', null, w.w)); wb.onclick = function () { speak(w.say || w.w); }; add(side, wb); }
+      else { var key = s.tools.indexOf('read') >= 0 ? 'book' : s.tools.indexOf('sheet') >= 0 || s.tools.indexOf('quiz') >= 0 ? 'pencil' : s.tools.indexOf('words') >= 0 ? 'abc' : 'talk'; if (ART[key]) add(side, add(h('div', 't-pic t-deco'), h('img', null, null, { src: ART[key], alt: '' }))); }
+      add(body, col, side.firstChild ? side : null); add(box, body);
       if (s.tools.length) { var tl = h('div', 't-tools'); add(tl, h('span', 't-tools-h', 'Use now')); s.tools.forEach(function (t) { tl.appendChild(toolBtn(t)); }); add(box, tl); }
       if (notes) add(box, add(h('aside', 't-note', null, { lang: 'th' }), h('b', null, s.note[0]), h('p', null, s.note[1])));
     }
@@ -182,6 +190,7 @@
     Object.keys(tabB).forEach(function (k) { tabB[k].classList.toggle('on', k === view); if (k === view) tabB[k].setAttribute('aria-current', 'true'); else tabB[k].removeAttribute('aria-current'); });
     foot.hidden = view !== 'steps'; prevB.disabled = cur === 0; nextB.hidden = cur === steps.length - 1; nextB.textContent = cur === 0 ? 'Start ›' : 'Next ›';
     [].forEach.call(dots.children, function (d, i) { d.className = i === cur ? 'on' : i < cur ? 'past' : ''; });
+    app.dataset.tone = view !== 'steps' ? view : steps[cur].tone || (cur ? 'end' : 'start');
     notesB.setAttribute('aria-pressed', String(notes)); notesB.classList.toggle('on', notes);
     timerB.hidden = !(view === 'steps' && steps[cur].kind === 'step') && !tick;
   }
