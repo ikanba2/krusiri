@@ -5,57 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KruSiri · Kru Siripohn&#x27;s English Classroom</title>
 <meta name="description" content="Learn English with classes, games and worksheets, sorted by grade. Kru Siripohn&#x27;s English Classroom, Wat Tha Chumnum School.">
-<meta name="theme-color" content="#140b22">
-<link rel="icon" href="img/logo.webp?v=1702b715">
+<meta name="theme-color" content="#fff5dc">
+<link rel="icon" href="img/logo.webp?v=0e79d384">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/Sarabun-Bold.woff2?v=6c1e3fc9" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Sarabun-Regular.woff2?v=66a145d5" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=390bfb9b">
+<link rel="preload" href="fonts/Mali-SemiBold.woff2?v=376cf61d" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/live.css?v=ccec02c8">
+<script>document.documentElement.className='js'</script>
 </head>
-<body class="dark">
-<div class="fx" id="fx" aria-hidden="true"><i class="lantern" id="lantern"></i><i class="mote" style="--x:43%;--s:2px;--d:26s;--t:-20s;--w:-34px"></i><i class="mote" style="--x:11%;--s:4px;--d:17s;--t:-11s;--w:34px"></i><i class="mote" style="--x:9%;--s:4px;--d:20s;--t:-1s;--w:-29px"></i><i class="mote" style="--x:57%;--s:3px;--d:16s;--t:-7s;--w:-29px"></i><i class="mote" style="--x:72%;--s:3px;--d:15s;--t:-26s;--w:32px"></i><i class="mote" style="--x:17%;--s:2px;--d:15s;--t:-18s;--w:34px"></i><i class="mote" style="--x:52%;--s:2px;--d:21s;--t:-1s;--w:31px"></i><i class="mote" style="--x:19%;--s:3px;--d:27s;--t:-4s;--w:29px"></i><i class="mote" style="--x:17%;--s:4px;--d:23s;--t:-17s;--w:-17px"></i><i class="mote" style="--x:15%;--s:4px;--d:20s;--t:-11s;--w:-28px"></i><i class="mote" style="--x:72%;--s:2px;--d:15s;--t:-19s;--w:-14px"></i><i class="mote" style="--x:65%;--s:4px;--d:27s;--t:-24s;--w:0px"></i><i class="mote" style="--x:61%;--s:4px;--d:28s;--t:-11s;--w:-2px"></i><i class="mote" style="--x:33%;--s:2px;--d:21s;--t:-2s;--w:33px"></i><i class="mote" style="--x:40%;--s:4px;--d:29s;--t:-28s;--w:3px"></i><i class="mote" style="--x:95%;--s:3px;--d:23s;--t:-19s;--w:-31px"></i><i class="mote" style="--x:17%;--s:4px;--d:27s;--t:-5s;--w:3px"></i><i class="mote" style="--x:21%;--s:3px;--d:27s;--t:-1s;--w:-31px"></i></div>
-<div class="night has-hero">
-<header class="wrap top"><nav class="mainnav" aria-label="Main menu">
-  <div class="nav nav-l"><a href="./" class="on" aria-current="page">Home</a><a href="#classes">Classes</a></div>
-  <a class="brand" href="./" aria-label="KruSiri home"><span class="mono" aria-hidden="true">K</span><span class="brand-name">KruSiri</span></a>
-  <div class="nav nav-r"><a href="games/">Games</a><button class="fs-btn" id="fsBtn" type="button" hidden>Fullscreen</button></div>
-</nav></header>
-<div class="stage" id="stage" aria-hidden="true"><i class="st-rays"></i><i class="st-fog"></i><i class="st-fog f2"></i></div><section class="wrap hero">
-  <p class="eyebrow">Wat Tha Chumnum School · Ang Thong, Thailand</p>
-  <h1 aria-label="Kru Siripohn's English Classroom"><small aria-hidden="true">Kru Siripohn's</small><span class="h1-big" aria-hidden="true"><span class="w"><i style="--n:0">E</i><i style="--n:1">n</i><i style="--n:2">g</i><i style="--n:3">l</i><i style="--n:4">i</i><i style="--n:5">s</i><i style="--n:6">h</i></span> <span class="w"><i style="--n:7">C</i><i style="--n:8">l</i><i style="--n:9">a</i><i style="--n:10">s</i><i style="--n:11">s</i><i style="--n:12">r</i><i style="--n:13">o</i><i style="--n:14">o</i><i style="--n:15">m</i></span></span></h1>
-  <p class="lead">Every class is a chapter. Every game is a spell. Open the book and begin.</p>
-  <div class="cta-row"><a class="cta main" href="games/">Play games <span aria-hidden="true">›</span></a><a class="cta alt" href="#classes">Choose your class</a></div>
-  <div class="altar no-book" aria-hidden="true"><i class="beam"></i><i class="halo"></i></div>
+<body class="live">
+<div class="fx" id="fx" aria-hidden="true"></div>
+<header class="l-head" id="head"><div class="l-wrap l-bar">
+  <a class="l-brand" href="./" aria-label="KruSiri home"><img src="img/logo.webp?v=0e79d384" width="306" height="320" alt="" decoding="async"><span>KruSiri</span></a>
+  <nav class="l-nav" aria-label="Main menu"><i class="l-ind" id="ind" aria-hidden="true"></i><a class="on" aria-current="page" href="./" style="--k:0">Home</a><a href="#classes" style="--k:1">Classes</a><a href="games/" style="--k:2">Games</a></nav>
+  <button class="fs-btn" id="fsBtn" type="button" hidden>Fullscreen</button>
+  <button class="l-mbtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="mb-ic" aria-hidden="true"></span><span class="mb-t">Menu</span></button>
+</div></header>
+<div class="l-menu" id="menu" inert><nav aria-label="Menu"><a href="./" class="on" aria-current="page" style="--k:0">Home<small>Start here</small></a><a href="#classes" style="--k:1">Classes<small>P.4 to M.3</small></a><a href="games/" style="--k:2">Games<small>8 games to play</small></a></nav><span class="lm-st a" aria-hidden="true"><img src="img/labc.webp?v=8a3bbcaa" width="308" height="360" alt="" loading="lazy" decoding="async"></span><span class="lm-st b" aria-hidden="true"><img src="img/lbook.webp?v=facff414" width="360" height="308" alt="" loading="lazy" decoding="async"></span></div>
+<div class="l-top">
+<div class="l-stage" id="stage" aria-hidden="true"><img class="l-photo" src="img/lhero.webp?v=e16cc8e8" width="1536" height="1024" alt="" decoding="async"><i class="l-fade"></i></div>
+<section class="l-wrap l-hero">
+  <h1 aria-label="English with Kru Siripohn"><span class="l-h1a" aria-hidden="true"><i style="--n:0">E</i><i style="--n:1">n</i><i style="--n:2">g</i><i style="--n:3">l</i><i style="--n:4">i</i><i style="--n:5">s</i><i style="--n:6">h</i></span><span class="l-h1b" aria-hidden="true">with Kru Siripohn</span><span class="fl bubble" aria-hidden="true"><img src="img/lbubble.webp?v=3b19a4ad" width="320" height="301" alt="" decoding="async"></span></h1>
+  <p class="l-lead">Teaching materials for English class, P.4 to M.3: lesson plans, class games and worksheets.</p>
+  <div class="l-cta"><a class="l-btn" href="#classes">Choose your class</a><a class="l-btn sun" href="games/">Play games</a></div>
+  <ul class="l-facts"><li><b data-count="53">53</b>lesson plans</li><li><b data-count="500">500</b>worksheets</li><li><b data-count="8">8</b>games</li></ul>
+  <span class="fl pencil" aria-hidden="true"><img src="img/lpencil.webp?v=b1abfb23" width="235" height="300" alt="" decoding="async"></span>
 </section>
 </div>
+<div class="l-run" aria-hidden="true"><div><div><span>Hello!</span><span>Good morning</span><span>How are you?</span><span>Nice to meet you</span><span>Let&#x27;s play</span><span>Well done!</span><span>Thank you</span><span>See you soon</span><span>Hello!</span><span>Good morning</span><span>How are you?</span><span>Nice to meet you</span><span>Let&#x27;s play</span><span>Well done!</span><span>Thank you</span><span>See you soon</span></div></div></div>
 <main>
-<section class="wrap sec" id="classes" aria-labelledby="classesTitle">
-  <div class="sec-head"><div><h2 id="classesTitle">Choose your class</h2><p>Every book on the shelf is a class. Pull one out to open it.</p></div></div>
-  <div class="case">
-    <span class="case-top" aria-hidden="true"></span>
-    <div class="shelves">
-      <div class="shelf s-open"><a class="bk c-p4" href="p4/" style="--i:0" aria-label="Open P.4, Primary 4" data-plate="P.4 · Primary 4 · Smile 4 · 8 units"><span class="bk-no">I</span><span class="bk-mid"><span class="bk-name">P.4</span><span class="bk-full">Primary 4</span><span class="bk-info">Smile 4 · 8 units</span></span><span class="bk-foot">Open <span aria-hidden="true">›</span></span></a><a class="bk c-p5" href="p5/" style="--i:1" aria-label="Open P.5, Primary 5" data-plate="P.5 · Primary 5 · Smile 5 · 8 units"><span class="bk-no">II</span><span class="bk-mid"><span class="bk-name">P.5</span><span class="bk-full">Primary 5</span><span class="bk-info">Smile 5 · 8 units</span></span><span class="bk-foot">Open <span aria-hidden="true">›</span></span></a><a class="bk c-m1" href="m1/" style="--i:2" aria-label="Open M.1, Secondary 1" data-plate="M.1 · Secondary 1 · 2 semesters"><span class="bk-no">III</span><span class="bk-mid"><span class="bk-name">M.1</span><span class="bk-full">Secondary 1</span><span class="bk-info">2 semesters</span></span><span class="bk-foot">Open <span aria-hidden="true">›</span></span></a><a class="bk c-m2" href="m2/" style="--i:3" aria-label="Open M.2, Secondary 2" data-plate="M.2 · Secondary 2 · 2 semesters"><span class="bk-no">IV</span><span class="bk-mid"><span class="bk-name">M.2</span><span class="bk-full">Secondary 2</span><span class="bk-info">2 semesters</span></span><span class="bk-foot">Open <span aria-hidden="true">›</span></span></a><a class="bk c-m3" href="m3/" style="--i:4" aria-label="Open M.3, Secondary 3" data-plate="M.3 · Secondary 3 · 2 semesters"><span class="bk-no">V</span><span class="bk-mid"><span class="bk-name">M.3</span><span class="bk-full">Secondary 3</span><span class="bk-info">2 semesters</span></span><span class="bk-foot">Open <span aria-hidden="true">›</span></span></a></div>
-      <div class="shelf s-soon"><span class="shelf-tag">Coming soon</span><button class="bk sealed" type="button" style="--i:5" aria-label="P.1, coming soon" data-plate="P.1 · Primary 1 · Sealed for now. Coming soon."><span class="bk-name">P.1</span><span class="bk-full">Soon</span></button><button class="bk sealed" type="button" style="--i:6" aria-label="P.2, coming soon" data-plate="P.2 · Primary 2 · Sealed for now. Coming soon."><span class="bk-name">P.2</span><span class="bk-full">Soon</span></button><button class="bk sealed" type="button" style="--i:7" aria-label="P.3, coming soon" data-plate="P.3 · Primary 3 · Sealed for now. Coming soon."><span class="bk-name">P.3</span><span class="bk-full">Soon</span></button><button class="bk sealed" type="button" style="--i:8" aria-label="P.6, coming soon" data-plate="P.6 · Primary 6 · Sealed for now. Coming soon."><span class="bk-name">P.6</span><span class="bk-full">Soon</span></button></div>
-    </div>
-    <p class="plate" id="plate" aria-hidden="true">Tap a book to open it</p>
-  </div>
+<section class="l-wrap l-sec l-inside" aria-labelledby="kindsTitle">
+  <div class="l-sh" data-rv><div><h2 id="kindsTitle">What is <em>inside</em></h2><p>Everything a teacher needs for each unit, made for Wat Tha Chumnum School.</p></div></div>
+  <div class="l-kd"><article class="kd kd-plan" data-rv style="--o:0"><div class="kd-art" aria-hidden="true"><img class="sh s2" src="img/pv/plan2.webp?v=011301ae" width="520" height="735" alt="" loading="lazy" decoding="async"><img class="sh s1" src="img/pv/plan1.webp?v=2b9c6f23" width="520" height="735" alt="" loading="lazy" decoding="async"></div>
+      <div class="kd-txt"><p class="kd-n">53 units ready</p><h3>Lesson plans</h3><p>Unit-by-unit plans in Word and PDF, A4 and ready to print.</p></div></article>
+    <article class="kd kd-game" data-rv style="--o:1"><div class="kd-art" aria-hidden="true"><span class="screen"><img src="img/games/cg-p4-subject-pop.webp?v=b6fbf4c3" width="640" height="360" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="kd-txt"><p class="kd-n">8 games</p><h3>Class games</h3><p>Games to teach on the TV or board, and games to practise on a phone.</p></div></article>
+    <article class="kd kd-sheet" data-rv style="--o:2"><div class="kd-art" aria-hidden="true"><img class="sh s3" src="img/pv/ws3.webp?v=4f72eb05" width="520" height="735" alt="" loading="lazy" decoding="async"><img class="sh s2" src="img/pv/ws2.webp?v=935ad9e4" width="520" height="735" alt="" loading="lazy" decoding="async"><img class="sh s1" src="img/pv/ws1.webp?v=16a3a350" width="520" height="735" alt="" loading="lazy" decoding="async"></div>
+      <div class="kd-txt"><p class="kd-n">500 worksheets</p><h3>Worksheets</h3><p>Colourful A4 PDF worksheets, ready to print for every student.</p></div></article></div>
 </section>
-<section class="band" id="games" aria-labelledby="gamesTitle"><div class="wrap sec">
-  <div class="sec-head"><div><h2 id="gamesTitle">Play and learn</h2><p>Practise your English on a phone, tablet or computer.</p></div>
-    <a class="sec-more" href="games/">All 8 games <span aria-hidden="true">›</span></a></div>
-  <div class="case"><span class="case-top" aria-hidden="true"></span><div class="ggrid"><a class="game" href="https://ikanba2.github.io/krukan-games/reading-adventure/" target="_blank" rel="noopener"><span class="gm-cover"><img src="img/games/kk-reading-adventure.webp?v=bd739a5f" width="640" height="360" alt="Reading Adventure game cover" loading="lazy" decoding="async"><span class="gm-play">Play <span aria-hidden="true">›</span></span></span><span class="gm-body"><span class="gm-t">Reading Adventure</span><span class="gm-tags"><span class="tag ">P.1–P.3</span></span></span></a><a class="game" href="https://ikanba2.github.io/krukan-games/reading-2/" target="_blank" rel="noopener"><span class="gm-cover"><img src="img/games/kk-reading-2.webp?v=33d85029" width="640" height="360" alt="Reading 2 game cover" loading="lazy" decoding="async"><span class="gm-play">Play <span aria-hidden="true">›</span></span></span><span class="gm-body"><span class="gm-t">Reading 2</span><span class="gm-tags"><span class="tag ">P.1–P.3</span></span></span></a><a class="game" href="https://ikanba2.github.io/krukan-games/word-family/" target="_blank" rel="noopener"><span class="gm-cover"><img src="img/games/kk-word-family.webp?v=a6bf81b1" width="640" height="360" alt="Word Family game cover" loading="lazy" decoding="async"><span class="gm-play">Play <span aria-hidden="true">›</span></span></span><span class="gm-body"><span class="gm-t">Word Family</span><span class="gm-tags"><span class="tag ">P.1–P.3</span></span></span></a><a class="game" href="https://ikanba2.github.io/krukan-games/techno-talk/" target="_blank" rel="noopener"><span class="gm-cover"><img src="img/games/kk-techno-talk.webp?v=00d7f537" width="640" height="360" alt="Techno Talk game cover" loading="lazy" decoding="async"><span class="gm-play">Play <span aria-hidden="true">›</span></span></span><span class="gm-body"><span class="gm-t">Techno Talk</span><span class="gm-tags"><span class="tag ">Kindergarten–P.3</span></span></span></a></div></div>
+<section class="l-wrap l-sec" id="classes" aria-labelledby="classesTitle">
+  <div class="l-sh" data-rv style="--hl:#ffb3a8"><div><h2 id="classesTitle">Choose your <em>class</em></h2><p>Lesson plans, class games and worksheets are inside each one.</p></div><span class="sec-st" aria-hidden="true"><img src="img/lstud.webp?v=c5406c09" width="327" height="520" alt="" loading="lazy" decoding="async"></span></div>
+  <div class="l-row"><a class="cls c-p4" href="p4/" data-rv style="--o:0" aria-label="Open P.4, Primary 4"><span class="cls-ghost" aria-hidden="true">P.4</span><span class="cls-txt"><span class="cls-name">P.4</span><span class="cls-full">Primary 4</span><span class="cls-info">Smile 4, 8 units</span><span class="cls-info">80 worksheets, 1 game</span></span><span class="cls-go">Open</span></a><a class="cls c-p5" href="p5/" data-rv style="--o:1" aria-label="Open P.5, Primary 5"><span class="cls-ghost" aria-hidden="true">P.5</span><span class="cls-txt"><span class="cls-name">P.5</span><span class="cls-full">Primary 5</span><span class="cls-info">Smile 5, 8 units</span><span class="cls-info">81 worksheets</span></span><span class="cls-go">Open</span></a><a class="cls c-m1" href="m1/" data-rv style="--o:2" aria-label="Open M.1, Secondary 1"><span class="cls-ghost" aria-hidden="true">M.1</span><span class="cls-txt"><span class="cls-name">M.1</span><span class="cls-full">Secondary 1</span><span class="cls-info">2 semesters, 13 units</span><span class="cls-info">115 worksheets</span></span><span class="cls-go">Open</span></a><a class="cls c-m2" href="m2/" data-rv style="--o:3" aria-label="Open M.2, Secondary 2"><span class="cls-ghost" aria-hidden="true">M.2</span><span class="cls-txt"><span class="cls-name">M.2</span><span class="cls-full">Secondary 2</span><span class="cls-info">2 semesters, 12 units</span><span class="cls-info">112 worksheets</span></span><span class="cls-go">Open</span></a><a class="cls c-m3" href="m3/" data-rv style="--o:4" aria-label="Open M.3, Secondary 3"><span class="cls-ghost" aria-hidden="true">M.3</span><span class="cls-txt"><span class="cls-name">M.3</span><span class="cls-full">Secondary 3</span><span class="cls-info">2 semesters, 12 units</span><span class="cls-info">112 worksheets</span></span><span class="cls-go">Open</span></a></div>
+  <p class="l-soon"><span class="t">Coming soon</span><span class="soon-chip">P.1</span><span class="soon-chip">P.2</span><span class="soon-chip">P.3</span><span class="soon-chip">P.6</span></p>
+</section>
+<section class="l-band" id="games" aria-labelledby="gamesTitle"><div class="l-wrap l-sec">
+  <div class="l-sh" data-rv><div><h2 id="gamesTitle">Play and <em>learn</em></h2><p>Practise your English on a phone, tablet or computer.</p></div>
+    <a class="l-more" href="games/">All 8 games</a></div>
+  <div class="l-games"><a class="l-game" href="games/p4/subject-pop/" data-rv style="--o:0"><span class="bg-cover"><img src="img/games/cg-p4-subject-pop.webp?v=b6fbf4c3" width="640" height="360" alt="Subject Pop game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Subject Pop</span><span class="bg-l">P.4, Unit 1</span></span></a><a class="l-game" href="https://ikanba2.github.io/krukan-games/reading-adventure/" target="_blank" rel="noopener" data-rv style="--o:1"><span class="bg-cover"><img src="img/games/kk-reading-adventure.webp?v=bd739a5f" width="640" height="360" alt="Reading Adventure game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Reading Adventure</span><span class="bg-l">P.1–P.3</span></span></a><a class="l-game" href="https://ikanba2.github.io/krukan-games/reading-2/" target="_blank" rel="noopener" data-rv style="--o:2"><span class="bg-cover"><img src="img/games/kk-reading-2.webp?v=33d85029" width="640" height="360" alt="Reading 2 game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Reading 2</span><span class="bg-l">P.1–P.3</span></span></a><a class="l-game" href="https://ikanba2.github.io/krukan-games/word-family/" target="_blank" rel="noopener" data-rv style="--o:3"><span class="bg-cover"><img src="img/games/kk-word-family.webp?v=a6bf81b1" width="640" height="360" alt="Word Family game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Word Family</span><span class="bg-l">P.1–P.3</span></span></a></div>
 </div></section>
-<section class="wrap sec" aria-labelledby="kindsTitle">
-  <div class="sec-head"><div><h2 id="kindsTitle">For teachers</h2><p>Every class has three sections.</p></div></div>
-  <div class="kinds"><div class="kind k1"><h3>Lesson Plans</h3><p>Unit-by-unit lesson plans in Word and PDF, A4 and ready to print.</p></div><div class="kind k2"><h3>Class Games</h3><p>Games to teach on the TV or board. The teacher leads the class, with sound and fullscreen.</p></div><div class="kind k3"><h3>Worksheets</h3><p>Colourful A4 PDF worksheets, ready to print for every student.</p></div></div>
-</section>
 </main>
-<footer class="foot"><div class="wrap">
-  <p class="fname">KruSiri · Kru Siripohn&#x27;s English Classroom</p>
-  <p>Wat Tha Chumnum School · Ang Thong Primary Educational Service Area Office</p>
+<footer class="l-foot"><div class="l-wrap"><img src="img/logo.webp?v=0e79d384" width="306" height="320" alt="" loading="lazy" decoding="async"><div>
+  <p class="fname">KruSiri, Kru Siripohn&#x27;s English Classroom</p>
+  <p>Wat Tha Chumnum School, Ang Thong Primary Educational Service Area Office</p>
   <p>Units, vocabulary and key sentences follow the class textbooks: Smile (Aksorn) for primary and Team Up in English for secondary. All lesson plans, worksheets and games are original.</p>
-  <p>Illustrations and logo made with AI (ChatGPT) · Website built with help from Claude</p>
-</div></footer>
+  <p>Pictures and logo made with AI (ChatGPT). Website built with help from Claude.</p>
+</div></div></footer>
 <script>
 /* Fullscreen button: shown only when the browser and the embedding frame allow it (iPhone has no Fullscreen API) */
 (function(){
@@ -118,6 +122,30 @@
       fx.appendChild(s); setTimeout(function(n){return function(){n.remove()}}(s),700);
     }
   },{passive:true});
+})();
+
+/* Home: menu (slides away on scroll down, returns on scroll up; full-screen menu on small screens), reveal on scroll, counting numbers */
+(function(){
+  var d=document,h=d.getElementById('head'),b=d.getElementById('menuBtn'),m=d.getElementById('menu'),ly=0;
+  function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.querySelector('.mb-t').textContent=o?'Close':'Menu';d.body.classList.toggle('menu-open',o);if(o){m.removeAttribute('inert');h.classList.remove('hide')}else m.setAttribute('inert','')}
+  b.addEventListener('click',function(){set(!m.classList.contains('open'))});
+  m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+  addEventListener('resize',function(){if(innerWidth>760)set(false)});
+  addEventListener('scroll',function(){var y=scrollY;h.classList.toggle('solid',y>30);h.classList.toggle('hide',y>ly&&y>260&&!m.classList.contains('open'));ly=y},{passive:true});
+  var nav=d.querySelector('.l-nav'),ind=d.getElementById('ind'),on=nav.querySelector('.on');
+  function mv(a){ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+a.offsetLeft+'px)';[].forEach.call(nav.querySelectorAll('a'),function(x){x.classList.toggle('hot',x===a)})}
+  [].forEach.call(nav.querySelectorAll('a'),function(a){a.addEventListener('pointerenter',function(){mv(a)});a.addEventListener('focus',function(){mv(a)});a.addEventListener('blur',function(){mv(on)})});
+  nav.addEventListener('pointerleave',function(){mv(on)});addEventListener('resize',function(){mv(on)});mv(on);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){mv(on)});
+  var rv=[].slice.call(d.querySelectorAll('[data-rv]'));
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(x){io.observe(x)})}
+  else rv.forEach(function(x){x.classList.add('in')});
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [].forEach.call(d.querySelectorAll('[data-count]'),function(el){
+    var n=+el.getAttribute('data-count'),t0=0;el.textContent='0';
+    function st(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)}
+    setTimeout(function(){requestAnimationFrame(st)},1500);
+  });
 })();
 </script>
 </body>
