@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/Sarabun-Bold.woff2?v=6c1e3fc9" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Mali-SemiBold.woff2?v=376cf61d" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/live.css?v=96857bf2">
-<script>document.documentElement.className='js'</script>
+<link rel="stylesheet" href="css/live.css?v=4665bf64">
+<script>document.documentElement.className='js'+((function(){try{return self!==top}catch(e){return true}})()?' emb':'')+((function(){try{if(sessionStorage.getItem('ksw')){sessionStorage.removeItem('ksw');return true}}catch(e){}return false})()?' ksw':'')</script>
 </head>
 <body class="live">
 <div class="fx" id="fx" aria-hidden="true"></div>
@@ -36,12 +36,12 @@
 <main>
 <section class="l-wrap l-sec l-inside" aria-labelledby="kindsTitle">
   <div class="l-sh" data-rv><div><h2 id="kindsTitle">What is <em>inside</em></h2><p>Everything a teacher needs for each unit, made for Wat Tha Chumnum School.</p></div></div>
-  <div class="l-kd"><article class="kd kd-plan" data-rv style="--o:0"><div class="kd-art" aria-hidden="true"><img class="sh s2" src="img/pv/plan2.webp?v=011301ae" width="520" height="735" alt="" loading="lazy" decoding="async"><img class="sh s1" src="img/pv/plan1.webp?v=2b9c6f23" width="520" height="735" alt="" loading="lazy" decoding="async"></div>
-      <div class="kd-txt"><p class="kd-n">53 units ready</p><h3>Lesson plans</h3><p>Unit-by-unit plans in Word and PDF, A4 and ready to print.</p></div></article>
-    <article class="kd kd-game" data-rv style="--o:1"><div class="kd-art" aria-hidden="true"><span class="screen"><img src="img/games/cg-p4-u0-spin-say.webp?v=f73fb88c" width="640" height="360" alt="" loading="lazy" decoding="async"></span></div>
-      <div class="kd-txt"><p class="kd-n">339 games</p><h3>Class games</h3><p>Games to teach on the TV or board, and games to practise on a phone.</p></div></article>
-    <article class="kd kd-sheet" data-rv style="--o:2"><div class="kd-art" aria-hidden="true"><img class="sh s3" src="img/pv/ws3.webp?v=4f72eb05" width="520" height="735" alt="" loading="lazy" decoding="async"><img class="sh s2" src="img/pv/ws2.webp?v=935ad9e4" width="520" height="735" alt="" loading="lazy" decoding="async"><img class="sh s1" src="img/pv/ws1.webp?v=16a3a350" width="520" height="735" alt="" loading="lazy" decoding="async"></div>
-      <div class="kd-txt"><p class="kd-n">500 worksheets</p><h3>Worksheets</h3><p>Colourful A4 PDF worksheets, ready to print for every student.</p></div></article></div>
+  <div class="l-kd"><a class="kd kd-plan" href="#classes" data-rv style="--o:0"><span class="kd-art" aria-hidden="true"><img class="sh s2" src="img/pv/plan2.webp?v=011301ae" width="520" height="735" alt="" loading="lazy" decoding="async"><img class="sh s1" src="img/pv/plan1.webp?v=2b9c6f23" width="520" height="735" alt="" loading="lazy" decoding="async"></span>
+      <span class="kd-txt"><span class="kd-n">53 units ready</span><b class="kd-h">Lesson plans</b><span class="kd-p">Unit-by-unit plans in Word and PDF, A4 and ready to print.</span></span></a>
+    <a class="kd kd-game" href="games/" data-rv style="--o:1"><span class="kd-art" aria-hidden="true"><span class="screen"><img src="img/games/cg-p4-u0-spin-say.webp?v=647ed70a" width="640" height="360" alt="" loading="lazy" decoding="async"></span></span>
+      <span class="kd-txt"><span class="kd-n">339 games</span><b class="kd-h">Class games</b><span class="kd-p">Games to teach on the TV or board, and games to practise on a phone.</span></span></a>
+    <a class="kd kd-sheet" href="#classes" data-rv style="--o:2"><span class="kd-art" aria-hidden="true"><img class="sh s3" src="img/pv/ws3.webp?v=4f72eb05" width="520" height="735" alt="" loading="lazy" decoding="async"><img class="sh s2" src="img/pv/ws2.webp?v=935ad9e4" width="520" height="735" alt="" loading="lazy" decoding="async"><img class="sh s1" src="img/pv/ws1.webp?v=16a3a350" width="520" height="735" alt="" loading="lazy" decoding="async"></span>
+      <span class="kd-txt"><span class="kd-n">500 worksheets</span><b class="kd-h">Worksheets</b><span class="kd-p">Colourful A4 PDF worksheets, ready to print for every student.</span></span></a></div>
 </section>
 <section class="l-wrap l-sec" id="classes" aria-labelledby="classesTitle">
   <div class="l-sh" data-rv style="--hl:#ffb3a8"><div><h2 id="classesTitle">Choose your <em>class</em></h2><p>Lesson plans, class games and worksheets are inside each one.</p></div><span class="sec-st" aria-hidden="true"><img src="img/lstud.webp?v=c5406c09" width="327" height="520" alt="" loading="lazy" decoding="async"></span></div>
@@ -51,7 +51,7 @@
 <section class="l-band" id="games" aria-labelledby="gamesTitle"><div class="l-wrap l-sec">
   <div class="l-sh" data-rv><div><h2 id="gamesTitle">Play and <em>learn</em></h2><p>Practise your English on a phone, tablet or computer.</p></div>
     <a class="l-more" href="games/">All 339 games</a></div>
-  <div class="l-games"><a class="l-game" href="games/p4/u0-spin-say/" data-rv style="--o:0"><span class="bg-cover"><img src="img/games/cg-p4-u0-spin-say.webp?v=f73fb88c" width="640" height="360" alt="Spin &amp; Say game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Spin &amp; Say</span><span class="bg-l">P.4, Unit 0</span></span></a><a class="l-game" href="https://ikanba2.github.io/krukan-games/reading-adventure/" target="_blank" rel="noopener" data-rv style="--o:1"><span class="bg-cover"><img src="img/games/kk-reading-adventure.webp?v=bd739a5f" width="640" height="360" alt="Reading Adventure game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Reading Adventure</span><span class="bg-l">P.1–P.3</span></span></a><a class="l-game" href="https://ikanba2.github.io/krukan-games/reading-2/" target="_blank" rel="noopener" data-rv style="--o:2"><span class="bg-cover"><img src="img/games/kk-reading-2.webp?v=33d85029" width="640" height="360" alt="Reading 2 game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Reading 2</span><span class="bg-l">P.1–P.3</span></span></a><a class="l-game" href="https://ikanba2.github.io/krukan-games/word-family/" target="_blank" rel="noopener" data-rv style="--o:3"><span class="bg-cover"><img src="img/games/kk-word-family.webp?v=a6bf81b1" width="640" height="360" alt="Word Family game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Word Family</span><span class="bg-l">P.1–P.3</span></span></a></div>
+  <div class="l-games"><a class="l-game" href="games/p4/u0-spin-say/" data-rv style="--o:0"><span class="bg-cover"><img src="img/games/cg-p4-u0-spin-say.webp?v=647ed70a" width="640" height="360" alt="Spin &amp; Say game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Spin &amp; Say</span><span class="bg-l">P.4, Unit 0</span></span></a><a class="l-game" href="https://ikanba2.github.io/krukan-games/reading-adventure/" target="_blank" rel="noopener" data-rv style="--o:1"><span class="bg-cover"><img src="img/games/kk-reading-adventure.webp?v=bd739a5f" width="640" height="360" alt="Reading Adventure game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Reading Adventure</span><span class="bg-l">P.1–P.3</span></span></a><a class="l-game" href="https://ikanba2.github.io/krukan-games/reading-2/" target="_blank" rel="noopener" data-rv style="--o:2"><span class="bg-cover"><img src="img/games/kk-reading-2.webp?v=33d85029" width="640" height="360" alt="Reading 2 game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Reading 2</span><span class="bg-l">P.1–P.3</span></span></a><a class="l-game" href="https://ikanba2.github.io/krukan-games/word-family/" target="_blank" rel="noopener" data-rv style="--o:3"><span class="bg-cover"><img src="img/games/kk-word-family.webp?v=a6bf81b1" width="640" height="360" alt="Word Family game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Word Family</span><span class="bg-l">P.1–P.3</span></span></a></div>
 </div></section>
 </main>
 <footer class="l-foot"><div class="l-wrap"><img src="img/logo.webp?v=0e79d384" width="306" height="320" alt="" loading="lazy" decoding="async"><div>
@@ -61,6 +61,25 @@
   <p>Pictures and logo made with AI (ChatGPT). Website built with help from Claude.</p>
 </div></div></footer>
 <script>
+/* page change: a colour wave grows from the tap, the next page slides it away */
+(function(){
+  var root=document.documentElement, calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(root.classList.contains('ksw')) setTimeout(function(){root.classList.remove('ksw');},900);
+  addEventListener('pageshow',function(e){ if(e.persisted){ root.classList.remove('ksw'); var w=document.querySelectorAll('.ks-wave'); for(var i=0;i<w.length;i++) w[i].remove(); } });
+  if(calm) return;
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a||a.target||a.hasAttribute('download')) return;
+    var u; try{u=new URL(a.href,location.href);}catch(x){return;}
+    if(u.origin!==location.origin||(u.pathname===location.pathname&&u.search===location.search)) return;
+    if(/\.(pdf|docx?|zip|png|jpe?g|webp)$/i.test(u.pathname)) return;
+    e.preventDefault();
+    var x=e.clientX||innerWidth/2, y=e.clientY||innerHeight/2, r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+40;
+    ['sun','blue'].forEach(function(c,i){ var d=document.createElement('i'); d.className='ks-wave '+c; d.style.cssText='left:'+x+'px;top:'+y+'px;width:'+2*r+'px;height:'+2*r+'px;animation-delay:'+i*90+'ms'; document.body.appendChild(d); });
+    try{sessionStorage.setItem('ksw','1');}catch(x){}
+    setTimeout(function(){location.href=u.href;},470);
+  });
+})();
 /* Fullscreen button: shown only when the browser and the embedding frame allow it (iPhone has no Fullscreen API) */
 (function(){
   var b=document.getElementById('fsBtn'), d=document, el=d.documentElement;

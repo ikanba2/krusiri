@@ -135,9 +135,9 @@ body.live.menu-open{overflow:hidden}
 /* ---------- มีอะไรในเว็บ: ภาพตัวอย่างของจริง ---------- */
 .l-inside{padding-bottom:0}
 .l-kd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,24px)}
-.kd{display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--white);box-shadow:0 8px 0 var(--k3),0 26px 40px -26px rgba(23,32,79,.6);transition:translate .35s var(--pop)}
+.kd{display:flex;text-decoration:none;color:inherit;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--white);box-shadow:0 8px 0 var(--k3),0 26px 40px -26px rgba(23,32,79,.6);transition:translate .35s var(--pop)}
 .kd:hover{translate:0 -8px}
-.kd-art{position:relative;height:clamp(200px,22vw,270px);overflow:hidden;background:linear-gradient(160deg,var(--k1),var(--k2))}
+.kd-art{display:block;position:relative;height:clamp(200px,22vw,270px);overflow:hidden;background:linear-gradient(160deg,var(--k1),var(--k2))}
 .kd-plan{--k1:#ffe9a8;--k2:#ffd257;--k3:var(--sun2)}.kd-game{--k1:#3a57c9;--k2:#1b2a7a;--k3:#131c55}.kd-sheet{--k1:#bdeee6;--k2:#7fdccf;--k3:#0e8d7f}
 .live .sh{position:absolute;left:50%;top:26px;width:min(46%,190px);max-width:none;border-radius:6px;background:#fff;box-shadow:0 16px 28px -14px rgba(23,32,79,.6),0 0 0 1px rgba(27,38,89,.1);transform-origin:50% 120%;transition:transform .55s var(--pop)}
 .sh.s1{transform:translateX(-50%) rotate(-5deg)}
@@ -149,11 +149,11 @@ body.live.menu-open{overflow:hidden}
 .screen{position:absolute;left:50%;top:50%;width:min(80%,330px);transform:translate(-50%,-50%) rotate(-3deg);padding:9px;border-radius:18px;background:#0e1436;box-shadow:0 24px 36px -18px rgba(0,0,0,.8),inset 0 0 0 1.5px rgba(255,255,255,.16);transition:transform .55s var(--pop)}
 .live .screen img{width:100%;border-radius:10px}
 .kd:hover .screen{transform:translate(-50%,-50%) rotate(1deg) scale(1.05)}
-.kd-txt{padding:clamp(16px,2vw,24px)}
+.kd-txt{display:block;padding:clamp(16px,2vw,24px)}
 .kd-n{display:inline-block;padding:5px 13px;border-radius:999px;background:var(--k1);font-weight:700;font-size:.92rem;color:var(--ink)}
 .kd-game .kd-n{background:var(--sky)}
-.kd-txt h3{margin-top:10px;font-size:clamp(1.3rem,2vw,1.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
-.kd-txt h3+p{margin-top:4px;color:var(--ink2)}
+.kd-h{display:block;margin-top:10px;font-size:clamp(1.3rem,2vw,1.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.kd-p{display:block;margin-top:4px;color:var(--ink2)}
 
 /* ---------- ห้องเรียน ---------- */
 .l-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
@@ -280,6 +280,18 @@ body.live.menu-open{overflow:hidden}
   .js [data-rv]{opacity:1;transform:none}
   .l-sh h2 em::after{transform:scaleX(1)}
   @view-transition{navigation:none}
+}
+
+/* มือถือ: การ์ดสามใบกระชับในแถวเดียว กดไปต่อได้ */
+@media (max-width:640px){
+  .l-kd{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .kd,.kd-sheet{flex-direction:column;grid-column:auto;border-radius:16px;box-shadow:0 5px 0 var(--k3),0 16px 24px -18px rgba(23,32,79,.6)}
+  .kd-art,.kd-sheet .kd-art{flex:none;height:76px;min-height:0}
+  .kd-txt{padding:8px 6px 10px;text-align:center}
+  .kd-n{padding:2px 7px;font-size:.66rem;white-space:nowrap}
+  .kd-h{margin-top:5px;font-size:.84rem;line-height:1.15}
+  .kd-p{display:none}
+  .live .kd .sh{top:10px}
 }
 
 
@@ -481,3 +493,28 @@ body.live.menu-open{overflow:hidden}
 .inner .cg-head{margin-top:clamp(26px,3.4vw,40px);align-items:center}
 .inner .cg-head h3{margin:0;font-size:clamp(1.4rem,2.4vw,1.8rem);font-weight:700;letter-spacing:-.02em}
 .inner .cg-head h3 small{margin-left:8px;font-size:.95rem;font-weight:600;color:var(--ink2)}
+
+/* ปกบทเรียนบนการ์ดหน่วย */
+.inner .ucov{display:block;margin:calc(-1*clamp(16px,2vw,22px)) calc(-1*clamp(16px,2vw,22px)) 6px;border-radius:20px 20px 0 0;overflow:hidden;aspect-ratio:16/9;background:var(--sky)}
+.inner .ucov img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .5s var(--pop)}
+.inner .ucard:hover .ucov img{scale:1.05}
+@media (prefers-reduced-motion:reduce){.inner .ucov img{transition:none}.inner .ucard:hover .ucov img{scale:1}}
+
+/* ฝังใน Google Sites: Google มีหัวเว็บและเมนูอยู่แล้ว จึงซ่อนของเรา */
+.emb .l-head,.emb .l-menu{display:none}
+.emb{scroll-padding-top:12px}
+.emb .inner .p-main{padding-top:clamp(14px,2vw,24px)}
+.emb .l-top{padding-top:clamp(16px,2.4vw,30px)}
+
+/* เปลี่ยนหน้า: คลื่นสีขยายจากจุดที่กด แล้วหน้าใหม่เลื่อนม่านขึ้น */
+@view-transition{navigation:none}
+.ks-wave{position:fixed;z-index:200;margin:0;border-radius:50%;translate:-50% -50%;scale:0;pointer-events:none;animation:ks-wave .42s cubic-bezier(.5,0,.2,1) forwards}
+.ks-wave.sun{background:var(--sun)}.ks-wave.blue{background:var(--blue)}
+@keyframes ks-wave{to{scale:1}}
+.ksw body::before{content:"";position:fixed;inset:-2px;z-index:200;background:var(--blue);border-radius:0 0 50% 50%/0 0 60px 60px;box-shadow:0 14px 0 var(--sun);pointer-events:none;animation:ks-lift .62s cubic-bezier(.7,0,.2,1) .08s both}
+@keyframes ks-lift{to{transform:translateY(-112%)}}
+.ksw main{animation:ks-rise .7s var(--ease) .2s both}
+@keyframes ks-rise{from{opacity:0;transform:translateY(26px)}}
+/* กดแล้วยุบเล็กน้อย */
+.kd:active,.inner .ucard:active,.game:active,.l-game:active,.inner a.mchip:active,.inner .chip:active{scale:.97;transition:scale .08s}
+@media (prefers-reduced-motion:reduce){.ksw body::before{display:none}.ksw main{animation:none}}

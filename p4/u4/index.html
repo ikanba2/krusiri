@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <link rel="preload" href="../../fonts/Sarabun-Bold.woff2?v=6c1e3fc9" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/Mali-SemiBold.woff2?v=376cf61d" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/live.css?v=96857bf2">
-<script>document.documentElement.className='js'</script>
+<link rel="stylesheet" href="../../css/live.css?v=4665bf64">
+<script>document.documentElement.className='js'+((function(){try{return self!==top}catch(e){return true}})()?' emb':'')+((function(){try{if(sessionStorage.getItem('ksw')){sessionStorage.removeItem('ksw');return true}}catch(e){}return false})()?' ksw':'')</script>
 </head>
 <body class="live inner">
 <div class="fx" id="fx" aria-hidden="true"></div>
@@ -39,6 +39,25 @@
   <p>Pictures and logo made with AI (ChatGPT). Website built with help from Claude.</p>
 </div></div></footer>
 <script>
+/* page change: a colour wave grows from the tap, the next page slides it away */
+(function(){
+  var root=document.documentElement, calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(root.classList.contains('ksw')) setTimeout(function(){root.classList.remove('ksw');},900);
+  addEventListener('pageshow',function(e){ if(e.persisted){ root.classList.remove('ksw'); var w=document.querySelectorAll('.ks-wave'); for(var i=0;i<w.length;i++) w[i].remove(); } });
+  if(calm) return;
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a||a.target||a.hasAttribute('download')) return;
+    var u; try{u=new URL(a.href,location.href);}catch(x){return;}
+    if(u.origin!==location.origin||(u.pathname===location.pathname&&u.search===location.search)) return;
+    if(/\.(pdf|docx?|zip|png|jpe?g|webp)$/i.test(u.pathname)) return;
+    e.preventDefault();
+    var x=e.clientX||innerWidth/2, y=e.clientY||innerHeight/2, r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+40;
+    ['sun','blue'].forEach(function(c,i){ var d=document.createElement('i'); d.className='ks-wave '+c; d.style.cssText='left:'+x+'px;top:'+y+'px;width:'+2*r+'px;height:'+2*r+'px;animation-delay:'+i*90+'ms'; document.body.appendChild(d); });
+    try{sessionStorage.setItem('ksw','1');}catch(x){}
+    setTimeout(function(){location.href=u.href;},470);
+  });
+})();
 /* Fullscreen button: shown only when the browser and the embedding frame allow it (iPhone has no Fullscreen API) */
 (function(){
   var b=document.getElementById('fsBtn'), d=document, el=d.documentElement;
