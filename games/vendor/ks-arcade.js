@@ -1,5 +1,5 @@
 /* KruSiri arcade scenes (Phaser 3, needs ks-phaser.js + ks-acts.js) · action games with the 3D students of Techno Arena
-   battle  answer to throw at the monster (solo, or Red vs Blue against a boss)      run    run and pick the right lane
+   battle  a friend asks, the hero answers (solo, or Red and Blue take turns)         run    run and pick the right lane
    race    Red and Blue runners on the track                                         catch  move and catch the right falling thing
    hop     jump across the river on the right stone                                  map    walk to the right place
    belt    grab the right thing from the moving belt                                 memory flip two cards that match
@@ -46,53 +46,58 @@
     return it != null ? b.setItem(it) : b;
   }
 
-  /* ---------------- battle ---------------- */
+  /* ---------------- talk: a friend asks, the hero answers (no fighting) ---------------- */
   class Battle extends K.Act {
     constructor() { super('Battle'); }
     create() {
-      var s = this, a = s.act; s.mon = null; s.hero2 = null; stage(s); s.teams = a.mode === 'teams'; s.items = items(s); s.r = 0; s.opts = []; s.pts = [0, 0]; s.turn = 0;
+      var s = this, a = s.act; s.pal = null; s.hero2 = null; stage(s); s.teams = a.mode === 'teams'; s.items = items(s); s.r = 0; s.opts = []; s.pts = [0, 0]; s.turn = 0;
       if (s.teams) { s.score = 0; s.lives = 9; s.hA = K.hud(s, 'red', 310, 'Red 0', 'pillR'); s.hB = K.hud(s, 'blue', 970, 'Blue 0', 'pillB'); } else huds(s);
       banner(s, 980); s.gy = 548;
       s.hero = mkHero(s, a.hero || D.cast[0], s.teams ? 200 : 250, s.gy, 290);
       if (s.teams) { s.hero2 = mkHero(s, a.hero2 || D.cast[1], 1080, s.gy, 290); s.hero2.setFlipX(true); }
-      s.mons = a.monsters || ['m_mush']; s.mi = 0; s.per = Math.ceil(s.items.length / s.mons.length); s.hpG = s.add.graphics();
+      s.pals = a.pals || [D.cast[1] || D.cast[0]]; s.mi = 0; s.per = Math.ceil(s.items.length / s.pals.length); s.barG = s.add.graphics();
       s.spawn(); s.deal();
       KS.state = function () { var b = s.opts.filter(function (o) { return o.ksOpt === s.it.a; })[0]; return { scene: 'Battle', round: s.r + 1, of: s.items.length, tap: s.lock ? null : b && b.ksId, lives: s.lives, score: s.score, pts: s.pts, over: s.over }; };
       s.ksReady = true;
     }
+    /* the next friend walks in */
     spawn() {
-      var s = this, x = s.teams ? 640 : 1010; if (s.mon) s.mon.destroy();
-      s.mon = mkHero(s, s.mons[s.mi % s.mons.length], s.teams ? 640 : 1420, s.gy, s.act.monH || 300); s.mx = x; s.hp = s.hp0 = Math.min(s.per, s.items.length - s.r);
-      if (s.teams) { s.mon.setAlpha(0); s.tweens.add({ targets: s.mon, alpha: 1, duration: 400 }); } else { s.mon.act('walk'); s.tweens.add({ targets: s.mon, x: x, duration: 900, onComplete: function () { s.mon.act('idle'); } }); }
-      s.drawHp();
+      var s = this, x = s.teams ? 640 : 1010, old = s.pal, key = s.pals[s.mi % s.pals.length], human = key.indexOf('h_') === 0;
+      if (old) s.tweens.add({ targets: old, alpha: 0, x: old.x + (s.teams ? 0 : 120), duration: 320, onComplete: function () { old.destroy(); } });
+      var p = s.pal = mkHero(s, key, s.teams ? 640 : 1420, s.gy, s.act.palH || (human ? 290 : 300)); if (human && !s.teams) p.setFlipX(true);
+      s.px = x; s.got = 0; s.seen = 0; s.need = Math.min(s.per, s.items.length - s.r);
+      if (s.teams) { p.setAlpha(0); s.tweens.add({ targets: p, alpha: 1, duration: 400 }); } else { p.act('walk'); s.tweens.add({ targets: p, x: x, duration: 900, onComplete: function () { if (p.active) p.act('talk'); } }); }
+      s.drawBar();
     }
-    drawHp() { var s = this, g = s.hpG, w = 220, x = s.mx - w / 2, y = 214; g.clear(); g.fillStyle(0xffffff, 0.9); g.fillRoundedRect(x - 4, y - 4, w + 8, 26, 13); g.fillStyle(0xdfe6f7, 1); g.fillRoundedRect(x, y, w, 18, 9); if (s.hp > 0) { g.fillStyle(0xff6a5c, 1); g.fillRoundedRect(x, y, Math.max(18, w * s.hp / s.hp0), 18, 9); } }
+    /* how many answers this friend has heard */
+    drawBar() { var s = this, g = s.barG, w = 220, x = s.px - w / 2, y = 214; g.clear(); g.fillStyle(0xffffff, 0.9); g.fillRoundedRect(x - 4, y - 4, w + 8, 26, 13); g.fillStyle(0xdfe6f7, 1); g.fillRoundedRect(x, y, w, 18, 9); if (s.got > 0) { g.fillStyle(0xffc83d, 1); g.fillRoundedRect(x, y, Math.max(18, w * s.got / s.need), 18, 9); } }
     deal() {
-      var s = this, it = s.it = s.items[s.r], o = optsOf(s, it, 4), n = o.length, w = (1180 - (n - 1) * 14) / n; s.opts.forEach(function (b) { b.destroy(); }); s.opts = []; s.lock = false;
+      var s = this, it = s.it = s.items[s.r], o = optsOf(s, it, 4), n = o.length, w = (1180 - (n - 1) * 14) / n, p = s.pal; s.opts.forEach(function (b) { b.destroy(); }); s.opts = []; s.lock = false;
       setQ(s, (s.teams ? (s.turn ? 'Blue: ' : 'Red: ') : '') + (it.q || s.act.ask), it.say || it.q);
       s.qt.setColor(s.teams ? (s.turn ? C.blueDeep : C.redDeep) : C.ink);
+      if (p.cur() !== 'walk') p.act('talk'); s.time.delayedCall(1900, function () { if (p.active && p === s.pal && p.cur() === 'talk') p.act('idle'); });
       o.forEach(function (t, i) { var b = KS.button(s, 50 + w / 2 + i * (w + 14), 632, w, 116, t, { style: ['main', 'pink', 'teal', 'vio'][i % 4], size: 32, radius: 28, id: 'opt-' + i, fast: true, onTap: function () { s.pick(b, t); } }); b.ksOpt = t; b.ksLabel.setWordWrapWidth(w - 24, true).setAlign('center'); if (b.ksLabel.height > 100) b.ksLabel.setScale(100 / b.ksLabel.height); shrink2(b.ksLabel, w - 20); s.opts.push(b); KS.pop(s, b, 1, 240 + i * 50); });
     }
+    next(wait) {
+      var s = this; s.seen++; var done = s.seen >= s.need;
+      s.time.delayedCall(wait + (done ? 300 : 0), function () { s.hero.act('idle'); if (s.hero2) s.hero2.act('idle'); s.r++; s.turn = 1 - s.turn; if (s.r >= s.items.length) return s.end(); if (done) { s.mi++; s.spawn(); } s.deal(); });
+    }
     pick(b, t) {
-      var s = this, me = s.teams && s.turn ? s.hero2 : s.hero; if (s.lock || s.over) return;
+      var s = this, me = s.teams && s.turn ? s.hero2 : s.hero, p = s.pal; if (s.lock || s.over) return;
       if (t === s.it.a) {
-        s.lock = true; b.setStyle('good'); me.act('throw', 'idle'); KS.sfx('swish');
-        s.time.delayedCall(330, function () {
-          var p = s.add.image(me.x + (me.flipX ? -60 : 60), s.gy - 190, 'ks-dot').setTint(s.teams ? (s.turn ? 0x2f6fe4 : 0xe5484d) : 0xffc83d).setScale(1.8);
-          s.tweens.add({ targets: p, x: s.mx, y: s.gy - 150, duration: 260, onComplete: function () {
-            p.destroy(); s.hp--; s.drawHp(); if (s.teams) { s.pts[s.turn]++; (s.turn ? s.hB : s.hA).setLabel((s.turn ? 'Blue ' : 'Red ') + s.pts[s.turn]); KS.sfx('ok'); KS.burst(s, s.mx, s.gy - 150); } else gain(s, 10, s.mx, s.gy - 150);
-            var dead = s.hp <= 0; s.mon.act(dead ? 'death' : 'hit', dead ? null : 'idle'); if (dead) s.tweens.add({ targets: s.mon, alpha: 0, delay: 700, duration: 300 });
-            s.time.delayedCall(dead ? 1200 : 800, function () { s.r++; s.turn = 1 - s.turn; if (s.r >= s.items.length) return s.end(); if (dead) { s.mi++; s.spawn(); } s.deal(); });
-          } });
-        });
+        s.lock = true; b.setStyle('good'); me.act('talk'); if (s.act.sayAnswer !== false) KS.speak(t);
+        s.got++; s.drawBar(); p.act('yes', 'idle'); s.tweens.add({ targets: p, y: s.gy - 26, duration: 150, yoyo: true, ease: 'Sine.easeOut' });
+        if (s.teams) { s.pts[s.turn]++; (s.turn ? s.hB : s.hA).setLabel((s.turn ? 'Blue ' : 'Red ') + s.pts[s.turn]); KS.sfx('ok'); KS.burst(s, me.x, s.gy - 300); } else gain(s, 10, s.px, s.gy - 300);
+        s.time.delayedCall(700, function () { if (me.active && !s.over) me.act('cheer'); });
+        s.next(1500);
       } else if (s.teams) {
-        s.lock = true; b.setStyle('off'); KS.sfx('no'); me.act('hit', 'idle'); s.opts.forEach(function (x) { if (x.ksOpt === s.it.a) x.setStyle('good'); });
-        s.time.delayedCall(1500, function () { s.r++; s.turn = 1 - s.turn; s.hp--; s.drawHp(); if (s.r >= s.items.length) return s.end(); if (s.hp <= 0) { s.mi++; s.spawn(); } s.deal(); });
+        s.lock = true; b.setStyle('off'); KS.sfx('no'); s.opts.forEach(function (x) { if (x.ksOpt === s.it.a) x.setStyle('good'); });
+        s.next(1500);
       } else {
-        b.setStyle('off'); b.setEnabled(false); s.tweens.add({ targets: s.mon, x: s.mx - 420, duration: 200, yoyo: true }); s.time.delayedCall(180, function () { s.hero.act('hit', 'idle'); }); lose(s);
+        b.setStyle('off'); b.setEnabled(false); if (p.cur() !== 'walk') { p.act('talk'); s.time.delayedCall(900, function () { if (p.active && p.cur() === 'talk') p.act('idle'); }); } lose(s);
       }
     }
-    end() { var s = this; s.hero.act('cheer'); if (s.hero2) s.hero2.act('cheer'); if (!s.teams) return win(s, 'All monsters are gone'); s.over = true; var d = s.pts[0] - s.pts[1]; s.time.delayedCall(900, function () { K.results(s, d ? (d > 0 ? 'Red Team wins!' : 'Blue Team wins!') : 'It is a draw!', s.pts[0] + ' : ' + s.pts[1], 'Red : Blue'); }); }
+    end() { var s = this; s.hero.act('cheer'); if (s.hero2) s.hero2.act('cheer'); if (s.pal.active) s.pal.act('cheer'); if (!s.teams) return win(s, 'Great talking'); s.over = true; var d = s.pts[0] - s.pts[1]; s.time.delayedCall(900, function () { K.results(s, d ? (d > 0 ? 'Red Team wins!' : 'Blue Team wins!') : 'It is a draw!', s.pts[0] + ' : ' + s.pts[1], 'Red : Blue'); }); }
   }
   function shrink2(t, w) { if (t.width * t.scaleX > w) t.setScale(t.scaleX * w / (t.width * t.scaleX)); }
 
@@ -316,9 +321,9 @@
     }
     hit(b) {
       var s = this; if (s.over || !b.ksUpOk) return; b.ksUpOk = false; if (b.ksT) b.ksT.remove();
-      var ok = b.ksItem === s.it.a; b.setStyle(ok ? 'good' : 'off'); s.hero.act(ok ? 'throw' : 'hit', 'idle');
+      var ok = b.ksItem === s.it.a; b.setStyle(ok ? 'good' : 'off'); if (ok) s.hero.act('yes', 'idle');
       s.tweens.add({ targets: b, scale: 0.7, alpha: 0, delay: 260, duration: 200, onComplete: function () { b.setVisible(false); } });
-      if (!ok) { lose(s); return; } gain(s, 10, b.x, b.y); s.r++; if (s.r >= s.items.length) { s.hero.act('cheer'); return win(s, s.items.length + ' hits'); } s.deal();
+      if (!ok) { lose(s); return; } gain(s, 10, b.x, b.y); s.r++; if (s.r >= s.items.length) { s.hero.act('cheer'); return win(s, s.items.length + ' found'); } s.deal();
     }
   }
 

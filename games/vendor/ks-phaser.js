@@ -52,9 +52,12 @@
       vs.find(function (v) { return /^en/i.test(v.lang); }) || null;
   }
   if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  /* what the voice says: a gap ( ___ ) is said as "blank", stray symbols are dropped */
+  KS.sayable = function (text) { return String(text == null ? '' : text).replace(/[_\uFF3F]{2,}|\(\s*\)|\.{4,}/g, ' blank ').replace(/[_*#|~^<>{}\[\]\\]/g, ' ').replace(/\s*\/\s*/g, ' ').replace(/\s+/g, ' ').replace(/ ([,.?!])/g, '$1').trim(); };
   KS.speak = function (text) {
     if (muted || !('speechSynthesis' in window)) return;
     speechSynthesis.cancel();
+    text = KS.sayable(text); if (!text) return;
     var u = new SpeechSynthesisUtterance(text);
     u.lang = voice ? voice.lang : 'en-GB'; if (voice) u.voice = voice;
     u.rate = 0.82; u.pitch = 1.05;

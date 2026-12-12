@@ -396,7 +396,7 @@
       s.lines.forEach(function (l, j) { l.setBackgroundColor(j === i ? '#ffe59a' : null); l.setColor(j === i ? '#1b2659' : C.ink); });
       var next = function () { if (s.token !== tok || !s.playing) return; if (i + 1 < s.T.length) s.read(i + 1, true); else s.stop(); };
       if (KS.isMuted() || !('speechSynthesis' in window)) { if (chain) s.time.delayedCall(1200 + s.T[i].length * 45, next); return; }
-      stopTalk(); var u = new SpeechSynthesisUtterance(s.T[i]); u.lang = 'en-GB'; u.rate = 0.8;
+      stopTalk(); var u = new SpeechSynthesisUtterance(KS.sayable ? KS.sayable(s.T[i]) : s.T[i]); u.lang = 'en-GB'; u.rate = 0.8;
       var done = false, fin = function () { if (done) return; done = true; if (chain) s.time.delayedCall(250, next); };
       u.onend = fin; u.onerror = fin; if (chain) s.time.delayedCall(2500 + s.T[i].length * 110, fin);   // some browsers never fire onend
       speechSynthesis.speak(u);
