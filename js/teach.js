@@ -179,9 +179,10 @@
     var fb = h('button', 't-btn t-ghost', all ? 'Show the pictures' : 'Flip all', { type: 'button' }); fb.onclick = function () { L.words.forEach(function (_, i) { flipped[i] = !all; }); render(); };
     var bb = h('button', 't-btn t-go t-bigcards', 'Big cards', { type: 'button' }); bb.onclick = function () { zoom = 0; drawZoom(); };
     add(head, fb, bb);
-    var grid = h('div', 't-words');
-    L.words.forEach(function (w, i) { grid.appendChild(flipCard(w, i)); });
-    return add(box, head, grid, h('p', 't-hint', 'Tap a card to flip it and hear the word. Big cards shows one card at a time.'));
+    /* v17: picture cards first in their own grid, then the words that have no picture as smaller cards under 'More words' */
+    var grid = h('div', 't-words'), more = h('div', 't-words t-wtxt'), np = 0, nt = 0;
+    L.words.forEach(function (w, i) { if (w.img) { grid.appendChild(flipCard(w, i)); np++; } else { more.appendChild(flipCard(w, i)); nt++; } });
+    return add(box, head, np ? grid : null, nt && np ? h('h3', 't-h3', 'More words') : null, nt ? more : null, h('p', 't-hint', 'Tap a card to flip it and hear the word. Big cards shows one card at a time.'));
   }
   var zoomEl = null;
   function closeZoom() { zoom = -1; drawZoom(); if (view === 'words') render(); }

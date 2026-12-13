@@ -664,3 +664,13 @@ body.live.menu-open{overflow:hidden}
 .inner .ucard .acts{margin-top:auto}
 .inner .ucard .acts .more{order:9}
 .inner .ucard .acts::after{content:"";flex-basis:100%;order:8;height:0}
+
+/* ===== v17 (13 ธ.ค. 69) คำศัพท์: กลุ่มมีรูป = ตารางการ์ดเท่ากันทุกใบ · กลุ่มไม่มีรูป = ป้ายคำใต้หัว More words ===== */
+.inner .vocab.vpics{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.inner .vocab.vpics li.vw{width:auto;min-height:108px}
+.inner .vmore{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:1rem;font-weight:700;color:var(--ink2)}
+.inner .vmore small{padding:1px 9px;border-radius:999px;background:var(--sky);font-size:.8rem;font-weight:700;color:var(--ink)}
+.inner .vmore::after{content:"";flex:1;height:2px;border-radius:2px;background:rgba(27,38,89,.1)}
+.inner .vocab.vtext{gap:8px;margin-top:10px}
+.inner .vocab.vtext li{align-self:auto;padding:6px 14px;background:#fff;box-shadow:inset 0 0 0 2px #dbe4ff}
+@media (max-width:560px){.inner .vocab.vpics{grid-template-columns:repeat(3,1fr)}}
