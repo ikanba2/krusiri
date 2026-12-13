@@ -100,6 +100,8 @@
         var kids = []; (s.who || []).forEach(function (w) { if (w !== 't' && w !== 'c' && kids.indexOf(w) < 0) kids.push(w); });
         s.say.forEach(function (q, i) {
           var w = (s.who || [])[i] || (i % 2 ? 'c' : 't'), nm = NAMES[w] || (w.charAt(0).toUpperCase() + w.slice(1)), turn = h('div', 't-turn ' + (w === 't' ? 'who-t' : w === 'c' ? 'who-c' : kids.indexOf(w) % 2 ? 'who-s2' : 'who-s')), who = h('div', 't-who');
+          /* another possible answer from the same speaker: a small 'or' between the two bubbles */
+          if ((s.alt || [])[i]) add(chat, h('div', 't-or ' + (w === 't' ? 'who-t' : 'who-c'), 'or'));
           if (AV[w] || AV.c) add(who, h('img', null, null, { src: AV[w] || AV.c, alt: '' }));
           add(who, h('span', null, nm)); add(chat, add(turn, who, sayBtn(q, 't-bub')));
         });

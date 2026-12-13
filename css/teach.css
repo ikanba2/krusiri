@@ -340,6 +340,9 @@ body.teach{margin:0;font-family:var(--f);color:var(--ink);background:var(--bg);o
   font:600 clamp(1.25rem,2.5vw,2.05rem)/1.3 var(--hand);overflow-wrap:break-word;transition:transform .14s}
 .t-bub::before{content:'';position:absolute;bottom:10px;left:-13px;width:26px;height:22px;background:var(--bc);clip-path:polygon(100% 0,0 100%,100% 78%)}
 .who-c .t-bub::before,.who-s .t-bub::before{left:auto;right:-13px;clip-path:polygon(0 0,100% 100%,0 78%)}
+.t-or{align-self:flex-end;margin:-12px 150px -6px 0;padding:2px 14px 4px;border-radius:99px;background:#fff1c9;color:var(--ink);font:600 1rem/1.3 var(--hand)}
+.t-or.who-t{align-self:flex-start;margin:-12px 0 -6px 150px}
+@media (max-width:640px){.t-or{margin-right:86px}.t-or.who-t{margin-left:86px}}
 .t-bub:hover{transform:translateY(-3px)}
 .t-bub:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .t-bub.speaking{--bc:var(--sun);--bd:var(--sun2);color:var(--ink)}
