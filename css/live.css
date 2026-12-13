@@ -333,6 +333,16 @@ body.live.menu-open{overflow:hidden}
   .l-facts{max-width:25rem}
 }
 
+/* v15 (13 ธ.ค. 69) ปุ่มไปโฟลเดอร์ Google Drive รวมแผนและใบงาน */
+.live a.l-drive{display:inline-flex;flex-direction:column;gap:3px;padding:14px 46px 14px 22px;border-radius:20px;text-decoration:none;color:var(--ink);background:#fff;position:relative;
+  box-shadow:0 5px 0 var(--teal),0 16px 26px -14px rgba(23,32,79,.5),inset 0 0 0 1.5px rgba(27,38,89,.08);transition:transform .2s var(--pop),box-shadow .2s}
+.l-drive b{font-size:1.08rem;font-weight:700;line-height:1.2}
+.l-drive span{font-size:.92rem;color:var(--ink2);line-height:1.3}
+.l-drive::after{content:"›";position:absolute;right:20px;top:50%;translate:0 -54%;font-size:1.6rem;font-weight:700;color:var(--teal)}
+.l-drive:hover{transform:translateY(-3px)}
+.l-drive:active{transform:translateY(3px);box-shadow:0 2px 0 var(--teal)}
+@media (max-width:640px){.live a.l-drive{width:100%}}
+
 
 /* ================= หน้าใน (ชั้น รายวิชา หน่วย Games) ธีมเดียวกับหน้าแรก · v10 · 12 ธ.ค. 69 =================
    ครูสั่ง: "ปรับหน้าอื่นให้เข้าธีมกับหน้าhome" · ต่อท้าย live.css ในไฟล์เดียว (css/live.css) · ทุกกฎขึ้นต้นด้วย .inner */
