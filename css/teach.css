@@ -324,3 +324,24 @@ body.teach{margin:0;font-family:var(--f);color:var(--ink);background:var(--bg);o
 .t-flip .t-fr{max-width:100%;word-break:keep-all;overflow-wrap:normal;border-radius:14px;font-size:max(.78rem,min(clamp(1.05rem,1.7vw,1.35rem),calc(118cqw / var(--rlen,8))))}
 .t-flip.big .t-fw,.t-flip.big.txt .t-fw{font-size:min(clamp(2.4rem,6.5vw,4.4rem),calc(128cqw / var(--len,6)))}
 .t-flip.big .t-fr{font-size:min(clamp(1.3rem,3vw,2rem),calc(112cqw / var(--rlen,8)))}
+
+/* ===== Class talk as a conversation (ครูสั่ง 13 ธ.ค. 69: ให้เป็นคนสนทนากัน) ครูพูดจากซ้าย ห้องหรือนักเรียนตอบจากขวา ===== */
+.t-chat{display:flex;flex-direction:column;gap:16px;margin:4px 0 8px}
+.t-turn{display:flex;align-items:flex-end;gap:16px;max-width:94%}
+.t-turn.who-c,.t-turn.who-s{flex-direction:row-reverse;align-self:flex-end}
+.t-who{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;width:104px}
+.t-who img{width:92px;height:92px;border-radius:50%;object-fit:cover;background:#fff;border:4px solid var(--bc);box-shadow:0 4px 0 rgba(20,30,80,.14)}
+.t-who span{font:700 .95rem/1 var(--hand);color:#fff;background:var(--bc);padding:5px 10px 6px;border-radius:99px;white-space:nowrap}
+.t-turn{--bc:var(--blue);--bd:var(--blue2)}
+.t-turn.who-c{--bc:var(--coral);--bd:#d94a3d}
+.t-turn.who-s{--bc:var(--teal);--bd:#0c7d70}
+.t-turn.who-s2{--bc:var(--violet);--bd:#5a3fd0}
+.t-bub{position:relative;min-width:0;border:0;cursor:pointer;text-align:left;margin-bottom:26px;padding:16px 26px 18px;border-radius:28px;background:var(--bc);color:#fff;box-shadow:0 5px 0 var(--bd);
+  font:600 clamp(1.25rem,2.5vw,2.05rem)/1.3 var(--hand);overflow-wrap:break-word;transition:transform .14s}
+.t-bub::before{content:'';position:absolute;bottom:10px;left:-13px;width:26px;height:22px;background:var(--bc);clip-path:polygon(100% 0,0 100%,100% 78%)}
+.who-c .t-bub::before,.who-s .t-bub::before{left:auto;right:-13px;clip-path:polygon(0 0,100% 100%,0 78%)}
+.t-bub:hover{transform:translateY(-3px)}
+.t-bub:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.t-bub.speaking{--bc:var(--sun);--bd:var(--sun2);color:var(--ink)}
+@media (max-width:640px){.t-turn{gap:11px;max-width:100%}.t-who{width:60px}.t-who img{width:52px;height:52px;border-width:3px}.t-who span{font-size:.7rem;padding:4px 7px 5px}.t-bub{padding:12px 16px 14px;border-radius:22px;margin-bottom:22px}}
+@media (prefers-reduced-motion:reduce){.t-bub{transition:none}}

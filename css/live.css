@@ -555,3 +555,66 @@ body.live.menu-open{overflow:hidden}
   box-shadow:0 4px 0 var(--blue2);transition:transform .2s var(--pop)}
 .inner .pteach:hover{transform:translateY(-2px)}
 .inner .pteach:active{scale:.96}
+
+/* ===== Unit page v13 (ครูสั่ง 13 ธ.ค. 69: ปรับหน้านี้ให้สวย) การ์ดคาบมีภาพ · ปุ่มใบงาน · การ์ดแผนทั้งหน่วย · คำศัพท์มีภาพ · ประโยคเป็นฟองคำพูด ===== */
+.inner .plancard{display:flex;align-items:center;gap:clamp(12px,2vw,22px);padding:clamp(14px,2vw,20px) clamp(16px,2.4vw,26px);border-radius:22px;background:linear-gradient(120deg,#fff 55%,#fff1c9)}
+.inner .plancard>img{flex:none;width:clamp(64px,8vw,92px);height:auto}
+.inner .plancard-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.inner .plancard-t b{font:600 clamp(1.15rem,2vw,1.45rem)/1.2 var(--hand)}
+.inner .plancard-t span{color:var(--ink2);font-size:.95rem;line-height:1.4}
+.inner .plancard .dl{flex:none;margin:0}
+.inner .plancard+.panel-h{margin-top:clamp(22px,3vw,34px)}
+.inner .periods{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.inner .periods li{--k:var(--blue);--kb:#e6eeff;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:14px 14px 14px;border-radius:20px;border-top:6px solid var(--k);transition:translate .25s var(--pop)}
+.inner .periods li:hover{translate:0 -4px}
+.inner .periods li.pk-read{--k:var(--violet);--kb:#efe9ff}
+.inner .periods li.pk-sound{--k:var(--teal);--kb:#dff6f1}
+.inner .periods li.pk-write{--k:var(--coral);--kb:#ffe9e5}
+.inner .periods li.pk-review{--k:#f5a400;--kb:#fff1c9}
+.inner .periods li.pk-listen{--k:#ec5a9a;--kb:#ffe6f1}
+.inner .periods li.pk-grammar{--k:#2f9e5b;--kb:#e2f6e9}
+.inner .periods li.pk-culture{--k:#0e9bb8;--kb:#def4f9}
+.inner .ptop{display:flex;align-items:center;gap:14px;min-width:0}
+.inner .ppic{position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:20px;background:var(--kb)}
+.inner .ppic img{width:62px;height:62px;object-fit:contain}
+.inner .ppic img.cov{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.inner .ppic .pno{position:absolute;left:-8px;top:-8px;width:32px;height:32px;background:var(--k);color:#fff;font-size:1rem;box-shadow:0 0 0 3px #fff}
+.inner .ppic:not(:has(img)) .pno{position:static;width:48px;height:48px;font-size:1.4rem;box-shadow:none}
+.inner .periods li .pbody{display:flex;flex-direction:column;gap:3px}
+.inner .pkind{align-self:flex-start;padding:2px 10px 3px;border-radius:99px;background:var(--kb);color:var(--ink);font:600 .8rem/1.3 var(--hand)}
+.inner .pt{font-size:1.06rem;line-height:1.25;text-wrap:balance}
+.inner .pfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.inner .pfoot:has(.pteach:only-child){justify-content:flex-end}
+.inner .pws,.inner a.pws{display:inline-flex;align-items:baseline;gap:7px;min-width:0;max-width:100%;min-height:44px;margin:0;padding:10px 14px;border-radius:14px;background:#f3f6ff;color:var(--ink);text-decoration:none;font-size:.9rem;line-height:1.2;white-space:nowrap;box-shadow:inset 0 0 0 2px #dbe4ff}
+.inner .pws b{flex:none;color:var(--blue2)}
+.inner .pws span{min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--ink2);font-weight:600}
+.inner a.pws:hover{background:#e6eeff}
+.inner .pteach{background:var(--k);box-shadow:0 4px 0 color-mix(in srgb,var(--k) 72%,#000)}
+.inner .pk-review .pteach{color:var(--ink)}
+.inner .vocab{gap:10px;align-items:stretch}
+.inner .vocab li.vw{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;width:96px;padding:8px 6px 8px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px #dbe4ff;text-align:center;font-size:.86rem;line-height:1.15}
+.inner .vocab li.vw:nth-child(4n+2){box-shadow:inset 0 0 0 2px #ffd3cc;background:#fff8f6}
+.inner .vocab li.vw:nth-child(4n+3){box-shadow:inset 0 0 0 2px #bfeee5;background:#f4fcfa}
+.inner .vocab li.vw:nth-child(4n){box-shadow:inset 0 0 0 2px #ffe39a;background:#fffaf0}
+.inner .vocab li.vw img{width:64px;height:64px;object-fit:contain}
+.inner .vocab li.vw span{overflow-wrap:anywhere}
+.inner .vocab li:not(.vw){align-self:center;padding:6px 14px}
+.inner .sents{gap:14px;margin-top:16px}
+.inner .sents li{position:relative;justify-self:start;max-width:92%;padding:11px 18px 12px;border-radius:20px 20px 20px 6px;background:#e6eeff;box-shadow:none;font-weight:600;line-height:1.35}
+.inner .sents li:nth-child(even){justify-self:end;border-radius:20px 20px 6px 20px;background:#ffe9e5}
+.inner .sents li:nth-child(3n){background:#dff6f1}
+.inner .pager a{flex-direction:row;align-items:center;gap:14px;padding:14px 18px;border-radius:22px}
+.inner .pager a span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.inner .pager a.next{justify-content:flex-end}
+.inner .pager i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font:600 1.7rem/1 var(--hand);font-style:normal;padding-bottom:4px;box-shadow:0 4px 0 var(--blue2);transition:translate .25s var(--pop)}
+.inner .pager a.next i{background:var(--sun);color:var(--ink);box-shadow:0 4px 0 #e09a00}
+.inner .pager a:hover i{translate:-4px 0}
+.inner .pager a.next:hover i{translate:4px 0}
+.inner .pager b{font-size:1.08rem}
+@media (max-width:640px){
+  .inner .plancard{flex-wrap:wrap}
+  .inner .plancard .dl{flex:1 1 100%}
+  .inner .vocab li.vw{width:calc((100% - 20px)/3)}
+  .inner .pws,.inner a.pws{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.inner .periods li,.inner .pager i{transition:none}}

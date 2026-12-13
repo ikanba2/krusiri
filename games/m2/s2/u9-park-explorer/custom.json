@@ -1,1 +1,1 @@
-{"acts": ["run", "cards", "reader", "battle", "hop"], "labels": ["Word Run", "Word Cards", "Read and Listen", "True or False Talk", "River Hop"]}
+{"acts": ["run", "cards", "whack", "memory", "hop"], "labels": ["Word Run", "Word Cards", "Pop Up Pictures", "Picture Pairs", "River Hop"]}

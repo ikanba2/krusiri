@@ -93,7 +93,18 @@
       var s = st.s, meta = h('div', 't-meta'), body = h('div', 't-body'), col = h('div', 't-col');
       add(meta, add(h('span', 't-num'), h('b', null, String(cur)), document.createTextNode(' of ' + total)), h('span', 't-stage', st.stage));
       var mb = h('button', 't-btn t-min', s.min + ' min · start timer', { type: 'button' }); mb.onclick = function () { left = base; startTimer(); }; add(meta, mb); add(box, meta);
-      if (s.say.length) { add(col, h('h2', 't-h2', 'Class talk')); var says = h('div', 't-says'); s.say.forEach(function (q) { says.appendChild(sayBtn(q)); }); add(col, says, h('p', 't-hint', 'Tap a sentence to hear it. The teacher asks and the class answers.')); }
+      if (s.say.length) {
+        /* a conversation: the teacher speaks from the left, the class (or a named student) answers from the right */
+        add(col, h('h2', 't-h2', 'Class talk')); var chat = h('div', 't-chat'), AV = L.av || {}, NAMES = { t: 'Teacher', c: 'Class' };
+        /* when two or more named students talk to each other, every second one sits on the left so the sides alternate */
+        var kids = []; (s.who || []).forEach(function (w) { if (w !== 't' && w !== 'c' && kids.indexOf(w) < 0) kids.push(w); });
+        s.say.forEach(function (q, i) {
+          var w = (s.who || [])[i] || (i % 2 ? 'c' : 't'), nm = NAMES[w] || (w.charAt(0).toUpperCase() + w.slice(1)), turn = h('div', 't-turn ' + (w === 't' ? 'who-t' : w === 'c' ? 'who-c' : kids.indexOf(w) % 2 ? 'who-s2' : 'who-s')), who = h('div', 't-who');
+          if (AV[w] || AV.c) add(who, h('img', null, null, { src: AV[w] || AV.c, alt: '' }));
+          add(who, h('span', null, nm)); add(chat, add(turn, who, sayBtn(q, 't-bub')));
+        });
+        add(col, chat, h('p', 't-hint', 'Tap a speech bubble to hear it.'));
+      }
       else add(col, h('h2', 't-h2', 'Activity time'), h('p', 't-quiet', 'Run the activity with the class. Use the tools below, or open Teacher notes for the steps.'));
       /* picture for the step: a word card of the lesson (a new one each step), or one of the site drawings */
       var wp = L.words.filter(function (w) { return w.img; }), side = h('div', 't-side');

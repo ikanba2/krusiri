@@ -104,35 +104,57 @@
   }
   function shrink2(t, w) { if (t.width * t.scaleX > w) t.setScale(t.scaleX * w / (t.width * t.scaleX)); }
 
-  /* ---------------- run: three lanes ---------------- */
+  /* ---------------- run: three lanes on a plain track ----------------
+     v2 (13 Dec 2026, teacher: the old one looked odd and was too fast to read):
+     no scene picture (pictures in it clashed with the answers), three drawn lanes, cards wait fully on screen
+     while the student reads and listens (the yellow bar under the question shows the wait), then crawl to the runner */
   class Run extends K.Act {
     constructor() { super('Run'); }
     create() {
-      var s = this, a = s.act, k = 'b-' + a.bg; s.tiles = null; s.live = false; s.act = Object.assign({}, a, { bg: null }); K.back(s); s.act = a;
-      if (s.textures.exists(k)) { s.tiles = [0, 1].map(function (i) { var im = s.add.image(0, 360, k).setOrigin(0, 0.5); im.setScale(720 / im.height); im.setFlipX(!!i); im.x = i * im.displayWidth; return im; }); s.tw = s.tiles[0].displayWidth; s.add.rectangle(640, 360, 1280, 720, 0xffffff, 0.12); }
-      K.bar(s); huds(s); banner(s, 980); s.items = items(s); s.r = 0; s.LY = [352, 482, 612]; s.lane = 1; s.gates = [];
-      var g = s.add.graphics(); s.LY.forEach(function (y) { g.fillStyle(0xffffff, 0.5); g.fillRoundedRect(30, y - 14, 1220, 22, 11); });
-      s.LY.forEach(function (y, i) { var z = s.add.zone(640, y - 55, 1280, 126).setInteractive(); z.on('pointerdown', function () { s.go(i); }); KS.reg(s, 'zone', 'lane-' + i, z); });
-      s.hero = mkHero(s, a.hero || D.cast[0], 210, s.LY[1], 185).act('run');
+      var s = this, a = s.act; s.live = false; s.act = Object.assign({}, a, { bg: null }); K.back(s); s.act = a;
+      s.LY = [356, 486, 616]; s.top = s.LY[0] - 110; s.lane = 1; s.gates = []; s.off = 0;
+      var g = s.add.graphics(); g.fillStyle(0x8fd694, 1); g.fillRect(0, s.top - 22, 1280, 22); g.fillRect(0, s.LY[2] + 20, 1280, 720 - s.LY[2] - 20);
+      s.LY.forEach(function (y, i) { g.fillStyle(i % 2 ? 0xf29a74 : 0xee8a62, 1); g.fillRect(0, y - 110, 1280, 130); });
+      g.fillStyle(0xffffff, 0.95); [s.top, s.LY[2] + 20].forEach(function (y) { g.fillRect(0, y - 4, 1280, 8); });
+      s.dash = s.add.graphics(); s.mark = s.add.graphics(); s.drawTrack();
+      K.bar(s); huds(s); banner(s, 980); s.items = items(s); s.r = 0;
+      s.waitG = s.add.graphics();
+      s.LY.forEach(function (y, i) { var z = s.add.zone(640, y - 45, 1280, 130).setInteractive(); z.on('pointerdown', function () { s.go(i); }); KS.reg(s, 'zone', 'lane-' + i, z); });
+      s.hero = mkHero(s, a.hero || D.cast[0], 190, s.LY[1], 172).act('run');
       s.input.keyboard && s.input.keyboard.on('keydown', function (e) { if (e.key === 'ArrowUp') s.go(Math.max(0, s.lane - 1)); if (e.key === 'ArrowDown') s.go(Math.min(2, s.lane + 1)); });
       s.deal();
       KS.state = function () { return { scene: 'Run', round: s.r + 1, of: s.items.length, tap: s.live ? 'lane-' + s.ansLane : null, lives: s.lives, score: s.score, over: s.over }; }; s.ksReady = true;
     }
-    go(i) { var s = this; if (s.over) return; s.lane = i; s.tweens.add({ targets: s.hero, y: s.LY[i], duration: 140 }); KS.sfx('tap'); }
+    /* moving dashes between the lanes and a soft glow on the runner's lane */
+    drawTrack() {
+      var s = this, d = s.dash, m = s.mark, x; d.clear(); d.fillStyle(0xffffff, 0.9);
+      [s.LY[0] + 20, s.LY[1] + 20].forEach(function (y) { for (x = -s.off % 120 - 120; x < 1280; x += 120) d.fillRoundedRect(x, y - 3, 70, 6, 3); });
+      m.clear(); m.fillStyle(0xffffff, 0.2); m.fillRect(0, s.LY[s.lane] - 106, 1280, 122);
+    }
+    go(i) { var s = this; if (s.over) return; s.lane = i; s.tweens.add({ targets: s.hero, y: s.LY[i], duration: 160 }); KS.sfx('tap'); }
     deal() {
       var s = this, it = s.it = s.items[s.r], o = optsOf(s, it, 3); while (o.length < 3) o.push(''); if (!s.act.fixed) o = shuffle(o); s.ansLane = o.indexOf(it.a); setQ(s, it.q || s.act.ask, it.say || it.q);
-      s.gates.forEach(function (b) { b.destroy(); }); s.gx = 1460; s.speed = 215 + s.r * 9; s.live = true;
-      s.gates = o.map(function (t, i) { var b = tile(s, s.gx, s.LY[i] - 62, 290, 112, t || ' ', { id: 'gate-' + i, static: true, style: 'soft' }); b.ksOpt = t; b.setVisible(!!t); return b; });
+      s.gates.forEach(function (b) { b.destroy(); }); s.gx = 1090; s.speed = 120 + Math.min(40, s.r * 4); s.live = true;
+      /* reading time: about 3 s plus time for every letter of the question and the three cards; never moves while the voice is still reading */
+      s.read = Math.min(11000, 2800 + 75 * (String(it.q || s.act.ask || '').length + o.join(' ').length)); s.t0 = s.time.now;
+      s.gates = o.map(function (t, i) { var b = tile(s, s.gx, s.LY[i] - 48, 300, 112, t || ' ', { id: 'gate-' + i, static: true, style: 'soft' }); b.ksOpt = t; b.setVisible(!!t);
+        /* picture on the left, word big on the right, so the word is easy to read from the back of the room */
+        if (t && b.ksImg.visible) { fit(b.ksImg, 104, 96); b.ksImg.setPosition(-92, 0); b.ksLabel.setScale(1).setFontSize(38).setWordWrapWidth(null).setPosition(54, 0); shrink(b.ksLabel, 172); }
+        if (t) KS.pop(s, b, 1, 80 + i * 90); return b; });
     }
     update(t, dt) {
-      var s = this; if (s.over) return; var v = (s.speed || 200) * dt / 1000;
-      if (s.tiles) s.tiles.forEach(function (im) { im.x -= v * 0.6; if (im.x <= -s.tw) im.x += 2 * s.tw; });
-      if (!s.gates.length) return; s.gx -= v; s.gates.forEach(function (b) { b.x = s.gx; });
-      if (s.live && s.gx <= 400) {
+      var s = this; if (s.over) return; var el = s.time.now - (s.t0 || 0), talk = false;
+      try { talk = window.speechSynthesis && speechSynthesis.speaking; } catch (e) {}
+      var hold = s.live && (el < s.read || (talk && el < 15000)), v = (hold || !s.live ? 60 : s.speed) * dt / 1000;
+      s.off += v; s.drawTrack();
+      var g = s.waitG, left = s.live ? Math.max(0, 1 - el / s.read) : 0; g.clear();
+      if (left > 0) { g.fillStyle(0xffffff, 0.9); g.fillRoundedRect(390, 204, 500, 18, 9); g.fillStyle(0xffc83d, 1); g.fillRoundedRect(394, 208, Math.max(10, 492 * left), 10, 5); }
+      if (!s.gates.length || hold || !s.live) return; s.gx -= v; s.gates.forEach(function (b) { b.x = s.gx; });
+      if (s.gx <= 420) {
         s.live = false; var ok = s.lane === s.ansLane;
-        if (ok) { s.gates[s.lane].setStyle('good'); gain(s, 10 + Math.min(10, s.r), 400, s.LY[s.lane] - 60); s.hero.act('jump', 'run'); }
+        if (ok) { s.gates[s.lane].setStyle('good'); gain(s, 10 + Math.min(10, s.r), 420, s.LY[s.lane] - 50); s.hero.act('jump', 'run'); }
         else { s.gates[s.ansLane].setStyle('good'); if (s.gates[s.lane].visible) s.gates[s.lane].setStyle('off'); s.hero.act('hit', 'run'); if (lose(s)) return; }
-        s.time.delayedCall(1000, function () { if (s.over) return; s.r++; if (s.r >= s.items.length) { s.hero.act('cheer'); s.gates.forEach(function (b) { b.destroy(); }); s.gates = []; return win(s, 'You finished the run'); } s.deal(); });
+        s.time.delayedCall(1500, function () { if (s.over) return; s.r++; if (s.r >= s.items.length) { s.hero.act('cheer'); s.gates.forEach(function (b) { b.destroy(); }); s.gates = []; return win(s, 'You finished the run'); } s.deal(); });
       }
     }
   }
