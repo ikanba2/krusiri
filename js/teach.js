@@ -22,13 +22,41 @@
   function beep() { try { var C = window.AudioContext || window.webkitAudioContext, c = new C(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(0.25, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.9); o.start(); o.stop(c.currentTime + 0.9); } catch (e) { } }
 
   /* ---------- the steps of the plan ---------- */
-  var steps = [{ kind: 'start' }];
-  var TONES = ['warm', 'learn', 'wrap'], ART = L.art || {};
-  L.stages.forEach(function (st, si) { st.steps.forEach(function (s, i) { steps.push({ kind: 'step', stage: st.name, tone: TONES[Math.min(si, 2)], k: i + 1, of: st.steps.length, s: s }); }); });
+  /* v16 (13 Dec 2026, the teacher asked): ONE sequence. Next walks through every page of the lesson in teaching order:
+     start > step 1 > the tools that step uses (word cards, sentences, reading, practice, game, worksheet) > step 2 > ... > end.
+     Each tool has one page, right after the first step that uses it. A tool no step names still gets a page (words and
+     sentences after the first Presentation step, the rest after the last Practice step), so nothing is hidden behind a tab. */
+  var TONES = ['warm', 'learn', 'wrap'], ART = L.art || {}, plan = [];
+  L.stages.forEach(function (st, si) { st.steps.forEach(function (s) { plan.push({ stage: st.name, si: si, tone: TONES[Math.min(si, 2)], s: s }); }); });
+  var total = plan.length, HAVE = { words: L.words.length, sents: L.sents.length, read: L.read.length, quiz: L.quiz.length, sheet: !!L.sheet };
+  var after = plan.map(function () { return []; }), seen = {};
+  function okTool(t) { var g = /^game:(\d+)$/.exec(t); return g ? !!L.games[+g[1]] : !!HAVE[t]; }
+  plan.forEach(function (p, n) { p.s.tools.forEach(function (t) { if (!seen[t] && okTool(t)) { seen[t] = 1; after[n].push(t); } }); });
+  if (total) {
+    var s2 = -1, e2 = -1; plan.forEach(function (p, n) { if (p.si === 1) { if (s2 < 0) s2 = n; e2 = n; } }); if (s2 < 0) { s2 = 0; e2 = total - 1; }
+    if (HAVE.words && !seen.words) { seen.words = 1; after[s2].unshift('words'); }
+    if (HAVE.sents && !seen.sents) { seen.sents = 1; var wn = -1; after.forEach(function (a, n) { if (a.indexOf('words') >= 0) wn = n; }); if (wn < 0) after[s2].unshift('sents'); else after[wn].splice(after[wn].indexOf('words') + 1, 0, 'sents'); }
+    ['read', 'quiz'].forEach(function (t) { if (HAVE[t] && !seen[t]) { seen[t] = 1; after[e2].push(t); } });
+    L.games.forEach(function (_, i) { if (!seen['game:' + i]) { seen['game:' + i] = 1; after[e2].push('game:' + i); } });
+    if (HAVE.sheet && !seen.sheet) { seen.sheet = 1; after[total - 1].push('sheet'); }
+    /* word cards come no later than the first Presentation step (a plan may first name them in the wrap-up), key sentences sit right after them */
+    ['words', 'sents'].forEach(function (t) { after.forEach(function (a, n) { var i = a.indexOf(t); if (i >= 0 && n > s2) { a.splice(i, 1); after[s2].push(t); } }); });
+    /* inside one step: learn first, then play, then check */
+    var ORD = ['words', 'sents', 'read', 'game', 'quiz', 'sheet'];
+    after.forEach(function (a) { a.sort(function (x, y) { return ORD.indexOf(x.replace(/:.*/, '')) - ORD.indexOf(y.replace(/:.*/, '')) || (x < y ? -1 : 1); }); });
+  }
+  var steps = [{ kind: 'start' }], stepAt = [];
+  plan.forEach(function (p, n) {
+    stepAt[n] = steps.length; steps.push({ kind: 'step', n: n, stage: p.stage, tone: p.tone, s: p.s });
+    after[n].forEach(function (t) { steps.push({ kind: 'tool', tool: t, n: n, stage: p.stage, tone: p.tone }); });
+  });
   steps.push({ kind: 'end' });
-  var total = steps.length - 2, cur = Math.min(parseInt(store('step') || '0', 10) || 0, steps.length - 1), view = 'steps', notes = pref('notes') === '1';
-  var TOOLS = [['steps', 'Steps', true], ['words', 'Words', L.words.length], ['sents', 'Sentences', L.sents.length], ['read', 'Read', L.read.length], ['quiz', 'Practice', L.quiz.length], ['game', L.games.length > 1 ? 'Games' : 'Game', L.games.length], ['sheet', 'Worksheet', !!L.sheet]].filter(function (t) { return t[2]; });
-  var NAME = { words: 'Word cards', sents: 'Key sentences', read: 'Reading', quiz: 'Practice', sheet: 'Worksheet' };
+  var cur = Math.min(parseInt(store('page') || '0', 10) || 0, steps.length - 1), view = 'steps', ret = -1, notes = pref('notes') === '1';
+  function viewOf(p) { return p.kind === 'tool' ? (/^game/.test(p.tool) ? 'game' : p.tool) : 'steps'; }
+  function pageOf(t) { for (var i = 0; i < steps.length; i++) if (steps[i].kind === 'tool' && (steps[i].tool === t || (t === 'game' && /^game/.test(steps[i].tool)))) return i; return -1; }
+  function label(t) { var g = /^game:(\d+)$/.exec(t); return g ? 'Game: ' + L.games[+g[1]].name : NAME[t]; }
+  var TOOLS = [['words', 'Words', L.words.length], ['sents', 'Sentences', L.sents.length], ['read', 'Read', L.read.length], ['quiz', 'Practice', L.quiz.length], ['game', L.games.length > 1 ? 'Games' : 'Game', L.games.length], ['sheet', 'Worksheet', !!L.sheet]].filter(function (t) { return t[2]; });
+  var NAME = { words: 'Word cards', sents: 'Key sentences', read: 'Reading', quiz: 'Practice', sheet: 'Worksheet', game: 'Game' };
 
   /* ---------- frame ---------- */
   app.textContent = '';
@@ -46,7 +74,9 @@
   add(app, top, tabs, main, foot);
   var tabB = {};
   TOOLS.forEach(function (t) { var b = tabB[t[0]] = h('button', 't-tab k-' + t[0], t[1], { type: 'button' }); b.onclick = function () { show(t[0]); }; tabs.appendChild(b); });
-  steps.forEach(function (s, i) { var d = h('i'); d.dataset.tone = s.tone || 'edge'; d.onclick = function () { go(i); }; dots.appendChild(d); });
+  /* one dot for each step of the plan (plus start and end); the pages of a step share its dot */
+  function dotOf(p) { return p.kind === 'start' ? 0 : p.kind === 'end' ? total + 1 : p.n + 1; }
+  [{ kind: 'start' }].concat(plan, [{ kind: 'end' }]).forEach(function (s, i) { var d = h('i'); d.dataset.tone = s.tone || 'edge'; d.onclick = function () { go(i === 0 ? 0 : i > total ? steps.length - 1 : stepAt[i - 1]); }; dots.appendChild(d); });
 
   /* ---------- timer ---------- */
   var left = 0, base = 0, tick = null;
@@ -59,14 +89,14 @@
   timerB.ondblclick = function () { stopTimer(); left = base; drawTimer(); };
 
   /* ---------- views ---------- */
-  function show(v) { view = v; if (synth) synth.cancel(); render(); }
-  function go(i) { cur = Math.max(0, Math.min(steps.length - 1, i)); store('step', String(cur)); view = 'steps'; if (synth) synth.cancel(); var st = steps[cur]; setTimer(st.kind === 'step' ? st.s.min : 0); render(); }
-  function toolBtn(t) {
-    var g = /^game:(\d+)$/.exec(t), b;
-    if (g) { var gm = L.games[+g[1]]; b = h('button', 't-btn t-tool k-game', 'Play: ' + gm.name, { type: 'button' }); b.onclick = function () { openGame(gm); }; }
-    else { b = h('button', 't-btn t-tool k-' + t, NAME[t], { type: 'button' }); b.onclick = function () { show(t); }; }
-    return b;
+  /* show(tool) jumps to that tool's page. Jumping BACK to a page already passed remembers where you were: Next then returns there. */
+  function show(v) { var i = v === 'steps' ? (steps[cur].kind === 'tool' ? stepAt[steps[cur].n] : cur) : pageOf(v); if (i < 0) return; if (i === cur) { if (synth) synth.cancel(); render(); return; } go(i, i < cur ? (ret >= 0 ? ret : cur) : -1); }
+  function go(i, from) {
+    cur = Math.max(0, Math.min(steps.length - 1, i)); store('page', String(cur)); ret = from == null || from === cur ? -1 : from; if (synth) synth.cancel();
+    var st = steps[cur]; view = viewOf(st); if (st.kind === 'step') setTimer(st.s.min); else if (st.kind !== 'tool') setTimer(0); render();
   }
+  function toolBtn(t) { var b = h('button', 't-btn t-tool k-' + (/^game/.test(t) ? 'game' : t), label(t), { type: 'button' }); b.onclick = function () { show(t); }; return b; }
+  function toolHead(p) { return add(h('div', 't-meta'), add(h('span', 't-num'), h('b', null, String(p.n + 1)), document.createTextNode(' of ' + total)), h('span', 't-stage', p.stage), h('span', 't-crumb', label(p.tool))); }
   function sayBtn(t, cls) { var b = h('button', cls || 't-say', t, { type: 'button' }); b.onclick = function () { [].forEach.call(main.querySelectorAll('.speaking'), function (x) { x.classList.remove('speaking'); }); b.classList.add('speaking'); speak(b.dataset.say || t, function () { b.classList.remove('speaking'); }); }; return b; }
 
   function vSteps() {
@@ -91,7 +121,7 @@
       add(links, h('a', 't-btn t-ghost t-big', 'Back to the unit', { href: L.back })); add(box, links);
     } else {
       var s = st.s, meta = h('div', 't-meta'), body = h('div', 't-body'), col = h('div', 't-col');
-      add(meta, add(h('span', 't-num'), h('b', null, String(cur)), document.createTextNode(' of ' + total)), h('span', 't-stage', st.stage));
+      add(meta, add(h('span', 't-num'), h('b', null, String(st.n + 1)), document.createTextNode(' of ' + total)), h('span', 't-stage', st.stage));
       var mb = h('button', 't-btn t-min', s.min + ' min · start timer', { type: 'button' }); mb.onclick = function () { left = base; startTimer(); }; add(meta, mb); add(box, meta);
       if (s.say.length) {
         /* a conversation: the teacher speaks from the left, the class (or a named student) answers from the right */
@@ -110,10 +140,17 @@
       else add(col, h('h2', 't-h2', 'Activity time'), h('p', 't-quiet', 'Run the activity with the class. Use the tools below, or open Teacher notes for the steps.'));
       /* picture for the step: a word card of the lesson (a new one each step), or one of the site drawings */
       var wp = L.words.filter(function (w) { return w.img; }), side = h('div', 't-side');
-      if (wp.length) { var w = wp[(cur - 1) % wp.length], wb = h('button', 't-pic', null, { type: 'button', 'aria-label': 'Hear the word ' + w.w }); add(wb, h('img', null, null, { src: w.img, alt: '' }), h('span', null, w.w)); wb.onclick = function () { speak(w.say || w.w); }; add(side, wb); }
+      if (wp.length) { var w = wp[st.n % wp.length], wb = h('button', 't-pic', null, { type: 'button', 'aria-label': 'Hear the word ' + w.w }); add(wb, h('img', null, null, { src: w.img, alt: '' }), h('span', null, w.w)); wb.onclick = function () { speak(w.say || w.w); }; add(side, wb); }
       else { var key = s.tools.indexOf('read') >= 0 ? 'book' : s.tools.indexOf('sheet') >= 0 || s.tools.indexOf('quiz') >= 0 ? 'pencil' : s.tools.indexOf('words') >= 0 ? 'abc' : 'talk'; if (ART[key]) add(side, add(h('div', 't-pic t-deco'), h('img', null, null, { src: ART[key], alt: '' }))); }
       add(body, col, side.firstChild ? side : null); add(box, body);
-      if (s.tools.length) { var tl = h('div', 't-tools'); add(tl, h('span', 't-tools-h', 'Use now')); s.tools.forEach(function (t) { tl.appendChild(toolBtn(t)); }); add(box, tl); }
+      /* what comes after this step when you press Next, and the earlier pages this step uses again */
+      var nx = after[st.n], again = s.tools.filter(function (t) { return okTool(t) && nx.indexOf(t) < 0; });
+      if (nx.length || again.length) {
+        var tl = h('div', 't-tools');
+        if (nx.length) { add(tl, h('span', 't-tools-h', 'Next in this step')); nx.forEach(function (t) { tl.appendChild(toolBtn(t)); }); }
+        if (again.length) { add(tl, h('span', 't-tools-h', 'Use again')); again.forEach(function (t) { tl.appendChild(toolBtn(t)); }); }
+        add(box, tl);
+      }
       if (notes) add(box, add(h('aside', 't-note', null, { lang: 'th' }), h('b', null, s.note[0]), h('p', null, s.note[1])));
     }
     return box;
@@ -197,9 +234,10 @@
   }
 
   function vGame() {
-    var box = h('section', 't-view'), grid = h('div', 't-games');
-    L.games.forEach(function (g) { var c = h('button', 't-game-card', null, { type: 'button' }); var im = h('img', null, null, { src: g.cover, alt: '', loading: 'lazy' }); im.onerror = function () { im.remove(); }; add(c, im, h('b', null, g.name), h('span', 't-btn t-go', 'Play')); c.onclick = function () { openGame(g); }; grid.appendChild(c); });
-    return add(box, add(h('div', 't-vhead'), h('h2', 't-h2', L.games.length > 1 ? 'Class games' : 'Class game')), grid, h('p', 't-hint', 'The game opens on top of the lesson. Close it to come back to your step.'));
+    var box = h('section', 't-view'), grid = h('div', 't-games'), one = /^game:(\d+)$/.exec(steps[cur].tool || ''), list = one ? [L.games[+one[1]]] : L.games;
+    if (list.length === 1) grid.classList.add('one');
+    list.forEach(function (g) { var c = h('button', 't-game-card', null, { type: 'button' }); var im = h('img', null, null, { src: g.cover, alt: '', loading: 'lazy' }); im.onerror = function () { im.remove(); }; add(c, im, h('b', null, g.name), h('span', 't-btn t-go', 'Play')); c.onclick = function () { openGame(g); }; grid.appendChild(c); });
+    return add(box, add(h('div', 't-vhead'), h('h2', 't-h2', list.length > 1 ? 'Class games' : 'Class game')), grid, h('p', 't-hint', 'The game opens on top of the lesson. Close it to come back to your step.'));
   }
   var gameEl = null;
   function openGame(g) {
@@ -218,15 +256,22 @@
 
   var VIEWS = { steps: vSteps, words: vWords, sents: vSents, read: vRead, quiz: vQuiz, game: vGame, sheet: vSheet };
   function render() {
-    main.textContent = ''; main.appendChild(VIEWS[view]()); main.scrollTop = 0;
+    var pg = steps[cur], el = VIEWS[view](); if (pg.kind === 'tool') { el.classList.add('t-toolpage'); el.insertBefore(toolHead(pg), el.firstChild); }
+    main.textContent = ''; main.appendChild(el); main.scrollTop = 0;
     Object.keys(tabB).forEach(function (k) { tabB[k].classList.toggle('on', k === view); if (k === view) tabB[k].setAttribute('aria-current', 'true'); else tabB[k].removeAttribute('aria-current'); });
-    foot.hidden = view !== 'steps'; prevB.disabled = cur === 0; nextB.hidden = cur === steps.length - 1; nextB.textContent = cur === 0 ? 'Start ›' : 'Next ›';
-    [].forEach.call(dots.children, function (d, i) { d.className = i === cur ? 'on' : i < cur ? 'past' : ''; });
+    prevB.disabled = cur === 0; nextB.hidden = cur === steps.length - 1;
+    var nxp = steps[cur + 1]; nextB.textContent = '';
+    if (cur === 0) nextB.textContent = 'Start ›';
+    else if (ret >= 0) add(nextB, h('span', 't-nx', 'Back to step ' + (steps[ret].n + 1) + ' ›'), h('span', 't-ns', 'Back ›'));
+    else if (nxp && nxp.kind === 'tool') add(nextB, h('span', 't-nx', 'Next: ' + label(nxp.tool).replace(/^Game: /, 'Game, ') + ' ›'), h('span', 't-ns', 'Next ›'));
+    else nextB.textContent = 'Next ›';
+    var dn = dotOf(pg); [].forEach.call(dots.children, function (d, i) { d.className = i === dn ? 'on' : i < dn ? 'past' : ''; });
     app.dataset.tone = view !== 'steps' ? view : steps[cur].tone || (cur ? 'end' : 'start');
     notesB.setAttribute('aria-pressed', String(notes)); notesB.classList.toggle('on', notes);
-    timerB.hidden = !(view === 'steps' && steps[cur].kind === 'step') && !tick;
+    timerB.hidden = !(pg.kind === 'step' || pg.kind === 'tool') && !tick;
   }
-  prevB.onclick = function () { go(cur - 1); }; nextB.onclick = function () { go(cur + 1); };
+  function fwd() { if (ret >= 0) go(ret); else go(cur + 1); }
+  prevB.onclick = function () { go(cur - 1); }; nextB.onclick = fwd;
   notesB.onclick = function () { notes = !notes; pref('notes', notes ? '1' : '0'); render(); };
   fsB.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () { }); };
   document.addEventListener('fullscreenchange', function () { fsB.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen'; });
@@ -234,9 +279,8 @@
     if (e.key === 'Escape') { if (gameEl) closeGame(); else if (zoom >= 0) closeZoom(); return; }
     if (gameEl || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
     if (zoom >= 0) { if (e.key === 'ArrowRight') { zoom = (zoom + 1) % L.words.length; drawZoom(); } if (e.key === 'ArrowLeft') { zoom = (zoom + L.words.length - 1) % L.words.length; drawZoom(); } return; }
-    if (view !== 'steps') return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') go(cur + 1); if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(cur - 1);
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') fwd(); if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(cur - 1);
   });
-  window.KSTEACH = { state: function () { return { view: view, step: cur, steps: steps.length, tools: TOOLS.map(function (t) { return t[0]; }) }; }, go: go, show: show };
+  window.KSTEACH = { state: function () { return { view: view, step: cur, steps: steps.length, kind: steps[cur].kind, n: steps[cur].n, plan: total, stepAt: stepAt, seq: steps.map(function (p) { return p.kind === 'tool' ? p.tool : p.kind; }), tools: TOOLS.map(function (t) { return t[0]; }) }; }, go: go, show: show };
   go(cur);
 })();

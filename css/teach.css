@@ -353,3 +353,18 @@ body.teach{margin:0;font-family:var(--f);color:var(--ink);background:var(--bg);o
 @media (max-width:700px){
   .t-tabs{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 44px),transparent);padding-right:48px;scroll-padding-inline:12px}
 }
+
+/* v16 (13 ธ.ค. 69) ลำดับเดียว: หน้าเครื่องมือ (บัตรคำ ประโยค อ่าน ฝึก เกม ใบงาน) อยู่ในลำดับ Next · ทุกหน้ามีแถบหัวบอกขั้นและหัวข้อ */
+.t-toolpage>.t-meta{margin-bottom:clamp(14px,2vw,22px)}
+.t-crumb{margin-left:auto;padding:9px 20px;border-radius:999px;background:#fff;color:var(--t2,var(--ink));font-weight:700;font-size:1.05rem;line-height:1.1;box-shadow:0 4px 0 rgba(10,18,60,.2)}
+.t-tools .t-tools-h+.t-btn~.t-tools-h{margin-left:14px}
+.t-games.one{grid-template-columns:minmax(0,520px);justify-content:center}
+.t-ns{display:none}
+.t-sheet.t-toolpage{flex-wrap:wrap;align-content:flex-start}
+.t-sheet.t-toolpage>.t-meta{flex:0 0 auto;width:calc(100% + 2 * clamp(18px,3vw,40px));align-self:flex-start}
+@media (max-width:700px){
+  .t-nx{display:none}
+  .t-ns{display:inline}
+  .t-crumb{margin-left:0;padding:7px 14px;font-size:.95rem}
+  .t-tools .t-tools-h+.t-btn~.t-tools-h{margin-left:0;flex-basis:100%}
+}
