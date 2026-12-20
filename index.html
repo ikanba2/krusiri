@@ -1,96 +1,384 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KruSiri · Kru Siripohn&#x27;s English Classroom</title>
-<meta name="description" content="Learn English with classes, games and worksheets, sorted by grade. Kru Siripohn&#x27;s English Classroom, Wat Tha Chumnum School.">
-<meta name="theme-color" content="#f6f9ff">
+<meta name="theme-color" content="#060f32">
+<title>English Adventures · Kru Siripohn</title>
+<meta name="description" content="English Adventures with Kru Siripohn: classes, lesson plans, class games and worksheets, sorted by grade. Wat Tha Chumnum School.">
 <link rel="icon" href="img/logo.webp?v=0e79d384">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/Sarabun-Bold.woff2?v=6c1e3fc9" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Mali-SemiBold.woff2?v=376cf61d" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/live.css?v=a0a3fdfb">
-<script>document.documentElement.className='js'+((function(){try{return self!==top}catch(e){return true}})()?' emb':'')+((function(){try{if(sessionStorage.getItem('ksw')){sessionStorage.removeItem('ksw');return true}}catch(e){}return false})()?' ksw':'')</script>
+<link rel="preload" href="img/adv/skyrealm.webp?v=f0cbd244" as="image">
+<style>
+@font-face{font-family:Sarabun;src:url("fonts/Sarabun-Regular.woff2?v=66a145d5") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Sarabun;src:url("fonts/Sarabun-Bold.woff2?v=6c1e3fc9") format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--night:#060e29;--paper:#fff7de;--gold:#ffda88;--muted:#c2cee4;scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--night);color:var(--paper);font:17px/1.45 Sarabun,Arial,sans-serif}
+main{position:relative;isolation:isolate;overflow:hidden}
+main:before{content:"";position:absolute;z-index:-1;top:min(29vw,455px);left:0;right:0;height:min(80vw,1150px);background:center/cover url("img/adv/sea.webp?v=ac4825cc");mask-image:linear-gradient(transparent,#000 22%,#000 66%,transparent);opacity:.65}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:5px}
+h1,h2,p{margin:0}
+.wrap{width:min(1180px,91%);margin:auto}
+.hero{position:relative;isolation:isolate;text-align:center;display:grid;place-items:center;min-height:clamp(315px,31vw,500px)}
+.sky{position:absolute;z-index:-1;inset:0 0 -27%;background:url("img/adv/skyrealm.webp?v=f0cbd244") center 46%/cover no-repeat;mask-image:linear-gradient(#000 56%,transparent 99%)}
+.copy{padding:clamp(24px,3vw,46px) 0 42px;display:grid;justify-items:center}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;color:var(--gold);letter-spacing:.24em;text-transform:uppercase;font-size:clamp(11px,1.02vw,15px);text-shadow:0 1px 6px #091133}
+.eyebrow:before,.eyebrow:after{content:"✦";font-size:1.1em}
+h1{line-height:0;width:clamp(380px,43vw,705px);margin:8px 0 16px}
+.title-art{width:100%;mix-blend-mode:screen}
+.actions,.actions a,.heading,.extra,footer{display:flex;align-items:center;justify-content:center}
+.actions{gap:17px;font-weight:700}
+.actions a{min-height:49px;padding:0 25px;gap:12px;border-radius:8px;transition:transform .24s ease}
+.actions .primary{background:linear-gradient(#ffedaf,#f7bd59);color:#251937;box-shadow:inset 0 0 0 2px #ffecb0,inset 0 0 0 4px #b47d346b,0 6px 24px #ffb02622}
+.play{background:#09183ac9;color:#ffebbf;border:1px solid #ffda8dcc;box-shadow:inset 0 0 0 3px #101c40,inset 0 0 0 4px #ffde842e}
+.play span{font-size:13px}
+.actions a:hover{transform:translateY(-3px)}
+#classes{position:relative;scroll-margin-top:22px}
+.heading{gap:24px;margin:0 auto 38px;max-width:950px}
+h2{font:400 clamp(32px,3.2vw,50px)/1.1 Georgia,serif;letter-spacing:-.025em;text-align:center;text-shadow:0 2px 9px #040e2c}
+.rule{flex:1;position:relative;height:1px;background:linear-gradient(90deg,transparent,#ebc677)}
+.rule:after{content:"✦";color:#fcd58a;position:absolute;right:-5px;top:50%;transform:translateY(-50%);font-size:24px;text-shadow:0 0 12px #ffbd4d}
+.rule:before{content:"";position:absolute;right:22px;width:6px;height:6px;top:-3px;background:#ffd680;transform:rotate(45deg)}
+.rule:last-child{transform:rotate(180deg)}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2.1vw,34px);padding:0 8px}
+.portal{display:block;position:relative;text-align:center;container-type:inline-size;border-radius:18px;animation:rise .58s ease-out var(--start) backwards}
+.p4{--ink:#6a250d}.p5{--ink:#005457}.m1{--ink:#82203f}.m2{--ink:#432370}.m3{--ink:#103f84}
+.gate,.interior,.scene,.info{display:block}
+.gate{position:relative;padding:3px;background:linear-gradient(145deg,#8b5427 5%,#fff3b3 24%,#b67532 41%,#ffdb83 68%,#815127 89%,#ffdf95);border-radius:50% 50% 14px 14px/50cqw 50cqw 14px 14px;box-shadow:0 14px 28px #02071e9c,0 0 0 3px #051026,0 0 0 4px #ffc87166;transition:transform .35s ease}
+.interior{border-radius:inherit;background:linear-gradient(0deg,#08112e,var(--ink));overflow:hidden}
+.scene{position:relative;overflow:hidden}
+.scene img{width:100%;height:auto;display:block;transition:transform .6s ease}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 57%,var(--ink) 98%),radial-gradient(ellipse,#030a1400 58%,#040e3333)}
+.info{position:relative;line-height:1.25;margin-top:-24%;padding:0 0 18px}
+.info strong{display:flex;align-items:center;justify-content:center;gap:9px;font:700 clamp(34px,3.5vw,53px)/1.2 Georgia,serif;color:#fff2c6;text-shadow:0 1px 1px #76381f,0 2px 12px #02071e;letter-spacing:-.04em}
+.info strong:before,.info strong:after{content:"✦";font-size:14px;color:var(--gem)}
+.info b{display:block;font-size:17px;margin:0 0 8px;color:#fff}
+.info small{font-size:14px;color:#f4e4c4;padding:6px 9px 0;border-top:1px solid #ffdd913d}
+.gate:after{content:"";position:absolute;inset:6px;border:1px solid #ffe39188;border-radius:inherit;pointer-events:none}
+.jewel{display:grid;place-items:center;position:absolute;top:-11px;left:50%;width:25px;height:25px;transform:translateX(-50%) rotate(45deg);z-index:2;background:#101938;box-shadow:0 0 0 2px #ffdc8b,0 0 0 4px #15172f,0 0 0 5px #d9a053}
+.jewel:before{content:"";width:19px;height:19px;background:conic-gradient(from 45deg,var(--gem),#fff,var(--gem),var(--ink),var(--gem));box-shadow:0 0 17px var(--gem)}
+.star{position:absolute;display:block;pointer-events:none;z-index:1;width:var(--size,14px);aspect-ratio:1;background:#fff4c3;clip-path:polygon(50% 0,59% 38%,100% 50%,59% 62%,50% 100%,41% 62%,0 50%,41% 38%);animation:glimmer 3.3s ease-in-out infinite alternate;animation-delay:var(--delay,-2s)}
+.gate .star{top:29%;left:21%;--size:11px}
+.hero .star:nth-of-type(1){left:29%;top:25%;--size:21px}
+.hero .star:nth-of-type(2){left:74%;top:16%;--delay:-4s}
+.hero .star:nth-of-type(3){left:18%;top:69%;--size:14px;--delay:-1s}
+.hero .star:nth-of-type(4){right:24%;top:67%;--size:20px;--delay:-3s}
+@keyframes glimmer{from{opacity:.13;transform:scale(.35)}to{opacity:1;transform:scale(1.2)}}
+@keyframes rise{from{opacity:.7;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(hover:hover){
+ .portal:hover .gate,.portal:focus-visible .gate{transform:translateY(-8px)}
+ .portal:hover img,.portal:focus-visible img{transform:scale(1.08)}
+ .portal:hover .info b{color:var(--gem)}
+}
+.extra{margin:32px auto 12px;gap:12px;width:fit-content;color:var(--gold);border:1px solid #ffd583aa;border-radius:30px;padding:10px 23px;font-size:16px;background:#07122cba}
+.extra:hover{background:#263462}
+.extra span{font-size:14px;color:#fff;padding-left:12px;border-left:1px solid #fff3}
+.soon{text-align:center;font-size:14px;color:#e5ebfe}
+.soon span{word-spacing:6px;margin-left:8px}
+footer{justify-content:space-between;border-top:1px solid #fff2;color:var(--muted);font-size:15px;padding:21px 0 28px;flex-wrap:wrap;gap:12px}
+.relic{display:block;width:clamp(58px,6vw,92px);aspect-ratio:1;background:url("img/adv/relics.webp?v=d780258f") 0 center/300% auto no-repeat;mix-blend-mode:screen}
+.resource:nth-child(2) .relic{background-position:center}
+.resource:nth-child(3) .relic{background-position:right center}
+.collection .resources .resource{padding:12px;gap:9px;background:linear-gradient(130deg,#1a2d55,#0c1532);border-color:#b99058aa;border-radius:9px}
+.collection .resources .resource:hover{border-color:#ffda88}
+.collection .resource b{font-size:clamp(18px,1.7vw,23px)}
+@media(max-width:1000px){
+ .shelf{padding:0;gap:16px}.info small{font-size:12px}.info b{font-size:15px}
+ .actions a{font-size:15px;min-height:44px;padding:0 18px}
+ .jewel{width:20px;height:20px;top:-9px}.jewel:before{width:15px;height:15px}
+}
+@media(max-width:870px){
+ .shelf{grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 22px;max-width:700px;margin:auto}
+ .portal{grid-column:span 2}.portal:nth-child(4){grid-column:2/span 2}
+ .info b{font-size:17px}.info small{font-size:14px}.info strong{font-size:44px}
+ main:before{height:1100px}
+}
+@media(max-width:640px){
+ .sky{background-size:100% auto;background-position:center top;inset:0 0 -12%}
+ .hero{min-height:0}.copy{padding:24vw 0 30px}.eyebrow{font-size:10px;letter-spacing:.16em}
+ h1{width:min(86vw,405px);margin:4px 0 12px}
+ .hero .star:nth-of-type(1){top:8%;left:43%}.hero .star:nth-of-type(2){top:28%}
+ .actions{gap:11px}.actions a{font-size:14px;gap:8px;padding:0 15px}
+ .heading{gap:18px;margin-bottom:30px}h2{font-size:29px}
+ .shelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px;padding:0 4px}
+ .portal:nth-child(4){grid-column:span 2}.portal:last-child{grid-column:2/span 2}
+ .info{padding-bottom:15px}.info strong{font-size:35px}.info small{font-size:12px}.info b{font-size:15px}
+ .extra{font-size:15px;padding:10px 18px}
+ .relic{width:66px}
+}
+@media(max-width:360px){.actions a{padding:0 12px}.info strong{font-size:30px}.info small{font-size:11px}.info b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.portal:hover img,.portal:hover .gate,.actions a:hover{transform:none}}
+h1{mix-blend-mode:screen}
+.title-art{display:block;mix-blend-mode:normal}
+.interior{background:#0a1532}
+.scene:after{background:linear-gradient(180deg,transparent 57%,color-mix(in srgb,var(--ink) 48%,#0a1532) 85%,#0a1532 100%)}
+.info strong{color:color-mix(in srgb,var(--gem) 37%,#fff5d6)}
+@media(max-width:640px){
+ .sky{background-size:auto max(38vw,165px);background-position:center top;mask-image:linear-gradient(#000 0%,#000 29%,transparent 63%)}
+}
+.hero{background:linear-gradient(#060e29 88%,transparent)}
+
+
+.collection{margin-top:clamp(40px,5vw,72px);scroll-margin-top:20px}
+.collection .heading{margin-bottom:24px}
+.collection h2{font-size:clamp(26px,3vw,38px)}
+.resources,.games{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.resource,.game{background:linear-gradient(120deg,#182855,#0b183f);border:1px solid #ffda8d50;border-radius:18px;overflow:hidden}
+.resource{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:22px}
+.resource b,.game b{font:700 23px/1.25 Georgia,serif;display:block}
+.resource small,.game small{display:block;color:var(--muted);margin-top:5px;font-size:15px}
+.resource:after,.game .caption:after{content:"›";color:var(--gold);font-size:30px;line-height:1;font-weight:700;padding:0 4px 4px}
+.game:hover,.resource:hover{border-color:var(--gold);background:#192f61}
+.more{display:block;width:fit-content;max-width:100%;text-align:center;margin:18px auto 0;color:var(--gold);padding:11px 15px;font-weight:bold}
+.more:hover,.tools a:hover,.tools button:hover{text-decoration:underline}
+.game img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.caption{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:16px}
+.game b{font-size:20px}
+footer{margin-top:38px}
+footer small{display:block;font-size:14px;margin-top:5px;line-height:1.5}
+footer small a{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center}
+.tools a{padding:9px 2px}
+.tools button{background:none;color:var(--paper);font:inherit;border:1px solid #ffda8d55;padding:9px 15px;border-radius:24px;cursor:pointer}
+@media(max-width:1040px){
+ .resource{padding:16px;gap:10px}.resource b,.game b{font-size:18px}
+ .resource small,.game small{font-size:14px}.caption{padding:13px}
+}
+@media(max-width:850px){
+ .resources{grid-template-columns:1fr}.resource{gap:18px}.games{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .collection{max-width:700px;margin-inline:auto}.resource b{font-size:20px}
+ footer{justify-content:center;text-align:center}
+}
+@media(max-width:540px){
+ .resources,.games{gap:12px}.caption{padding:12px}.game b{font-size:16px}.game .caption:after{display:none}
+ .tools{gap:12px}.tools button{padding:8px 12px}.resource small,.game small{font-size:14px}
+}
+
+/* ===== v18 (20 Dec 2026): six arches with unit lists, lesson finder, one game per class, readable small text ===== */
+[hidden]{display:none!important}
+.eyebrow,.wide .st-top .eyebrow{font-size:13px;letter-spacing:.16em}
+@media(max-width:640px){.eyebrow{font-size:13px;letter-spacing:.1em}}
+.actions a{gap:0}
+.plus{--ink:#7a4a05}
+.shelf.s6{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.7vw,26px);padding:0 4px;align-items:start}
+.pw{display:grid;gap:12px;min-width:0}
+.info strong{font-size:min(clamp(34px,3.5vw,53px),25cqw);white-space:nowrap}
+.info b{font-size:min(17px,9.6cqw)}
+.info small{display:block;margin:0 8px;padding:6px 0 0;font-size:max(13px,min(14px,7.6cqw));line-height:1.35;color:#f7ead0}
+.info small i{display:inline-block;width:3px;height:3px;margin:0 6px 3px;border-radius:50%;background:currentColor}
+.ubtn{justify-self:center;min-height:40px;padding:0 20px;border-radius:22px;border:1px solid color-mix(in srgb,var(--gem) 70%,transparent);background:#07122cd9;color:var(--gem);font:700 15px/1 Sarabun,Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.ubtn:after{content:"›";display:inline-block;margin-left:8px;font-size:19px;line-height:.7;transform:rotate(90deg);transition:transform .2s}
+.ubtn:hover{background:#22305e}
+.ubtn[aria-expanded=true]{background:var(--gem);color:#101938}
+.ubtn[aria-expanded=true]:after{transform:rotate(-90deg)}
+.upanel{margin:22px auto 0;max-width:1080px}
+.upane{padding:18px 20px 20px;border:1px solid color-mix(in srgb,var(--gem) 65%,transparent);border-radius:16px;background:#0a1637f2;box-shadow:0 14px 30px #02071e99}
+.upane h3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:0 0 12px;font:400 26px/1.2 Georgia,serif;color:var(--gem)}
+.upane h3 a{font:700 15px/1.2 Sarabun,Arial,sans-serif;color:var(--paper);padding:8px 0}
+.upane h3 a:hover{text-decoration:underline}
+.upane h4{margin:14px 0 8px;font:700 14px/1.2 Sarabun,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.upane h3+h4{margin-top:0}
+.ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.ulist a{display:flex;align-items:center;gap:11px;min-height:46px;padding:6px 12px 6px 7px;border-radius:10px;background:#14224c;border:1px solid #ffffff14;line-height:1.25}
+.ulist a:hover,.ulist a:focus-visible{background:#22356b;border-color:var(--gem)}
+.ulist b{flex:none;display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:8px;background:var(--gem);color:#101938;font-size:16px}
+.ulist span{min-width:0}
+.soon{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:26px;font-size:15px;color:#b9c5e2}
+.soon i{font-style:normal;padding:4px 11px;border:1px dashed #8f9cc0;border-radius:16px;color:#aab6d6;cursor:default;user-select:none}
+.soon em{font-style:normal;color:#aab6d6}
+
+.finder{display:grid;gap:10px;max-width:760px;margin:0 auto 34px}
+.lf-box{display:flex;gap:8px;padding:5px;border:1px solid #ffda8dcc;border-radius:12px;background:#09183ae6;box-shadow:inset 0 0 0 3px #101c40,inset 0 0 0 4px #ffde842e}
+.lf-box label{flex:none;align-self:center;padding:0 6px 0 14px;font-weight:700;color:var(--gold)}
+.lf-box input{flex:1;min-width:0;min-height:46px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--paper);font:inherit}
+.lf-box input::placeholder{color:#b3bfdc;opacity:1}
+.lf-box input:focus-visible{outline:2px solid #fff;outline-offset:0}
+.lf-box button{min-height:46px;padding:0 16px;border:0;border-radius:8px;background:#22305e;color:var(--paper);font:700 15px/1 Sarabun,Arial,sans-serif;cursor:pointer}
+.lf-last{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;width:fit-content;max-width:100%;margin:0 auto;min-height:44px;padding:8px 18px;border-radius:22px;background:linear-gradient(#ffedaf,#f7bd59);color:#251937;text-align:center;line-height:1.3}
+.lf-last i{font-style:normal;font-weight:700}
+.lf-last:after{content:"›";font-weight:700;font-size:20px;line-height:.8}
+.lf-out{display:grid;gap:8px}
+.lf-out:empty{display:none}
+.lf-r{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:8px 10px 8px 8px;border-radius:12px;background:#0d1b44f2;border:1px solid #ffda8d40}
+.lf-u{display:flex;align-items:center;gap:12px;flex:1 1 280px;min-width:0;min-height:44px}
+.lf-u b{flex:none;min-width:50px;padding:9px 6px;border-radius:8px;background:var(--gold);color:#101938;text-align:center;font-size:15px;line-height:1}
+.lf-u b.c-p4{background:#fccc73}.lf-u b.c-p5{background:#82daca}.lf-u b.c-m1{background:#fea18a}.lf-u b.c-m2{background:#b4b9fb}.lf-u b.c-m3{background:#a6d5fc}
+.lf-u>span{display:grid;gap:2px;min-width:0}
+.lf-u strong{line-height:1.25}
+.lf-u:hover strong{text-decoration:underline}
+.lf-u small{font-size:14px;color:var(--muted);line-height:1.3}
+.lf-p{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lf-p i{font-style:normal;font-size:14px;font-weight:700;color:var(--muted);margin-right:2px}
+.lf-p a{display:grid;place-items:center;min-width:38px;height:38px;border-radius:8px;border:1px solid #ffda8d80;color:var(--gold);font-weight:700}
+.lf-p a:hover,.lf-p a:focus-visible{background:var(--gold);color:#101938}
+.lf-none{margin:2px 6px;color:var(--muted);font-size:15px;text-align:center}
+
+.gpic{position:relative;display:block}
+.gpic i{position:absolute;left:10px;top:10px;padding:6px 10px;border-radius:8px;background:var(--gem);color:#101938;font:700 14px/1 Sarabun,Arial,sans-serif;box-shadow:0 2px 8px #02071e99}
+.allg .gpic{display:grid;place-content:center;justify-items:center;gap:2px;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 120%,#2b3f7c,#0b183f 70%)}
+.allg .gpic b{font:400 clamp(40px,5vw,60px)/1 Georgia,serif;color:var(--gold)}
+.allg .gpic em{font-style:normal;color:var(--muted)}
+.game small{line-height:1.35}
+/* ===== v19 (20 Dec 2026): the witch teacher on a magic circle, the menu as an arch of spell cards (a dial you can turn) ===== */
+.stage{display:block;min-height:0;padding:clamp(10px,2vh,22px) 0 6px;text-align:center;overflow:hidden;background:linear-gradient(#060e29 86%,transparent);perspective:1100px}
+.stage .sky{inset:0 0 -10%;transform:translate3d(calc(var(--px,0)*-14px),calc(var(--py,0)*-8px),0) scale(1.04)}
+.st-top{display:grid;justify-items:center;pointer-events:none}
+.st-top h1{width:clamp(230px,62vw,330px);margin:2px 0 0}
+.wide .st-top{position:absolute;left:clamp(18px,3.2vw,56px);top:clamp(12px,2.4vh,26px);justify-items:start}
+.wide .st-top h1{width:clamp(250px,25vw,460px)}
+.wide .dial{margin-top:4px}
+.dial{position:relative;margin:0 auto;width:100%;max-width:1320px;height:var(--dh,520px);transform-style:preserve-3d;transform:rotateX(calc(var(--py,0)*-3deg)) rotateY(calc(var(--px,0)*4deg));touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.kru{position:absolute;left:50%;bottom:var(--kb,26px);height:var(--kh,380px);transform:translate3d(-50%,0,90px);z-index:5;pointer-events:none}
+.kru img{display:block;height:100%;width:auto;max-width:none}
+.kru.frame img{aspect-ratio:1;object-fit:cover;height:calc(var(--kh,380px)*.8);border-radius:50%;mask-image:radial-gradient(circle,#000 56%,transparent 71%);-webkit-mask-image:radial-gradient(circle,#000 56%,transparent 71%)}
+.kru.cut img{filter:drop-shadow(0 14px 18px #02071ecc)}
+.circle{position:absolute;left:50%;bottom:calc(var(--kb,26px) - 4%);width:calc(var(--kh,380px)*1.05);aspect-ratio:3.4;transform:translateX(-50%);z-index:1;pointer-events:none}
+.circle i{position:absolute;inset:0;border-radius:50%;border:2px solid #ffda88cc;box-shadow:0 0 22px #ffb84d88,inset 0 0 26px #ffb84d55}
+.circle i:nth-child(2){inset:14% 9%;border:1px dashed #fff3c4cc;box-shadow:none;animation:spin 40s linear infinite}
+.circle i:nth-child(3){inset:-34% 6% 30%;border:0;box-shadow:none;background:radial-gradient(ellipse at 50% 100%,#ffcf7a55,transparent 68%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:12px 4%}
+.ready .ring{display:block;position:absolute;left:50%;bottom:var(--rb,150px);width:0;height:0;padding:0;transform-style:preserve-3d;z-index:3}
+.spell{display:block;width:var(--cw,112px);border-radius:12px;color:var(--paper);-webkit-tap-highlight-color:transparent}
+.ready .spell{position:absolute;left:calc(var(--cw,112px)/-2);top:calc(var(--cw,112px)*-.7);will-change:transform,opacity;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.ready.drag .spell{transition:none}
+.sp-in{display:grid;justify-items:center;padding:4px 4px 9px;border-radius:12px;background:linear-gradient(170deg,#1b2b5c,#0a1432);box-shadow:0 0 0 1px #051026,0 0 0 2px color-mix(in srgb,var(--gem) 80%,#fff0),0 10px 22px #02071ecc;transition:transform .25s,box-shadow .25s}
+.sp-pic{display:block;width:100%;aspect-ratio:1;border-radius:9px 9px 3px 3px;overflow:hidden;background:#060e29}
+.sp-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.s-plans .sp-pic img,.s-games .sp-pic img,.s-sheets .sp-pic img{mix-blend-mode:screen;transform:scale(1.12)}
+.spell b{margin-top:6px;font:700 calc(var(--cw,112px)*.24)/1.05 Georgia,serif;letter-spacing:-.02em;color:color-mix(in srgb,var(--gem) 45%,#fff5d6)}
+.spell small{margin-top:3px;font-size:max(12.5px,calc(var(--cw,112px)*.118));line-height:1.2;color:#f1e6cf;white-space:nowrap}
+.spell.on .sp-in,.spell:focus-visible .sp-in{box-shadow:0 0 0 1px #051026,0 0 0 3px var(--gem),0 0 26px color-mix(in srgb,var(--gem) 70%,transparent),0 12px 24px #02071ecc}
+@media(hover:hover){.spell:hover .sp-in{transform:translateY(-8px) scale(1.06);box-shadow:0 0 0 1px #051026,0 0 0 3px var(--gem),0 0 26px color-mix(in srgb,var(--gem) 70%,transparent),0 16px 26px #02071ecc}}
+.focus{position:relative;z-index:4;display:none;align-items:center;justify-content:center;gap:12px;width:min(720px,94%);margin:0 auto;min-height:64px}
+.ready~.focus{display:flex}
+.focus p{flex:1;min-width:0;display:grid;gap:1px;line-height:1.3}
+.focus b{font:400 clamp(20px,2.4vw,27px)/1.2 Georgia,serif;color:var(--gold)}
+.focus span{font-size:15.5px;color:#e6ecfb;text-wrap:balance}
+.turn{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid #ffda8dcc;background:#09183ae6;color:var(--gold);font:700 26px/1 Georgia,serif;padding:0 0 4px;cursor:pointer}
+.turn:hover{background:#22305e}
+.turn:disabled{opacity:.3;cursor:default}
+.crew{position:relative;max-width:1000px;margin:clamp(18px,3vw,34px) auto -3%;border-radius:22px;overflow:hidden;mask-image:linear-gradient(#000 62%,transparent 98%);-webkit-mask-image:linear-gradient(#000 62%,transparent 98%)}
+.crew img{display:block;width:100%;height:auto}
+@media(max-width:640px){
+ .crew{margin-inline:-4.5vw;border-radius:0}
+ .focus span{font-size:14.5px}
+ .turn{width:44px;height:44px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .st-top .eyebrow{display:none}.st-top h1,.wide .st-top h1{width:190px}
+}
+/* v19 motion: one entrance (cards fly out of the teacher's book), then only gentle, transform-only movement */
+.stage .sky,.dial{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ready .spell{animation:deal .8s cubic-bezier(.2,.9,.25,1) backwards;animation-delay:calc(var(--i,0)*45ms + .15s)}
+@keyframes deal{from{transform:translate3d(0,calc(var(--rb,150px)*-.2),0) scale(.25) rotate(0deg);opacity:0}}
+.kru img{animation:bob 5.5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.kru{animation:arrive .9s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes arrive{from{opacity:0;transform:translate3d(-50%,18px,90px)}}
+.focus p{transition:opacity .22s ease}
+.focus p.sw{opacity:0}
+.upane:not([hidden]),.lf-r,.lf-last:not([hidden]){animation:fadeup .38s cubic-bezier(.2,.8,.2,1) backwards}
+.lf-r:nth-child(2){animation-delay:.04s}.lf-r:nth-child(3){animation-delay:.08s}.lf-r:nth-child(n+4){animation-delay:.12s}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}}
+.ulist a,.lf-p a,.ubtn,.turn,.game,.resource,.lf-box{transition:background-color .2s,border-color .2s,color .2s,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+@media(hover:hover){.game:hover,.resource:hover{transform:translateY(-4px)}.ulist a:hover{transform:translateX(3px)}}
+.game img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.game:hover img{transform:scale(1.05)}
+.gpic{overflow:hidden}
+.lf-box:focus-within{border-color:#fff3c4;box-shadow:inset 0 0 0 3px #101c40,inset 0 0 0 4px #ffde8466,0 0 24px #ffb84d44}
+@media(max-width:1000px){
+ .shelf.s6{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px;max-width:700px;margin:auto;padding:0}
+ .info b{font-size:17px}.info small{font-size:14px}
+}
+@media(max-width:640px){
+ .shelf.s6{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;padding:0 2px}
+ .info b{font-size:15px}.info small{font-size:13px;margin:0 6px}
+ .ubtn{min-height:42px}
+ .upane{padding:14px 12px 16px}.upane h3{font-size:22px}
+ .ulist{grid-template-columns:1fr}
+ .finder{margin-bottom:28px}
+ .lf-box{flex-wrap:wrap}.lf-box label{flex-basis:100%;padding:8px 10px 0}
+ .soon{font-size:14px}
+}
+</style>
 </head>
-<body class="live">
-<div class="fx" id="fx" aria-hidden="true"></div>
-<header class="l-head" id="head"><div class="l-wrap l-bar">
-  <a class="l-brand" href="./" aria-label="KruSiri home"><img src="img/logo.webp?v=0e79d384" width="306" height="320" alt="" decoding="async"><span>KruSiri</span></a>
-  <nav class="l-nav" aria-label="Main menu"><i class="l-ind" id="ind" aria-hidden="true"></i><a class="on" aria-current="page" href="./" style="--k:0">Home</a><a href="#classes" style="--k:1">Classes</a><a href="games/" style="--k:2">Games</a></nav>
-  <button class="fs-btn" id="fsBtn" type="button" hidden>Fullscreen</button>
-  <button class="l-mbtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="mb-ic" aria-hidden="true"></span><span class="mb-t">Menu</span></button>
-</div></header>
-<div class="l-menu" id="menu" inert><nav aria-label="Menu"><a href="./" class="on" aria-current="page" style="--k:0">Home<small>Start here</small></a><a href="#classes" style="--k:1">Classes<small>P.4 to M.3</small></a><a href="games/" style="--k:2">Games<small>339 games to play</small></a></nav><span class="lm-st a" aria-hidden="true"><img src="img/labc.webp?v=8a3bbcaa" width="308" height="360" alt="" loading="lazy" decoding="async"></span><span class="lm-st b" aria-hidden="true"><img src="img/lbook.webp?v=facff414" width="360" height="308" alt="" loading="lazy" decoding="async"></span></div>
-<div class="l-top">
-<div class="l-stage" id="stage" aria-hidden="true"><img class="l-photo" src="img/lhero.webp?v=e16cc8e8" width="1536" height="1024" alt="" decoding="async"><i class="l-fade"></i></div>
-<section class="l-wrap l-hero">
-  <p class="school-name">Wat Tha Chumnum School</p>
-  <h1 aria-label="English with Kru Siripohn"><span class="l-h1a" aria-hidden="true"><i style="--n:0">E</i><i style="--n:1">n</i><i style="--n:2">g</i><i style="--n:3">l</i><i style="--n:4">i</i><i style="--n:5">s</i><i style="--n:6">h</i></span><span class="l-h1b" aria-hidden="true">with Kru Siripohn</span></h1>
-  <p class="l-lead">Explore lessons, games and printable worksheets for your English class.</p>
-  <div class="l-cta"><a class="l-btn" href="#classes">Choose your class ↓</a><a class="l-btn sun" href="games/">Play games</a></div>
-  <ul class="l-facts"><li><b>53</b>lesson plans</li><li><b>500</b>worksheets</li><li><b>339</b>games</li></ul>
-
-</section>
-</div>
-
+<body>
 <main>
-<section class="l-wrap l-sec" id="classes" aria-labelledby="classesTitle">
-  <div class="l-sh" data-rv style="--hl:#ffb3a8"><div><h2 id="classesTitle">Choose your <em>class</em></h2><p>Select a grade to see its units and teaching materials.</p></div></div>
-  <div class="l-row"><a class="cls2 c-p4" href="p4/" data-rv style="--o:0" aria-label="Open P.4, Primary 4"><span class="cls2-pic"><img src="img/cls-p4.webp?v=29dd80c5" width="900" height="600" alt="" loading="lazy" decoding="async"></span><span class="cls2-badge" aria-hidden="true">P.4</span><span class="cls2-body"><span class="cls2-full">Primary 4</span><span class="cls-chips"><i>8 units</i><i>49 games</i></span></span><span class="cls2-go"><span aria-hidden="true">→</span></span></a><a class="cls2 c-p5" href="p5/" data-rv style="--o:1" aria-label="Open P.5, Primary 5"><span class="cls2-pic"><img src="img/cls-p5.webp?v=5554bdff" width="900" height="600" alt="" loading="lazy" decoding="async"></span><span class="cls2-badge" aria-hidden="true">P.5</span><span class="cls2-body"><span class="cls2-full">Primary 5</span><span class="cls-chips"><i>8 units</i><i>42 games</i></span></span><span class="cls2-go"><span aria-hidden="true">→</span></span></a><a class="cls2 c-m1" href="m1/" data-rv style="--o:2" aria-label="Open M.1, Secondary 1"><span class="cls2-pic"><img src="img/cls-m1.webp?v=1f3b1212" width="900" height="600" alt="" loading="lazy" decoding="async"></span><span class="cls2-badge" aria-hidden="true">M.1</span><span class="cls2-body"><span class="cls2-full">Secondary 1</span><span class="cls-chips"><i>13 units</i><i>87 games</i></span></span><span class="cls2-go"><span aria-hidden="true">→</span></span></a><a class="cls2 c-m2" href="m2/" data-rv style="--o:3" aria-label="Open M.2, Secondary 2"><span class="cls2-pic"><img src="img/cls-m2.webp?v=7a91a5e8" width="900" height="600" alt="" loading="lazy" decoding="async"></span><span class="cls2-badge" aria-hidden="true">M.2</span><span class="cls2-body"><span class="cls2-full">Secondary 2</span><span class="cls-chips"><i>12 units</i><i>77 games</i></span></span><span class="cls2-go"><span aria-hidden="true">→</span></span></a><a class="cls2 c-m3" href="m3/" data-rv style="--o:4" aria-label="Open M.3, Secondary 3"><span class="cls2-pic"><img src="img/cls-m3.webp?v=5a90ac9d" width="900" height="600" alt="" loading="lazy" decoding="async"></span><span class="cls2-badge" aria-hidden="true">M.3</span><span class="cls2-body"><span class="cls2-full">Secondary 3</span><span class="cls-chips"><i>12 units</i><i>77 games</i></span></span><span class="cls2-go"><span aria-hidden="true">→</span></span></a></div>
-  <p class="l-soon"><span class="t">Additional course</span><a class="soon-chip" href="plus/" style="background:#2f5fe0;color:#fff;border-color:#2f5fe0;text-decoration:none;font-weight:700">English Plus · M.1 to M.3 ›</a></p>
-  <p class="l-soon"><span class="t">Coming soon</span><span class="soon-chip">P.1</span><span class="soon-chip">P.2</span><span class="soon-chip">P.3</span><span class="soon-chip">P.6</span></p>
+<section class="hero stage" id="stage" aria-label="Main menu">
+<div class="sky" id="sky"></div>
+<i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i>
+<div class="st-top"><div class="eyebrow">Kru Siripohn’s classroom</div>
+<h1><img class="title-art" src="img/adv/wordmark.webp?v=789047a0" alt="English Adventures"></h1></div>
+<div class="dial" id="dial">
+<div class="circle" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="kru cut" aria-hidden="true"><img src="img/adv/kru.webp?v=020b6fdc" alt="" decoding="async"></div>
+<nav class="ring" id="ring" aria-label="Menu"><a class="spell s-teach" href="#find" data-k="teach" data-d="Type a unit or a word, pick a period, and teach it on screen step by step." style="--gem:#ffe9a8"><span class="sp-in"><span class="sp-pic"><img src="img/adv/c-teach.webp?v=d8065f82" alt="" width="240" height="240" decoding="async"></span><b>Teach</b><small>Find a lesson</small></span></a><a class="spell s-p4" href="p4/" data-k="p4" data-d="8 units and 49 games, with lesson plans and worksheets." style="--gem:#fccc73"><span class="sp-in"><span class="sp-pic"><img src="img/adv/p4.webp?v=2cc6d954" alt="" width="240" height="240" decoding="async"></span><b>P.4</b><small>Primary 4</small></span></a><a class="spell s-p5" href="p5/" data-k="p5" data-d="8 units and 42 games, with lesson plans and worksheets." style="--gem:#82daca"><span class="sp-in"><span class="sp-pic"><img src="img/adv/p5.webp?v=26f16654" alt="" width="240" height="240" decoding="async"></span><b>P.5</b><small>Primary 5</small></span></a><a class="spell s-m1" href="m1/" data-k="m1" data-d="13 units and 87 games, with lesson plans and worksheets." style="--gem:#fea18a"><span class="sp-in"><span class="sp-pic"><img src="img/adv/m1.webp?v=1b08aeac" alt="" width="240" height="240" decoding="async"></span><b>M.1</b><small>Secondary 1</small></span></a><a class="spell s-m2" href="m2/" data-k="m2" data-d="12 units and 77 games, with lesson plans and worksheets." style="--gem:#b4b9fb"><span class="sp-in"><span class="sp-pic"><img src="img/adv/m2.webp?v=58c1af80" alt="" width="240" height="240" decoding="async"></span><b>M.2</b><small>Secondary 2</small></span></a><a class="spell s-m3" href="m3/" data-k="m3" data-d="12 units and 77 games, with lesson plans and worksheets." style="--gem:#a6d5fc"><span class="sp-in"><span class="sp-pic"><img src="img/adv/m3.webp?v=6f51bdb9" alt="" width="240" height="240" decoding="async"></span><b>M.3</b><small>Secondary 3</small></span></a><a class="spell s-plus" href="plus/" data-k="plus" data-d="Additional English for M.1 to M.3, 6 courses." style="--gem:#ffe9a8"><span class="sp-in"><span class="sp-pic"><img src="img/adv/plus.webp?v=56ea54f6" alt="" width="240" height="240" decoding="async"></span><b>Plus</b><small>English Plus</small></span></a><a class="spell s-games" href="games/" data-k="games" data-d="Class games for the TV or board, and practice games for a phone." style="--gem:#89e7d4"><span class="sp-in"><span class="sp-pic"><img src="img/adv/c-games.webp?v=c453572b" alt="" width="240" height="240" decoding="async"></span><b>Games</b><small>339 games</small></span></a><a class="spell s-plans" href="#classes" data-k="plans" data-d="77 unit plans in Word and PDF. Open a class, then a unit." style="--gem:#ffce79"><span class="sp-in"><span class="sp-pic"><img src="img/adv/c-plans.webp?v=6164fc5a" alt="" width="240" height="240" decoding="async"></span><b>Plans</b><small>Lesson plans</small></span></a><a class="spell s-sheets" href="#classes" data-k="sheets" data-d="620 printable worksheets. Open a class, then a unit." style="--gem:#c9b5ff"><span class="sp-in"><span class="sp-pic"><img src="img/adv/c-sheets.webp?v=31d1595e" alt="" width="240" height="240" decoding="async"></span><b>Sheets</b><small>Worksheets</small></span></a><a class="spell s-drive" href="https://drive.google.com/drive/folders/1XKAmhmnSjJNN1szqLBo0ijGZmDf7bciw" target="_blank" rel="noopener" data-k="drive" data-d="All lesson plans and worksheets in one Google Drive folder." style="--gem:#a6d5fc"><span class="sp-in"><span class="sp-pic"><img src="img/adv/c-drive.webp?v=e5f0f4e8" alt="" width="240" height="240" decoding="async"></span><b>Drive</b><small>Google Drive</small></span></a></nav>
+</div>
+<div class="focus" id="focus" aria-hidden="true"><button type="button" class="turn" id="turnL" aria-label="Previous card" tabindex="-1">‹</button>
+<p><b id="fT"></b><span id="fD"></span></p><button type="button" class="turn" id="turnR" aria-label="Next card" tabindex="-1">›</button></div>
 </section>
-<section class="l-wrap l-sec l-inside" aria-labelledby="kindsTitle">
-  <div class="l-sh" data-rv><div><h2 id="kindsTitle">Teaching <em>resources</em></h2><p>Everything a teacher needs for each unit, made for Wat Tha Chumnum School.</p></div><a class="l-drive" href="https://drive.google.com/drive/folders/1XKAmhmnSjJNN1szqLBo0ijGZmDf7bciw" target="_blank" rel="noopener"><b>All files on Google Drive</b><span>Lesson plans and worksheets in one folder</span></a></div>
-  <div class="l-kd"><a class="kd kd-plan" href="#classes" data-rv style="--o:0"><span class="kd-art" aria-hidden="true"><img class="sh s2" src="img/pv/plan2.webp?v=011301ae" width="520" height="735" alt="" loading="lazy" decoding="async"><img class="sh s1" src="img/pv/plan1.webp?v=2b9c6f23" width="520" height="735" alt="" loading="lazy" decoding="async"></span>
-      <span class="kd-txt"><span class="kd-n">53 units ready</span><b class="kd-h">Lesson plans</b><span class="kd-p">Unit-by-unit plans in Word and PDF, A4 and ready to print.</span></span></a>
-    <a class="kd kd-game" href="games/" data-rv style="--o:1"><span class="kd-art" aria-hidden="true"><span class="screen"><img src="img/games/cg-p4-u0-spin-say.webp?v=072459e2" width="640" height="360" alt="" loading="lazy" decoding="async"></span></span>
-      <span class="kd-txt"><span class="kd-n">339 games</span><b class="kd-h">Class games</b><span class="kd-p">Games to teach on the TV or board, and games to practise on a phone.</span></span></a>
-    <a class="kd kd-sheet" href="#classes" data-rv style="--o:2"><span class="kd-art" aria-hidden="true"><img class="sh s3" src="img/pv/ws3.webp?v=d6e6a849" width="520" height="735" alt="" loading="lazy" decoding="async"><img class="sh s2" src="img/pv/ws2.webp?v=0a1f4d40" width="520" height="735" alt="" loading="lazy" decoding="async"><img class="sh s1" src="img/pv/ws1.webp?v=18a96aa4" width="520" height="735" alt="" loading="lazy" decoding="async"></span>
-      <span class="kd-txt"><span class="kd-n">500 worksheets</span><b class="kd-h">Worksheets</b><span class="kd-p">Colourful A4 PDF worksheets, ready to print for every student.</span></span></a></div>
+<div class="wrap">
+<section id="classes" aria-labelledby="title">
+<div class="crew" aria-hidden="true"><img src="img/adv/crew.webp?v=7bf3b105" alt="" width="1600" height="687" loading="lazy" decoding="async"></div>
+<div class="heading"><span class="rule"></span><h2 id="title">Choose your class</h2><span class="rule"></span></div>
+<div class="finder" id="find">
+<div class="lf-box"><label for="findQ">Find a lesson</label><input id="findQ" type="search" autocomplete="off" spellcheck="false" placeholder="Unit title or a word, for example cheese"><button type="button" id="findX" hidden>Clear</button></div>
+<a class="lf-last" id="findLast" hidden></a>
+<div class="lf-out" id="findOut" aria-live="polite"></div>
+</div>
+<div class="shelf s6">
+<div class="pw p4" style="--gem:#fccc73"><a class="portal p4" style="--delay:-0.00s;--start:0.00s" href="p4/" aria-label="P.4, Primary 4, 8 units, 49 games"><span class="gate"><i class="jewel" aria-hidden="true"></i><i class="star" aria-hidden="true"></i><span class="interior"><span class="scene"><img src="img/adv/p4.webp?v=2cc6d954" alt="" width="512" height="512"></span><span class="info"><strong>P.4</strong><b>Primary 4</b><small>8 units<i></i>49 games</small></span></span></span></a><button class="ubtn" type="button" data-u="p4" aria-expanded="false" aria-controls="unitPanel">Units</button></div>
+<div class="pw p5" style="--gem:#82daca"><a class="portal p5" style="--delay:-0.83s;--start:0.06s" href="p5/" aria-label="P.5, Primary 5, 8 units, 42 games"><span class="gate"><i class="jewel" aria-hidden="true"></i><i class="star" aria-hidden="true"></i><span class="interior"><span class="scene"><img src="img/adv/p5.webp?v=26f16654" alt="" width="512" height="512"></span><span class="info"><strong>P.5</strong><b>Primary 5</b><small>8 units<i></i>42 games</small></span></span></span></a><button class="ubtn" type="button" data-u="p5" aria-expanded="false" aria-controls="unitPanel">Units</button></div>
+<div class="pw m1" style="--gem:#fea18a"><a class="portal m1" style="--delay:-1.66s;--start:0.12s" href="m1/" aria-label="M.1, Secondary 1, 13 units, 87 games"><span class="gate"><i class="jewel" aria-hidden="true"></i><i class="star" aria-hidden="true"></i><span class="interior"><span class="scene"><img src="img/adv/m1.webp?v=1b08aeac" alt="" width="512" height="512"></span><span class="info"><strong>M.1</strong><b>Secondary 1</b><small>13 units<i></i>87 games</small></span></span></span></a><button class="ubtn" type="button" data-u="m1" aria-expanded="false" aria-controls="unitPanel">Units</button></div>
+<div class="pw m2" style="--gem:#b4b9fb"><a class="portal m2" style="--delay:-2.49s;--start:0.18s" href="m2/" aria-label="M.2, Secondary 2, 12 units, 77 games"><span class="gate"><i class="jewel" aria-hidden="true"></i><i class="star" aria-hidden="true"></i><span class="interior"><span class="scene"><img src="img/adv/m2.webp?v=58c1af80" alt="" width="512" height="512" loading=lazy></span><span class="info"><strong>M.2</strong><b>Secondary 2</b><small>12 units<i></i>77 games</small></span></span></span></a><button class="ubtn" type="button" data-u="m2" aria-expanded="false" aria-controls="unitPanel">Units</button></div>
+<div class="pw m3" style="--gem:#a6d5fc"><a class="portal m3" style="--delay:-3.32s;--start:0.24s" href="m3/" aria-label="M.3, Secondary 3, 12 units, 77 games"><span class="gate"><i class="jewel" aria-hidden="true"></i><i class="star" aria-hidden="true"></i><span class="interior"><span class="scene"><img src="img/adv/m3.webp?v=6f51bdb9" alt="" width="512" height="512" loading=lazy></span><span class="info"><strong>M.3</strong><b>Secondary 3</b><small>12 units<i></i>77 games</small></span></span></span></a><button class="ubtn" type="button" data-u="m3" aria-expanded="false" aria-controls="unitPanel">Units</button></div>
+<div class="pw plus" style="--gem:#ffe9a8"><a class="portal plus" style="--delay:-4.15s;--start:0.30s" href="plus/" aria-label="Plus, English Plus, M.1 to M.3, 6 courses"><span class="gate"><i class="jewel" aria-hidden="true"></i><i class="star" aria-hidden="true"></i><span class="interior"><span class="scene"><img src="img/adv/plus.webp?v=56ea54f6" alt="" width="512" height="512" loading=lazy></span><span class="info"><strong>Plus</strong><b>English Plus</b><small>M.1 to M.3<i></i>6 courses</small></span></span></span></a><button class="ubtn" type="button" data-u="plus" aria-expanded="false" aria-controls="unitPanel">Courses</button></div>
+</div>
+<div class="upanel" id="unitPanel" aria-live="polite">
+<div class="upane" data-p="p4" style="--gem:#fccc73" hidden><h3>P.4 units<a href="p4/">Open P.4 ›</a></h3><div class="ulist"><a href="p4/u0/"><b>0</b><span>Welcome back</span></a><a href="p4/u1/"><b>1</b><span>School day</span></a><a href="p4/u2/"><b>2</b><span>The amazing body</span></a><a href="p4/u3/"><b>3</b><span>At the supermarket</span></a><a href="p4/u4/"><b>4</b><span>Wild animals</span></a><a href="p4/u5/"><b>5</b><span>City and space</span></a><a href="p4/u6/"><b>6</b><span>Sports day</span></a><a href="p4/u7/"><b>7</b><span>Culture: Christmas</span></a></div></div>
+<div class="upane" data-p="p5" style="--gem:#82daca" hidden><h3>P.5 units<a href="p5/">Open P.5 ›</a></h3><div class="ulist"><a href="p5/u0/"><b>0</b><span>Are you ready?</span></a><a href="p5/u1/"><b>1</b><span>At school</span></a><a href="p5/u2/"><b>2</b><span>Who&#x27;s that?</span></a><a href="p5/u3/"><b>3</b><span>Healthy habits</span></a><a href="p5/u4/"><b>4</b><span>Amazing animals</span></a><a href="p5/u5/"><b>5</b><span>Help our planet!</span></a><a href="p5/u6/"><b>6</b><span>Free time</span></a><a href="p5/u7/"><b>7</b><span>Culture: Halloween &amp; Christmas</span></a></div></div>
+<div class="upane" data-p="m1" style="--gem:#fea18a" hidden><h3>M.1 units<a href="m1/">Open M.1 ›</a></h3><h4>Semester 1</h4><div class="ulist"><a href="m1/s1/u0/"><b>0</b><span>Warm Up!</span></a><a href="m1/s1/u1/"><b>1</b><span>What’s your name?</span></a><a href="m1/s1/u2/"><b>2</b><span>I’m hot and thirsty</span></a><a href="m1/s1/u3/"><b>3</b><span>There’s a TV room</span></a><a href="m1/s1/u4/"><b>4</b><span>I’ve got blond hair</span></a><a href="m1/s1/u5/"><b>5</b><span>Is there any food?</span></a><a href="m1/s1/u6/"><b>6</b><span>Tidy Your Room!</span></a></div><h4>Semester 2</h4><div class="ulist"><a href="m1/s2/u7/"><b>7</b><span>I usually get up at seven</span></a><a href="m1/s2/u8/"><b>8</b><span>How often do you play?</span></a><a href="m1/s2/u9/"><b>9</b><span>Can you sing?</span></a><a href="m1/s2/u10/"><b>10</b><span>The Fashion Show</span></a><a href="m1/s2/u11/"><b>11</b><span>David cleans the windows</span></a><a href="m1/s2/u12/"><b>12</b><span>It was three months ago</span></a></div></div>
+<div class="upane" data-p="m2" style="--gem:#b4b9fb" hidden><h3>M.2 units<a href="m2/">Open M.2 ›</a></h3><h4>Semester 1</h4><div class="ulist"><a href="m2/s1/u1/"><b>1</b><span>What shall we do?</span></a><a href="m2/s1/u2/"><b>2</b><span>Let’s Plan Our Trip Quickly</span></a><a href="m2/s1/u3/"><b>3</b><span>She was born in 1991!</span></a><a href="m2/s1/u4/"><b>4</b><span>We stayed up late!</span></a><a href="m2/s1/u5/"><b>5</b><span>I didn’t bring my camera!</span></a><a href="m2/s1/u6/"><b>6</b><span>How far is it to Barcelona?</span></a></div><h4>Semester 2</h4><div class="ulist"><a href="m2/s2/u7/"><b>7</b><span>Barcelona is better…</span></a><a href="m2/s2/u8/"><b>8</b><span>The Best Holiday Ever</span></a><a href="m2/s2/u9/"><b>9</b><span>She was sitting next to you</span></a><a href="m2/s2/u10/"><b>10</b><span>We could join a club</span></a><a href="m2/s2/u11/"><b>11</b><span>Everybody likes parties</span></a><a href="m2/s2/u12/"><b>12</b><span>Are you coming back?</span></a></div></div>
+<div class="upane" data-p="m3" style="--gem:#a6d5fc" hidden><h3>M.3 units<a href="m3/">Open M.3 ›</a></h3><h4>Semester 1</h4><div class="ulist"><a href="m3/s1/u1/"><b>1</b><span>Eating Out</span></a><a href="m3/s1/u2/"><b>2</b><span>Shopping Experiences</span></a><a href="m3/s1/u3/"><b>3</b><span>Meet the Natural World</span></a><a href="m3/s1/u4/"><b>4</b><span>That’s Entertainment!</span></a><a href="m3/s1/u5/"><b>5</b><span>Talented Teens</span></a><a href="m3/s1/u6/"><b>6</b><span>Family Relationships</span></a></div><h4>Semester 2</h4><div class="ulist"><a href="m3/s2/u7/"><b>7</b><span>An Emergency?</span></a><a href="m3/s2/u8/"><b>8</b><span>Healthy Living</span></a><a href="m3/s2/u9/"><b>9</b><span>Green Living</span></a><a href="m3/s2/u10/"><b>10</b><span>Telly Addicts</span></a><a href="m3/s2/u11/"><b>11</b><span>Do you believe it?</span></a><a href="m3/s2/u12/"><b>12</b><span>Choices</span></a></div></div>
+<div class="upane" data-p="plus" style="--gem:#ffe9a8" hidden><h3>English Plus courses<a href="plus/">Open English Plus ›</a></h3><div class="ulist"><a href="plus/E21201.html"><b>M.1</b><span>Semester 1, course E21201</span></a><a href="plus/E21202.html"><b>M.1</b><span>Semester 2, course E21202</span></a><a href="plus/E22201.html"><b>M.2</b><span>Semester 1, course E22201</span></a><a href="plus/E22202.html"><b>M.2</b><span>Semester 2, course E22202</span></a><a href="plus/E23201.html"><b>M.3</b><span>Semester 1, course E23201</span></a><a href="plus/E23202.html"><b>M.3</b><span>Semester 2, course E23202</span></a></div></div>
+</div>
+<p class="soon">Coming soon <i>P.1</i><i>P.2</i><i>P.3</i><i>P.6</i> <em>Not open yet</em></p>
 </section>
-<section class="l-band" id="games" aria-labelledby="gamesTitle"><div class="l-wrap l-sec">
-  <div class="l-sh" data-rv><div><h2 id="gamesTitle">Play and <em>learn</em></h2><p>Practise your English on a phone, tablet or computer.</p></div>
-    <a class="l-more" href="games/">All 339 games</a></div>
-  <div class="l-games"><a class="l-game" href="games/p4/u0-spin-say/" data-rv style="--o:0"><span class="bg-cover"><img src="img/games/cg-p4-u0-spin-say.webp?v=072459e2" width="640" height="360" alt="Spin &amp; Say game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Spin &amp; Say</span><span class="bg-l">P.4, Unit 0</span></span></a><a class="l-game" href="https://ikanba2.github.io/krukan-games/reading-adventure/" target="_blank" rel="noopener" data-rv style="--o:1"><span class="bg-cover"><img src="img/games/kk-reading-adventure.webp?v=bd739a5f" width="640" height="360" alt="Reading Adventure game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Reading Adventure</span><span class="bg-l">P.1–P.3</span></span></a><a class="l-game" href="https://ikanba2.github.io/krukan-games/reading-2/" target="_blank" rel="noopener" data-rv style="--o:2"><span class="bg-cover"><img src="img/games/kk-reading-2.webp?v=33d85029" width="640" height="360" alt="Reading 2 game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Reading 2</span><span class="bg-l">P.1–P.3</span></span></a><a class="l-game" href="https://ikanba2.github.io/krukan-games/word-family/" target="_blank" rel="noopener" data-rv style="--o:3"><span class="bg-cover"><img src="img/games/kk-word-family.webp?v=a6bf81b1" width="640" height="360" alt="Word Family game cover" loading="lazy" decoding="async"><span class="bg-play">Play</span></span><span><span class="bg-t">Word Family</span><span class="bg-l">P.1–P.3</span></span></a></div>
-</div></section>
-</main>
-<footer class="l-foot"><div class="l-wrap"><img src="img/logo.webp?v=0e79d384" width="306" height="320" alt="" loading="lazy" decoding="async"><div>
-  <p class="fname">KruSiri, Kru Siripohn&#x27;s English Classroom</p>
-  <p>Wat Tha Chumnum School, Ang Thong Primary Educational Service Area Office</p>
-  <p>Units, vocabulary and key sentences follow the class textbooks: Smile (Aksorn) for primary and Team Up in English for secondary. All lesson plans, worksheets and games are original.</p>
-  <p>Pictures and logo made with AI (ChatGPT). Website built with help from Claude.</p>
-  <p>All lesson plans and worksheets are also in one <a href="https://drive.google.com/drive/folders/1XKAmhmnSjJNN1szqLBo0ijGZmDf7bciw" target="_blank" rel="noopener">Google Drive folder</a>.</p>
-  <p>Some word card pictures are Fluent Emoji by Microsoft, used under the <a href="img/wf/LICENSE.txt">MIT License</a>.</p>
-</div></div></footer>
+<section class="collection" aria-labelledby="materials">
+<div class="heading"><span class="rule"></span><h2 id="materials">Teaching resources</h2><span class="rule"></span></div>
+<div class="resources">
+<a class="resource" href="#classes" style="--gem:#ffce79">
+<i class="relic" aria-hidden="true"></i>
+<span><b>Lesson plans</b><small>77 unit plans, Word and PDF</small></span></a>
+<a class="resource" href="games/" style="--gem:#89e7d4">
+<i class="relic" aria-hidden="true"></i>
+<span><b>Class games</b><small>339 games to play together</small></span></a>
+<a class="resource" href="#classes" style="--gem:#c9b5ff">
+<i class="relic" aria-hidden="true"></i>
+<span><b>Worksheets</b><small>620 printable worksheets</small></span></a>
+</div>
+<a class="more" href="https://drive.google.com/drive/folders/1XKAmhmnSjJNN1szqLBo0ijGZmDf7bciw" target="_blank" rel="noopener">All files on Google Drive ›</a>
+</section>
+<section class="collection" id="games" aria-labelledby="featured">
+<div class="heading"><span class="rule"></span><h2 id="featured">Play and learn</h2><span class="rule"></span></div>
+<div class="games">
+<a class="game" href="games/p4/subject-pop/" style="--gem:#fccc73"><span class="gpic"><img src="img/games/cg-p4-subject-pop.webp?v=b6fbf4c3" alt="" width="640" height="360" loading="lazy" decoding="async"><i>P.4</i></span><span class="caption"><span><b>Subject Pop</b><small>Unit 1: School day</small></span></span></a><a class="game" href="games/p5/u1-school-word-pop/" style="--gem:#82daca"><span class="gpic"><img src="img/games/cg-p5-u1-school-word-pop.webp?v=9b8964e7" alt="" width="640" height="360" loading="lazy" decoding="async"><i>P.5</i></span><span class="caption"><span><b>School Word Pop</b><small>Unit 1: At school</small></span></span></a><a class="game" href="games/m1/s1/u1-camp-check-in/" style="--gem:#fea18a"><span class="gpic"><img src="img/games/cg-m1-s1-u1-camp-check-in.webp?v=2440d4a6" alt="" width="640" height="360" loading="lazy" decoding="async"><i>M.1</i></span><span class="caption"><span><b>Camp Check-in</b><small>Unit 1: What’s your name?</small></span></span></a><a class="game" href="games/m2/s1/u1-weekend-planner/" style="--gem:#b4b9fb"><span class="gpic"><img src="img/games/cg-m2-s1-u1-weekend-planner.webp?v=b100ff67" alt="" width="640" height="360" loading="lazy" decoding="async"><i>M.2</i></span><span class="caption"><span><b>Weekend Planner</b><small>Unit 1: What shall we do?</small></span></span></a><a class="game" href="games/m3/s1/u1-order-up/" style="--gem:#a6d5fc"><span class="gpic"><img src="img/games/cg-m3-s1-u1-order-up.webp?v=be4b3911" alt="" width="640" height="360" loading="lazy" decoding="async"><i>M.3</i></span><span class="caption"><span><b>Order Up!</b><small>Unit 1: Eating Out</small></span></span></a><a class="game allg" href="games/"><span class="gpic"><b>339</b><em>games</em></span><span class="caption"><span><b>See all games</b><small>Search by class, unit or topic</small></span></span></a>
+</div>
+</section>
+</div></main>
+<div class="wrap"><footer>
+<div><p>Kru Siripohn · Wat Tha Chumnum School</p>
+<small>Units, vocabulary and key sentences follow the class textbooks. All lesson plans, worksheets and games are original.</small>
+<small>Pictures and logo made with AI (ChatGPT). Website built with help from Claude. Some word card pictures are Fluent Emoji by Microsoft, used under the <a href="img/wf/LICENSE.txt">MIT License</a>.</small></div>
+<div class="tools"><a href="#classes">Classes</a><a href="games/">Games</a><a href="https://drive.google.com/drive/folders/1XKAmhmnSjJNN1szqLBo0ijGZmDf7bciw" target="_blank" rel="noopener">Google Drive</a><button id="fsBtn" type="button" hidden>Fullscreen</button></div>
+</footer>
+</div>
+<script type="application/json" id="findData">[["p4","P.4",0,0,"Welcome back","p4/u0/",["hello","goodbye","classroom language","review: colours, numbers, food"],[1]],["p4","P.4",0,1,"School day","p4/u1/",["music","art","P.E.","maths","science","English","difficult","easy","library","gym","classroom","music room","art room","science lab","cafeteria","playground","get up","have breakfast","go to school","do homework","go to bed","in the morning","in the afternoon","in the evening","at night"],[1,2,3,4,5,6,7,8,9,10,11,12]],["p4","P.4",0,2,"The amazing body","p4/u2/",["neck","teeth","shoulder","stomach","toe","bone","heart","muscles","brain","body","fat","thin","tall","short","long hair","short hair","straight hair","wavy hair"],[1,2,3,4,5,6,7,8,9,10,11,12,13]],["p4","P.4",0,3,"At the supermarket","p4/u3/",["bread","chicken","biscuits","pears","strawberries","carrots","cake","eggs","rice","soup","pound","pence","between","cheap","expensive","food pyramid"],[1,2,3,4,5,6,7,8,9,10,11,12,13]],["p4","P.4",0,4,"Wild animals","p4/u4/",["eagle","bear","bat","crocodile","snake","tiger","zebra","rhino","elephant","ant","dolphin","camel","leaves","grass","meat","river","jungle","sea","desert","mountains"],[1,2,3,4,5,6,7,8,9,10,11,12,13]],["p4","P.4",0,5,"City and space","p4/u5/",["restaurant","bank","airport","cinema","supermarket","bookshop","behind","next to","opposite","in front of","comet","planet","spaceship","rocket","satellite","space station","astronaut","Earth","Mars"],[1,2,3,4,5,6,7,8,9,10,11,12,13]],["p4","P.4",0,6,"Sports day","p4/u6/",["skateboarding","ping-pong","badminton","baseball","race","volleyball","helmet","shuttlecock","trainers","racket","win","hit","kick","catch","throw","jump"],[1,2,3,4,5,6,7,8,9,10,11,12,13]],["p4","P.4",0,7,"Culture: Christmas","p4/u7/",["Christmas","Santa Claus","reindeer","present","Christmas tree","stocking","snowman"],[1,2]],["p5","P.5",0,0,"Are you ready?","p5/u0/",["pencil","sharpener","rubber","crayon","pen","scissors","glue","butterfly","giraffe","dolphin","crocodile","strawberry","apple","banana","baseball","volleyball","tennis"],[1]],["p5","P.5",0,1,"At school","p5/u1/",["assembly","uniform","playtime","history","geography","I.T.","office","coat","by bus","by car","by bike","on foot"],[1,2,3,4,5,6,7,8,9,10,11,12,13]],["p5","P.5",0,2,"Who's that?","p5/u2/",["Japan / Japanese","Canada / Canadian","France / French","the USA / American","China / Chinese","Australia / Australian","pilot","taxi driver","shop assistant","reporter","football player","police officer","TV station","police station"],[1,2,3,4,5,6,7,8,9,10,11,12,13]],["p5","P.5",0,3,"Healthy habits","p5/u3/",["grapes","watermelon","ham","sweet","toast","cereal","lollipop","cookie","sausage","hot dog","ingredient","recipe","syrup","headache","toothache","stomachache","sore throat","cold"],[1,2,3,4,5,6,7,8,9,10,11,12,13]],["p5","P.5",0,4,"Amazing animals","p5/u4/",["cheetah","ostrich","blue whale","hummingbird","mammoth","sabre-toothed cat","brachiosaurus","million","fur","plant","heavy / heaviest","tall / tallest","fast / fastest"],[1,2,3,4,5,6,7,8,9,10,11,12,13]],["p5","P.5",0,5,"Help our planet!","p5/u5/",["newspaper","bottle","can","glass","paper","plastic bag","rubbish","bin","recycle","reuse","metal","envelope","scrap paper","bath","tap","electricity","save"],[1,2,3,4,5,6,7,8,9,10,11,12]],["p5","P.5",0,6,"Free time","p5/u6/",["go swimming","collect stamps","paint a picture","water the plants","ride a bike","play in a band","do athletics","invitation","club"],[1,2,3,4,5,6,7,8,9,10,11,12,13]],["p5","P.5",0,7,"Culture: Halloween & Christmas","p5/u7/",["light","star","sledge","chimney","jack-o'-lantern","ghost","witch","broomstick","skeleton","costume","owl"],[1,2]],["m1","M.1",1,0,"Warm Up!","m1/s1/u0/",["greet","fine","great","not bad","alphabet","letter","spell","number","thirteen","thirty","colour","favourite","board","dictionary","school bag","rubber","pen","pencil","desk","chair","clock","subject","timetable","Monday","May","month","season","date","first","second","third","birthday","repeat","borrow"],[1,2]],["m1","M.1",1,1,"What’s your name?","m1/s1/u1/",["hello","hi","good morning","nice to meet you","see you later","name","surname","age","country","nationality","camp","team","classmate","Britain","British","the USA","American","Japan","Japanese","China","Chinese","France","French","Italy","Italian","Spain","Spanish","Ireland","Irish","Australia","Australian","Brazil","Brazilian","Thailand","Thai"],[1,2,3,4,5,6,7,8]],["m1","M.1",1,2,"I’m hot and thirsty","m1/s1/u2/",["afraid","angry","bored","cold","happy","hot","hungry","sad","tired","thirsty","parents","grandma","grandpa","father","mother","brother","sister","aunt","uncle","cousin","nutrient","protein","carbohydrate","vitamin","mineral","fat","fibre","grain","poultry","bean","nut","cheese","butter","rich in","essential"],[1,2,3,4,5,6,7,8,9,10]],["m1","M.1",1,3,"There’s a TV room","m1/s1/u3/",["bedroom","bathroom","kitchen","living room","dining room","TV room","games room","reception","upstairs","downstairs","online","bed","sofa","lamp","desk","chair","table","wardrobe","fridge","bath","shower","computer","webcam","printer","TV","on","in","under","next to","behind","in front of","mouse","mice"],[1,2,3,4,5,6,7,8,9,10]],["m1","M.1",1,4,"I’ve got blond hair","m1/s1/u4/",["look like","cousin","hair","eyes","long","short","straight","wavy","curly","blond","brown","black","red","grey","blue","green","tall","medium height","slim","glasses","freckles","a beard","headphones","sports bag","water bottle","cap","keys","mobile phone","camera","wallet","kind","friendly"],[1,2,3,4,5,6,7,8]],["m1","M.1",1,5,"Is there any food?","m1/s1/u5/",["spoon","fork","knife","plate","bowl","cup","glass","bottle","packet","carton","bread","butter","cheese","milk","rice","sugar","flour","salt","water","eggs","sweets","ingredient","shopping list","a lot of","a few","a little","packaging","cloth bag","polystyrene tray","rubbish","bin","recyclable","reduce","re-use","recycle"],[1,2,3,4,5,6,7,8,9,10]],["m1","M.1",1,6,"Tidy Your Room!","m1/s1/u6/",["trainers","in-line skates","skateboard","bike","rucksack","sports bag","notebook","laptop","mobile phone","digital camera","headphones","basketball","mess","tidy","whose","rule","be on time","shout","turn on","turn off","chew gum","surf the Internet","valuables","jewellery","make-up","fish and chips","Sunday roast","Yorkshire pudding","gravy","vinegar","pickle","curry","multicultural","festival","stereotype"],[1,2,3,4,5,6,7,8,9,10]],["m1","M.1",2,7,"I usually get up at seven","m1/s2/u7/",["get up","have a shower","have breakfast","go to school","walk to school","have lunch","play football","go home","do homework","have dinner","go to bed","help","chat","start","o’clock","half past","a quarter past","a quarter to","always","usually","often","sometimes","never","in the morning","in the afternoon","in the evening","at night","favourite day","organisation","charity","stand for","medicine","village"],[1,2,3,4,5,6,7,8]],["m1","M.1",2,8,"How often do you play?","m1/s2/u8/",["free time","play football","play badminton","play video games","play the guitar","go swimming","go cycling","do taekwondo","listen to music","chat to friends","cook","visit a museum","exhibition","once","twice","three times a week","every day","souvenir","cap","mug","key ring","postcard","pound","pence","cheap","expensive","sun cream","shade","sunglasses","compass","whistle","torch","sleeping bag","first aid kit"],[1,2,3,4,5,6,7,8,9,10]],["m1","M.1",2,9,"Can you sing?","m1/s2/u9/",["guitar","drums","violin","saxophone","piano","band","surprise party","sing a song","dance","make a cake","prepare sandwiches","buy the drinks","decorate the room","buy a present","organise games","very well","quite well","at all","talent show","juggle","magic tricks","queue","push in","shake hands","punctual","stare","couch potato","landmark","clock tower","palace","cathedral","mystery"],[1,2,3,4,5,6,7,8,9,10]],["m1","M.1",2,10,"The Fashion Show","m1/s2/u10/",["cook","read a magazine","speak on the phone","watch a film","write an email","eat a sandwich","help at reception","play table tennis","jacket","shirt","T-shirt","sweater","coat","dress","skirt","shorts","jeans","trousers","shoes","trainers","boots","sandals","socks","hat","cap","tie","sunglasses","plain","stripy","spotted","checked","flowery","patterned","detective","witness"],[1,2,3,4,5,6,7,8]],["m1","M.1",2,11,"David cleans the windows","m1/s2/u11/",["do the ironing","take out the rubbish","sweep the floor","make the bed","do the washing up","clean the windows","do the washing","do the shopping","go shopping","tidy my room","day off","read comics","take the dog for a walk","play chess","once a week","twice a week","three times a week","every day","at the moment","helmet","brake","cycle track","signal","watch out","pedestrian","blind spot","lorry","roundabout","roadworks","crossroads","slippery","warning","job description"],[1,2,3,4,5,6,7,8,9,10]],["m1","M.1",2,12,"It was three months ago","m1/s2/u12/",["interesting","boring","young","old","brave","cowardly","safe","dangerous","poisonous","intelligent","naturalist","documentary","cinema","theatre","library","park","gym","swimming pool","museum","zoo","yesterday","last night","ago","netball","rounders","sore loser","scone","kiosk","registration","absent","ill","canteen","packed lunch","snack"],[1,2,3,4,5,6,7,8,9,10]],["m2","M.2",1,1,"What shall we do?","m2/s1/u1/",["football","basketball","tennis","badminton","volleyball","yoga","martial arts","gymnastics","swimming","cycling","rock climbing","canoeing","horse riding","skateboarding","play","do","go","exciting","dangerous","scary","boring","fun","tiring","relaxing","love","like","don’t mind","hate"],[1,2,3,4,5,6,7,8]],["m2","M.2",1,2,"Let’s Plan Our Trip Quickly","m2/s1/u2/",["quickly","slowly","loudly","quietly","carefully","clumsily","happily","well","hard","sunny","cloudy","windy","foggy","stormy","raining","snowing","hot","warm","cold","weather forecast","camper van","personal information","location","permission","disturb","install","citizen","promise","strategy","action","role playing","headache","aching wrist","tired eyes","backache"],[1,2,3,4,5,6,7,8,9,10]],["m2","M.2",1,3,"She was born in 1991!","m2/s1/u3/",["spring","summer","autumn","winter","first","second","third","fifth","twelfth","twentieth","architect","tour guide","lawyer","pilot","singer","doctor","office worker","factory worker","babysitter","waitress","shop assistant","born","birthday","yesterday","last","ago","champion","emperor","invade","conquer","found","tribe","remain"],[1,2,3,4,5,6,7,8,9,10]],["m2","M.2",1,4,"We stayed up late!","m2/s1/u4/",["travel by","visit","play","walk","stop","carry","stay up","stay in","paint","live","miss","enjoy","dance","watch","call","study","chat","ask","talk","remember","decide","start","help","tidy","organise","suitcase","countryside","diary","journey","charity","raise money","treatment","nanny","caring","death"],[1,2,3,4,5,6,7,8]],["m2","M.2",1,5,"I didn’t bring my camera!","m2/s1/u5/",["take a photo","buy a souvenir","go sightseeing","buy a guidebook","buy a map","send a postcard","stay at a hostel","hire a bike","statue","fountain","church","art gallery","sculpture","castle","museum","temple","palace","went","saw","took","bought","brought","forgot","afar","ingredient","trading route","chilli","peanut","papaya","cocoa pod","roast","mould"],[1,2,3,4,5,6,7,8,9,10]],["m2","M.2",1,6,"How far is it to Barcelona?","m2/s1/u6/",["car","bicycle","ferry","motorbike","train","coach","bus","plane","on foot","far","tall","long","wide","high","deep","border","landmark","cinema","library","supermarket","church","department store","roundabout","bus stop","bank","hospital","police station","restaurant","railway station","traffic lights","tourist attraction","countryside","village","public transport"],[1,2,3,4,5,6,7,8,9,10]],["m2","M.2",2,7,"Barcelona is better…","m2/s2/u7/",["intelligent","extrovert","cheerful","shy","sensible","friendly","optimistic","pessimistic","sensitive","moody","patient","impatient","calm","silly","slim","cheap","expensive","clean","dirty","quiet","noisy","interesting","boring","safe","dangerous","famous","prefer","seaside","rush hour","tram","similar","better","worse"],[1,2,3,4,5,6,7,8]],["m2","M.2",2,8,"The Best Holiday Ever","m2/s2/u8/",["mountain","river","lake","woods","waterfall","island","beach","city","building","tower","park","bridge","heavy","light","hard","soft","cheap","expensive","tidy","untidy","miniature","scary","definitely","amusement park","roller coaster","seaside town","electricity","atom","electron","lightning","thunder","storm","shelter"],[1,2,3,4,5,6,7,8,9,10]],["m2","M.2",2,9,"She was sitting next to you","m2/s2/u9/",["cooker","fridge","mirror","sink","sofa-bed","wardrobe","behind","between","in front of","next to","opposite","near","bandstand","bench","bin","boating area","flower bed","steps","ice cream van","lake","picnic","lead","suddenly","while","finally","storm","torch","charity","brave","proud","timeline","invade","defeat","evacuate"],[1,2,3,4,5,6,7,8,9,10]],["m2","M.2",2,10,"We could join a club","m2/s2/u10/",["no entry","no right turn","no left turn","no U-turn","no overtaking","no parking","no cycling","one-way street","roundabout","give way","play chess","go hiking","learn a language","do Muay Thai","do capoeira","go horse riding","play the drums","do drama","join a club","borrow","lend","martial art","community centre","beginner","rule","strict","relaxed","stay up","flyer","member"],[1,2,3,4,5,6,7,8]],["m2","M.2",2,11,"Everybody likes parties","m2/s2/u11/",["fancy dress party","pyjama party","sleepover","Halloween party","New Year’s Eve party","invitation","costume","decorate","organise","balloon","sleeping bag","present","enjoy","don’t mind","hate","get dressed up","get lost","get tired","get married","somebody","anything","nobody","everywhere","fireworks","tradition","earthquake","crust","plate","epicentre","seismograph","magnitude","drop, cover and hold on","torch","first aid kit","whistle"],[1,2,3,4,5,6,7,8,9,10]],["m2","M.2",2,12,"Are you coming back?","m2/s2/u12/",["screen","keyboard","mouse","printer","scanner","speakers","webcam","laptop","type","print","meet my friends","do a school project","do some research","train for the football match","go to the cinema","wash Dad’s car","visit Grandpa","podcast","tournament","the day after tomorrow","the week after next","subject","exam","festival","flip","fireworks","carol","celebrate","cricket","rugby","netball","hockey","baseball","shuttlecock","opponent"],[1,2,3,4,5,6,7,8,9,10]],["m3","M.3",1,1,"Eating Out","m3/s1/u1/",["eat out","menu","order","waiter","bill","starter","main course","side dish","dessert","drink","garlic bread","grilled salmon","roast beef","chips","mixed vegetables","apple pie","delicious","spicy","sweet","sour","salty","bitter","bland","crunchy","tender","healthy","grilled","boiled","stir-fried","raw","atmosphere","service","reasonable","cosy","share"],[1,2,3,4,5,6,7,8]],["m3","M.3",1,2,"Shopping Experiences","m3/s1/u2/",["go shopping","window shopping","shop online","shopping centre","market","sale","mate","clothes shop","sports shop","chemist’s","baker’s","butcher’s","greengrocer’s","florist’s","bookshop","post office","hoodie","sweatshirt","baggy jeans","flip flops","trainers","sleeveless top","try on","changing room","size","price","pound","pence","dollar","euro","cheap","bargain","second-hand","car boot sale"],[1,2,3,4,5,6,7,8,9,10]],["m3","M.3",1,3,"Meet the Natural World","m3/s1/u3/",["habitat","rainforest","desert","ocean","grassland","wetland","polar region","wild","camouflaged","endangered","extinct","sleeping bag","tent","torch","compass","insect repellent","sun cream","walking boots","flask","ranger","protect","save","look after","respect","recycle","damage","destroy","waste","feed","poem","syllable","rhyme","Indigenous","ancestor","heritage"],[1,2,3,4,5,6,7,8,9,10,11]],["m3","M.3",1,4,"That’s Entertainment!","m3/s1/u4/",["entertainment","action film","cartoon","comedy","drama","fantasy","horror film","musical","romantic comedy","science fiction film","thriller","western","pop","rock","hip hop","jazz","classical music","reggae","heavy metal","guitar","drums","piano","keyboard","saxophone","microphone","guitarist","drummer","pianist","singer","choir","award","trivia","actor","actress"],[1,2,3,4,5,6,7,8]],["m3","M.3",1,5,"Talented Teens","m3/s1/u5/",["folk dancing","ballroom dancing","Latin American dancing","disco dancing","ballet","rock ’n’ roll","hip hop","break dancing","audition","nervous","talented","Break a leg!","good at","hopeless at","interested in","proud of","rhyme","race","medal","record","champion","motivation","won","flown","broken","been","seen","lost","sung","met","eaten","genius","sleepover","etiquette","lonely"],[1,2,3,4,5,6,7,8]],["m3","M.3",1,6,"Family Relationships","m3/s1/u6/",["generous","selfish","shy","outgoing","reserved","stubborn","intelligent","sensitive","considerate","reliable","confident","firefighter","fire engine","ambulance","paramedic","police officer","siren","helmet","emergency","renewable","non-renewable","solar energy","wind energy","biomass","pollute","run out","constitutional monarchy","parliament","government","prime minister","election","vote","constituency"],[1,2,3,4,5,6,7,8,9,10,11]],["m3","M.3",2,7,"An Emergency?","m3/s2/u7/",["stomach ache","earache","headache","toothache","temperature","rash","cold","sore throat","cough","lozenges","ointment","plasters","antibiotics","painkillers","cough syrup","injection","Mondayitis","contagious","middle-aged","of medium height","slim","muscular","bald","curly","pony tail","cornrows","beard","moustache","ransom","reward","witness","paramedic","stretcher","panic","rewarding"],[1,2,3,4,5,6,7,8,9,10]],["m3","M.3",2,8,"Healthy Living","m3/s2/u8/",["protein","carbohydrates","fat","fibre","vitamins","minerals","calcium","wholemeal","serving","calories","saturated fat","sodium","ingredients","colouring","flavouring","give up","skip","take up","relax","join","keep fit","exhausted","cheers","recipe","boil","peel","chop","dip","roll","mix","tablespoon","teaspoon","jar","charity"],[1,2,3,4,5,6,7,8]],["m3","M.3",2,9,"Green Living","m3/s2/u9/",["recycle","separate","recycling bank","reprocessing plant","melt","toxic","emission","release","environmentally friendly","fleece","wood","plastic","leather","glass","aluminium","wool","cotton","steel","detached house","semi-detached house","terraced house","flat","cottage","farmhouse","skyscraper","houseboat","latitude","longitude","equator","hemisphere","greenhouse effect","carbon dioxide","glacier","charity","volunteer"],[1,2,3,4,5,6,7,8,9,10,11]],["m3","M.3",2,10,"Telly Addicts","m3/s2/u10/",["quiz show","chat show","advert","news","weather forecast","sports programme","soap","TV series","documentary","telly addict","live","channel","episode","romantic novel","detective story","science fiction","historical novel","biography","autobiography","dictionary","encyclopedia","comic","manga","best seller","bookworm","keen on","mad about","fond of","ordinary","ups and downs","set in","resident","suburb","mystery"],[1,2,3,4,5,6,7,8]],["m3","M.3",2,11,"Do you believe it?","m3/s2/u11/",["ladybird","four-leaf clover","horseshoe","ladder","mirror","salt","umbrella","wishbone","touch wood","superstitious","lucky","unlucky","just in case","spill","house lizard","star sign","horoscope","midnight","footsteps","corridor","whisper","terrified","torch","scream","fool","practical joke","prank","hoax","headline"],[1,2,3,4,5,6,7,8]],["m3","M.3",2,12,"Choices","m3/s2/u12/",["Biology","Chemistry","Physics","History","Geography","Economics","Literature","Philosophy","Psychology","Computing","programme","career","entrance test","pet sitter","babysitter","shop assistant","fruit picker","lifeguard","volunteer","farmhand","dog walker","paper round","epidemic","vaccine","germ","antibiotic","hygiene","broadcaster","advertisement","licence fee","broadsheet","tabloid","headquarters"],[1,2,3,4,5,6,7,8,9,10,11]]]</script>
 <script>
-/* page change: a colour wave grows from the tap, the next page slides it away */
-(function(){
-  var root=document.documentElement, calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(root.classList.contains('ksw')) setTimeout(function(){root.classList.remove('ksw');},480);
-  addEventListener('pageshow',function(e){ if(e.persisted){ root.classList.remove('ksw'); var w=document.querySelectorAll('.ks-wave'); for(var i=0;i<w.length;i++) w[i].remove(); } });
-  if(calm) return;
-  document.addEventListener('click',function(e){
-    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
-    var a=e.target.closest&&e.target.closest('a[href]'); if(!a||a.target||a.hasAttribute('download')) return;
-    var u; try{u=new URL(a.href,location.href);}catch(x){return;}
-    if(u.origin!==location.origin||(u.pathname===location.pathname&&u.search===location.search)) return;
-    if(/\.(pdf|docx?|zip|png|jpe?g|webp)$/i.test(u.pathname)) return;
-    e.preventDefault();
-    var x=e.clientX||innerWidth/2, y=e.clientY||innerHeight/2, r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+40;
-    ['sun','blue'].forEach(function(c,i){ var d=document.createElement('i'); d.className='ks-wave '+c; d.style.cssText='left:'+x+'px;top:'+y+'px;width:'+2*r+'px;height:'+2*r+'px;animation-delay:'+i*45+'ms'; document.body.appendChild(d); });
-    try{sessionStorage.setItem('ksw','1');}catch(x){}
-    setTimeout(function(){location.href=u.href;},230);
-  });
-  /* fetch the next page as soon as the finger or mouse reaches a link, so it opens at once */
-  var seen={};
-  function warm(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a||a.target) return; var u; try{u=new URL(a.href,location.href);}catch(x){return;}
-    if(u.origin!==location.origin||u.pathname===location.pathname||seen[u.pathname]||/\.(pdf|docx?|zip|png|jpe?g|webp)$/i.test(u.pathname)) return;
-    seen[u.pathname]=1; var l=document.createElement('link'); l.rel='prefetch'; l.href=u.href; document.head.appendChild(l); }
-  document.addEventListener('pointerover',warm,{passive:true}); document.addEventListener('touchstart',warm,{passive:true}); document.addEventListener('focusin',warm);
-})();
-/* Fullscreen button: shown only when the browser and the embedding frame allow it (iPhone has no Fullscreen API) */
 (function(){
   var b=document.getElementById('fsBtn'), d=document, el=d.documentElement;
   if(!(d.fullscreenEnabled||d.webkitFullscreenEnabled)) return;
@@ -103,73 +391,125 @@
   });
   d.addEventListener('fullscreenchange',sync); d.addEventListener('webkitfullscreenchange',sync);
 })();
-/* Section tabs: picked from #plans #media #sheets in the URL (no scrolling, so an embedding Google Site does not jump) */
+
+/* Home v18: find a lesson (unit title or vocabulary word) and continue the last lesson opened in Teach mode */
 (function(){
-  var tabs=[].slice.call(document.querySelectorAll('[role=tab]')); if(!tabs.length) return;
-  var panels=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'))});
-  function show(k,save){
-    var hit=tabs.some(function(t){return t.getAttribute('data-k')===k}); if(!hit) k=tabs[0].getAttribute('data-k');
-    tabs.forEach(function(t,i){var on=t.getAttribute('data-k')===k; t.setAttribute('aria-selected',on?'true':'false'); t.classList.toggle('on',on); t.tabIndex=on?0:-1; panels[i].hidden=!on});
-    if(save&&history.replaceState) history.replaceState(null,'','#'+k);
+  var d=document,q=d.getElementById('findQ'),out=d.getElementById('findOut'),x=d.getElementById('findX'),last=d.getElementById('findLast'),D=[];
+  if(!q)return;
+  try{D=JSON.parse(d.getElementById('findData').textContent)}catch(e){}
+  function norm(s){return String(s).toLowerCase().replace(/[.,!?'’]/g,'').replace(/\s+/g,' ').trim()}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var H=D.map(function(u){return{u:u,head:norm(u[1]+' '+u[0]+' unit '+u[3]+' '+u[4]+(u[2]?' semester '+u[2]+' sem '+u[2]:'')),words:u[6].map(norm)}});
+  function run(){
+    var v=norm(q.value);x.hidden=!q.value;
+    if(!v){out.innerHTML='';return}
+    var ts=v.split(' '),res=[];
+    H.forEach(function(h){
+      var inHead=ts.every(function(t){return h.head.indexOf(t)>-1});
+      var hit=[];h.words.forEach(function(w,i){if(w===v||w.indexOf(v)===0||(v.length>2&&w.indexOf(v)>-1))hit.push(h.u[6][i])});
+      if(inHead||hit.length)res.push({u:h.u,s:(inHead?2:0)+(hit.length?1:0),hit:hit});
+    });
+    res.sort(function(a,b){return b.s-a.s});
+    if(!res.length){out.innerHTML='<p class="lf-none">No unit or word matches. Try another word, or open a class below.</p>';return}
+    var html=res.slice(0,8).map(function(r){
+      var u=r.u,ps=u[7].map(function(n){return '<a href="'+u[5]+'p'+n+'/" aria-label="Teach '+esc(u[1])+' Unit '+u[3]+' Period '+n+'">'+n+'</a>'}).join('');
+      return '<div class="lf-r"><a class="lf-u" href="'+u[5]+'"><b class="c-'+u[0]+'">'+esc(u[1])+'</b><span><strong>Unit '+u[3]+': '+esc(u[4])+'</strong>'+(r.hit.length?'<small>Words: '+esc(r.hit.slice(0,4).join(', '))+'</small>':'')+'</span></a>'+(ps?'<span class="lf-p"><i>Teach period</i>'+ps+'</span>':'')+'</div>';
+    }).join('');
+    if(res.length>8)html+='<p class="lf-none">'+(res.length-8)+' more. Keep typing to narrow the list.</p>';
+    out.innerHTML=html;
   }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(e){e.preventDefault(); show(t.getAttribute('data-k'),true)});
-    t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!n) return; var j=(i+n+tabs.length)%tabs.length; tabs[j].focus(); show(tabs[j].getAttribute('data-k'),true)});
-  });
-  window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
-  show(location.hash.slice(1));
-})();
-/* Bookshelf: the brass plate under the shelf names the book under the pointer; sealed books rattle when tapped */
-(function(){
-  var p=document.getElementById('plate'); if(!p) return; var d=p.textContent;
-  [].forEach.call(document.querySelectorAll('[data-plate]'),function(b){
-    function on(){p.textContent=b.getAttribute('data-plate'); p.classList.add('lit')}
-    function off(){p.textContent=d; p.classList.remove('lit')}
-    b.addEventListener('pointerenter',on); b.addEventListener('focus',on);
-    b.addEventListener('pointerleave',off); b.addEventListener('blur',off);
-    if(b.classList.contains('sealed')) b.addEventListener('click',function(){on(); b.classList.remove('rattle'); void b.offsetWidth; b.classList.add('rattle')});
-  });
-})();
-/* Effects: lantern light follows the mouse on dark pages; gold sparks where you tap. Off when the device asks for less motion. */
-(function(){
-  var fx=document.getElementById('fx'); if(!fx||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  var l=document.getElementById('lantern'), x=0, y=0, q=false;
-  if(l) addEventListener('pointermove',function(e){
-    if(e.pointerType!=='mouse') return; x=e.clientX; y=e.clientY;
-    if(!q){q=true; requestAnimationFrame(function(){q=false; l.style.transform='translate('+x+'px,'+y+'px)'; l.style.opacity=1})}
-  },{passive:true});
-  var st=document.getElementById('stage'), sx=0, sy=0, sq=false;
-  if(st) addEventListener('pointermove',function(e){
-    if(e.pointerType!=='mouse') return; sx=e.clientX/innerWidth*2-1; sy=e.clientY/innerHeight*2-1;
-    if(!sq){sq=true; requestAnimationFrame(function(){sq=false; st.style.setProperty('--px',sx.toFixed(3)); st.style.setProperty('--py',sy.toFixed(3))})}
-  },{passive:true});
-  addEventListener('pointerdown',function(e){
-    for(var i=0;i<9;i++){
-      var s=document.createElement('i'), a=Math.PI*2*i/9+Math.random()*.6, r=34+Math.random()*46;
-      s.className='spark'; s.style.left=e.clientX+'px'; s.style.top=e.clientY+'px';
-      s.style.setProperty('--dx',Math.cos(a)*r+'px'); s.style.setProperty('--dy',Math.sin(a)*r+'px');
-      fx.appendChild(s); setTimeout(function(n){return function(){n.remove()}}(s),700);
-    }
-  },{passive:true});
+  q.addEventListener('input',run);
+  q.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=out.querySelector('a.lf-u');if(a)location.href=a.href}if(e.key==='Escape'){q.value='';run()}});
+  x.addEventListener('click',function(){q.value='';run();q.focus()});
+  try{var L=JSON.parse(localStorage.getItem('ks-last')||'null');
+    if(L&&L.h&&/\/p\d+\/$/.test(L.h)&&L.h.charAt(0)==='/'&&L.h.charAt(1)!=='/'){last.href=L.h;last.innerHTML='<i>Continue teaching</i><span>'+esc(String(L.g||'').replace(/^([pm])(\d)$/,function(_,a,b){return a.toUpperCase()+'.'+b}))+', '+esc(L.u||'')+', Period '+esc(L.n||'')+'</span>';last.hidden=false}
+  }catch(e){}
 })();
 
-/* Home: menu (slides away on scroll down, returns on scroll up; full-screen menu on small screens), reveal on scroll */
+/* Spell-card dial: cards sit on an arch over the teacher; drag, swipe, arrow keys or the round buttons turn it. No animation loop: positions change only when it turns. */
 (function(){
-  var d=document,h=d.getElementById('head'),b=d.getElementById('menuBtn'),m=d.getElementById('menu'),ly=0;
-  function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.querySelector('.mb-t').textContent=o?'Close':'Menu';d.body.classList.toggle('menu-open',o);if(o){m.removeAttribute('inert');h.classList.remove('hide')}else m.setAttribute('inert','')}
-  b.addEventListener('click',function(){set(!m.classList.contains('open'))});
-  m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
-  d.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
-  addEventListener('resize',function(){if(innerWidth>760)set(false)});
-  addEventListener('scroll',function(){var y=scrollY;h.classList.toggle('solid',y>30);h.classList.toggle('hide',y>ly&&y>260&&!m.classList.contains('open'));ly=y},{passive:true});
-  var nav=d.querySelector('.l-nav'),ind=d.getElementById('ind'),on=nav.querySelector('.on');
-  function mv(a){ind.style.width=(a?a.offsetWidth:0)+'px';ind.style.transform='translateX('+(a?a.offsetLeft:0)+'px)';[].forEach.call(nav.querySelectorAll('a'),function(x){x.classList.toggle('hot',x===a)})}
-  [].forEach.call(nav.querySelectorAll('a'),function(a){a.addEventListener('pointerenter',function(){mv(a)});a.addEventListener('focus',function(){mv(a)});a.addEventListener('blur',function(){mv(on)})});
-  nav.addEventListener('pointerleave',function(){mv(on)});addEventListener('resize',function(){mv(on)});mv(on);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){mv(on)});
-  var rv=[].slice.call(d.querySelectorAll('[data-rv]'));
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(x){io.observe(x)})}
-  else rv.forEach(function(x){x.classList.add('in')});
+  var d=document,st=d.getElementById('stage'),dial=d.getElementById('dial'),ring=d.getElementById('ring');
+  if(!dial||!ring)return;
+  var cards=[].slice.call(ring.querySelectorAll('.spell')),n=cards.length,fT=d.getElementById('fT'),fD=d.getElementById('fD'),L=d.getElementById('turnL'),R=d.getElementById('turnR');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,pos=innerWidth>=600?3:1,G={},hov=-1;
+  try{var last=JSON.parse(localStorage.getItem('ks-last')||'null');
+    if(last&&last.h&&/^\/[^\/].*\/p\d+\/$/.test(last.h)){var tc=ring.querySelector('.s-teach');tc.href=last.h;tc.querySelector('small').textContent='Continue lesson';
+      tc.setAttribute('data-d','Continue '+String(last.g||'').replace(/^([pm])(\d)$/,function(_,a,b){return a.toUpperCase()+'.'+b})+', '+(last.u||'')+', Period '+(last.n||'')+'.')}
+  }catch(e){}
+  function geo(){
+    var w=dial.clientWidth,h=innerHeight,low=h<520&&w>h;
+    if(w>=900){G={cw:Math.max(98,Math.min(150,w*.086,h*.165)),rx:Math.min(w*.44,780),kh:Math.max(low?250:300,Math.min(540,h*.5)),step:15.6,max:82,all:1,rbk:.42,ryk:.7}}
+    else if(w>=600){G={cw:104,rx:w*.41,kh:low?220:Math.max(280,Math.min(380,h*.36)),step:low?18:21,max:80,all:0,rbk:low?1:.78,ryk:low?.36:.5}}
+    else{G={cw:Math.max(88,Math.min(104,w*.25)),rx:w*.4,kh:low?210:Math.max(230,Math.min(290,h*.32)),step:33,max:72,all:0,rbk:.92,ryk:.44}}
+    G.rb=Math.round(G.kh*G.rbk);G.ry=Math.round(G.kh*G.ryk);G.lift=G.all?Math.round(G.kh*.3+G.cw*.2):Math.round(G.cw*.34);G.dh=Math.round(G.rb+G.ry+G.lift+G.cw*.86);
+    var s=st.style;s.setProperty('--cw',G.cw+'px');s.setProperty('--kh',G.kh+'px');s.setProperty('--rb',G.rb+'px');s.setProperty('--dh',G.dh+'px');s.setProperty('--kb','20px');
+    /* equal spacing along the arch: table of arc length for 0..90 degrees, so cards never crowd at the two ends */
+    G.arc=[0];for(var k=1;k<=90;k++){var r0=(k-1)*Math.PI/180,r1=k*Math.PI/180;G.arc.push(G.arc[k-1]+Math.sqrt(Math.pow(G.rx*(Math.sin(r1)-Math.sin(r0)),2)+Math.pow(G.ry*(Math.cos(r1)-Math.cos(r0)),2)))}
+    G.gap=G.all?Math.min(G.cw*1.3,G.arc[79]/((n-1)/2)):G.cw*(w<600?1.02:1.12);
+    if(G.all)pos=(n-1)/2;else pos=Math.max(0,Math.min(n-1,Math.round(pos)));
+    st.classList.toggle('wide',!!G.all);draw();
+  }
+  function draw(){
+    var c=Math.round(pos);
+    cards.forEach(function(el,i){
+      var s=Math.abs(i-pos)*G.gap,ab=91;
+      if(s<=G.arc[90]){var lo=0,hi=90;while(hi-lo>1){var m=(lo+hi)>>1;if(G.arc[m]<s)lo=m;else hi=m}ab=lo+(s-G.arc[lo])/((G.arc[hi]-G.arc[lo])||1)}else ab=90+(s-G.arc[90])/G.gap*20;
+      var a=i<pos?-ab:ab,r=a*Math.PI/180,x=G.rx*Math.sin(r),y=-G.ry*Math.cos(r)-G.lift*Math.exp(-Math.pow((i-pos)/.62,2)),vis=ab<=G.max+1;
+      var near=1-Math.min(1,ab/G.max),sc=G.all?1:.82+.26*near,z=G.all?Math.round(ab*.6):Math.round(near*60);
+      el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,'+z+'px) rotate('+(a*.42).toFixed(1)+'deg) rotateY('+(-a*.22).toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
+      el.style.opacity=vis?(G.all?1:(.62+.38*near).toFixed(2)):0;el.style.pointerEvents=vis?'':'none';el.style.zIndex=G.all?100+Math.round(ab):100-Math.round(ab);
+      el.tabIndex=vis?0:-1;el.classList.toggle('on',!G.all&&i===c);
+    });
+    show(hov>-1?hov:(G.all?-1:c));
+    L.disabled=pos<=0;R.disabled=pos>=n-1;L.hidden=R.hidden=!!G.all;
+  }
+  var cap=fT.parentNode,capT=0,capK=null;
+  function show(i){
+    if(i===capK)return;capK=i;
+    var a,b;
+    if(i<0){a='Choose a card';b='Every card opens a part of the classroom. Point at a card to see what is inside.'}
+    else{var el=cards[i];a=el.querySelector('small').textContent==='Continue lesson'?'Teach':(/^(P|M)\./.test(el.querySelector('b').textContent)?el.querySelector('b').textContent+', ':'')+el.querySelector('small').textContent;b=el.getAttribute('data-d')}
+    clearTimeout(capT);
+    if(reduce||!fT.textContent){fT.textContent=a;fD.textContent=b;return}
+    cap.classList.add('sw');capT=setTimeout(function(){fT.textContent=a;fD.textContent=b;cap.classList.remove('sw')},180);
+  }
+  function to(p){pos=Math.max(0,Math.min(n-1,p));draw()}
+  L.addEventListener('click',function(){to(Math.round(pos)-1)});R.addEventListener('click',function(){to(Math.round(pos)+1)});
+  cards.forEach(function(el,i){
+    el.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hov=i;show(i)}});
+    el.addEventListener('pointerleave',function(){hov=-1;show(G.all?-1:Math.round(pos))});
+    el.addEventListener('focus',function(){if(!G.all&&Math.abs(i-pos)>.5)to(i);show(i)});
+    el.addEventListener('click',function(e){if(moved){e.preventDefault();return}if(el.getAttribute('data-k')==='teach'&&el.getAttribute('href')==='#find'){var q=d.getElementById('findQ');if(q)setTimeout(function(){q.focus({preventScroll:true})},reduce?0:500)}});
+    el.addEventListener('dragstart',function(e){e.preventDefault()});
+  });
+  ring.addEventListener('keydown',function(e){if(G.all)return;if(e.key==='ArrowLeft'){to(Math.round(pos)-1);cards[Math.round(pos)].focus()}if(e.key==='ArrowRight'){to(Math.round(pos)+1);cards[Math.round(pos)].focus()}});
+  var sx=0,sy=0,sp=0,down=false,moved=false,lock=0,lx=0,lt=0,vel=0;
+  dial.addEventListener('pointerdown',function(e){if(G.all||(e.pointerType==='mouse'&&e.button))return;down=true;moved=false;lock=0;sx=lx=e.clientX;sy=e.clientY;sp=pos;lt=e.timeStamp;vel=0});
+  addEventListener('pointermove',function(e){
+    if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;lock=Math.abs(dx)>Math.abs(dy)?1:2;if(lock===1){dial.classList.add('drag');moved=true}}
+    if(lock===1){var dt=e.timeStamp-lt;if(dt>0){vel=.7*vel+.3*((e.clientX-lx)/dt);lx=e.clientX;lt=e.timeStamp}pos=Math.max(-.4,Math.min(n-.6,sp-dx/G.gap));draw()}
+  },{passive:true});
+  function up(){if(!down)return;down=false;dial.classList.remove('drag');if(lock===1)to(Math.round(pos-(reduce?0:Math.max(-1,Math.min(1,vel*170/G.gap)))));setTimeout(function(){moved=false},60)}
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){var raf=0,mx=0,my=0;
+    st.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;if(!raf)raf=requestAnimationFrame(function(){raf=0;st.style.setProperty('--px',mx.toFixed(3));st.style.setProperty('--py',my.toFixed(3))})},{passive:true});
+    st.addEventListener('pointerleave',function(){st.style.setProperty('--px',0);st.style.setProperty('--py',0)});
+  }
+  cards.forEach(function(el,i){el.style.setProperty('--i',i)});
+  dial.classList.add('ready');geo();
+  setTimeout(function(){cards.forEach(function(el){el.style.animation='none'})},1700);
+  var rt=0;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(geo,120)});
+})();
+/* Units button under each arch: shows that class's unit list in one panel below the arches */
+(function(){
+  var d=document,bs=[].slice.call(d.querySelectorAll('.ubtn')),ps=[].slice.call(d.querySelectorAll('.upane'));
+  bs.forEach(function(b){b.addEventListener('click',function(){
+    var open=b.getAttribute('aria-expanded')!=='true',k=b.getAttribute('data-u'),shown=null;
+    bs.forEach(function(x){x.setAttribute('aria-expanded',x===b&&open?'true':'false')});
+    ps.forEach(function(p){p.hidden=!(open&&p.getAttribute('data-p')===k);if(!p.hidden)shown=p});
+    if(shown){var r=shown.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)shown.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  })});
 })();
 </script>
-</body>
-</html>
+</body></html>

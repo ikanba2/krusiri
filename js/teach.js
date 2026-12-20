@@ -6,6 +6,8 @@
   function add(p) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) p.appendChild(arguments[i]); return p; }
   function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(KEY + k); sessionStorage.setItem(KEY + k, v); } catch (e) { return null; } }
   function pref(k, v) { try { if (v === undefined) return localStorage.getItem('ks-teach-' + k); localStorage.setItem('ks-teach-' + k, v); } catch (e) { return null; } }
+  /* v18: remember this lesson so the Home page can offer 'Continue teaching' */
+  try { localStorage.setItem('ks-last', JSON.stringify({ h: location.pathname, g: L.grade, u: L.unit, n: L.no })); } catch (e) {}
 
   /* ---------- voice ---------- */
   var voice = null, synth = window.speechSynthesis;
