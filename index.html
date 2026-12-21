@@ -319,7 +319,7 @@ h2{font:700 clamp(28px,3vw,44px)/1.2 Mali,Sarabun,sans-serif;letter-spacing:0;co
 html.fx,html.fx body{height:100%;overflow:hidden;overscroll-behavior:none}
 html.fx .stage{height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;padding:8px 0 6px;background:#060e29}
 html.fx .stage>.st-top,html.fx .dial,html.fx .focus,html.fx .hint{flex:none}
-html.fx .dial{width:100%}
+html.fx .dial{width:100%;max-width:1760px}
 html.fx main>.wrap,html.fx body>.wrap{display:none}
 .st-tools{display:none}
 html.fx .st-tools{display:flex;gap:8px;justify-content:center;flex:none;position:relative;z-index:4}
@@ -435,13 +435,34 @@ html.fx .dial{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s ease
 .sh-choose>p.pick{margin-bottom:22px}
 @media(min-width:600px){.stage:not(.wide):not(.low) .pg-side{gap:14px 24px;padding:16px 26px 22px}.stage:not(.wide):not(.low) .pg-art{width:190px}.stage:not(.wide):not(.low) .pg-side .sh-t h2{font-size:42px}.stage:not(.wide):not(.low) .pg-name{font-size:21px}.stage:not(.wide):not(.low) .pg-side .sh-t p.pg-d{font-size:17px;margin-top:8px}.stage:not(.wide):not(.low) .pg-main{padding:0 20px 20px}.stage:not(.wide):not(.low) .pg-main .sh-body{padding:26px 22px}}
 /* v24d four pages have their own painted room and their own half-body pose of the teacher */
-.pg-bg.scene{background:linear-gradient(#060e2940,#060e2985 60%,#060e29d9),var(--bg) 18% center/cover no-repeat}
+.pg-bg.scene{background:linear-gradient(#060e29c2,#060e2999 34%,#060e29d9),var(--bg) 18% center/cover no-repeat}
 .wide .pg-bg.scene,.low .pg-bg.scene{background:linear-gradient(90deg,#060e2926,#060e2973 45%,#060e29b3),var(--bg) left center/cover no-repeat}
 .wide .pg-art.half{width:min(430px,100%,52vh);aspect-ratio:1/1}
 .wide .pg-art.half::before{display:none}
 .wide .pg-art.half img{object-fit:contain;object-position:center bottom;-webkit-mask-image:linear-gradient(#000 84%,transparent 99%);mask-image:linear-gradient(#000 84%,transparent 99%);filter:drop-shadow(0 0 26px #060e29) drop-shadow(0 0 18px color-mix(in srgb,var(--gem,#ffda88) 45%,transparent))}
 .wide .pg-side .sh-t h2,.wide .pg-name,.wide .pg-side .sh-t p.pg-d{text-shadow:0 2px 10px #060e29,0 0 22px #060e29}
 .wide .pg-bg.scene~.pg-side .sh-t,.low .pg-bg.scene~.pg-side .sh-t{padding:10px 18px 12px;border-radius:18px;background:#060e29b8;box-shadow:0 0 0 1px color-mix(in srgb,var(--gem,#ffda88) 35%,transparent),0 10px 30px #01051a99}
+/* v25 hand of cards: caption on top, teacher in the middle, cards fanned along the bottom */
+html.fx .stage>.st-top{order:-2}html.fx .focus{order:-1;margin:2px auto 0}
+html.fx .kru{transform:translate3d(-50%,0,-30px);z-index:2}
+html.fx .ready .ring{z-index:6}
+@keyframes arrive{from{opacity:0;transform:translate3d(-50%,18px,-30px)}}
+@media(hover:hover){html.fx .spell:hover .sp-in{transform:translateY(-16px) translateZ(26px) scale(1.08)}}
+html.fx .wide .focus{margin-top:clamp(10px,2.4vh,26px);width:min(560px,calc(100% - 60vw))}
+/* v25 realm scene behind the stage */
+.scn{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.scn i{position:absolute;inset:-3%;opacity:0;transition:opacity .8s ease;background:radial-gradient(60% 46% at 50% 58%,#060e2900,#060e2966),linear-gradient(#060e29c7,#060e2952 26%,#060e2938 55%,#060e29b8 80%,#060e29f5),var(--im) center/cover no-repeat;transform:translate3d(calc(var(--px,0)*-12px),calc(var(--py,0)*-7px),0)}
+.scn i.on{opacity:1}
+.stage:not(.wide):not(.low) .scn i{background-position:0 0,0 0,var(--pos,50%) center} /* tall screens: slide the picture so its landmark is in view */
+.open .scn{visibility:hidden}
+.focus .rn{font:700 14.5px/1.3 Mali,Sarabun,sans-serif;font-style:normal;color:#f6e3b4;min-height:19px}
+.focus b,.focus span,.focus .rn{text-shadow:0 1px 3px #01051a,0 0 14px #01051acc}
+@media(prefers-reduced-motion:reduce){.scn i{transition:none}}
+/* v25b landscape: half-body teacher behind the row of cards */
+html.fx .wide .kru img,html.fx .low .kru img{-webkit-mask-image:linear-gradient(#000 40%,transparent 57%);mask-image:linear-gradient(#000 40%,transparent 57%)}
+html.fx .wide .circle,html.fx .low .circle{display:none}
+html.fx .low .focus{width:min(460px,calc(100% - 410px))}
+html.fx .circle{transform:translateX(-50%) translateZ(calc(var(--kh,380px)*-.6)) rotateX(76deg)}
 /* v21 swipe hint: on phone and tablet the arch nudges twice, the round buttons glow and a small line says the cards can be swiped; all of it stops at the first turn */
 .hint{display:none;position:relative;z-index:4;align-items:center;justify-content:center;gap:12px;margin:0 auto 6px;min-height:26px;font:700 14.5px/1.2 Sarabun,sans-serif;color:var(--gold);transition:opacity .5s ease,visibility 0s}
 .ready~.hint{display:flex}.wide .hint{display:none}
@@ -494,7 +515,7 @@ html.fx .dial{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s ease
 <div class="spot" aria-hidden="true"></div>
 <div class="circle" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="kru cut" aria-hidden="true"><img src="img/adv/kru.webp?v=020b6fdc" alt="" decoding="async"></div>
-<nav class="ring" id="ring" aria-label="Menu"><a class="spell s-teach" href="#find" data-k="teach" data-d="Type a unit or a word, pick a period, and teach it on screen step by step." style="--gem:#ffe9a8"><span class="sp-in"><span class="sp-pic"><img src="img/adv/c-teach.webp?v=d8065f82" alt="" width="240" height="240" decoding="async"></span><b>Teach</b><small>Find a lesson</small></span></a><a class="spell s-p4" href="p4/" data-k="p4" data-d="8 units and 49 games, with lesson plans and worksheets." style="--gem:#fccc73"><span class="sp-in"><span class="sp-pic"><img src="img/adv/p4.webp?v=2cc6d954" alt="" width="240" height="240" decoding="async"></span><b>P.4</b><small>Primary 4</small></span></a><a class="spell s-p5" href="p5/" data-k="p5" data-d="8 units and 42 games, with lesson plans and worksheets." style="--gem:#82daca"><span class="sp-in"><span class="sp-pic"><img src="img/adv/p5.webp?v=26f16654" alt="" width="240" height="240" decoding="async"></span><b>P.5</b><small>Primary 5</small></span></a><a class="spell s-m1" href="m1/" data-k="m1" data-d="13 units and 87 games, with lesson plans and worksheets." style="--gem:#fea18a"><span class="sp-in"><span class="sp-pic"><img src="img/adv/m1.webp?v=1b08aeac" alt="" width="240" height="240" decoding="async"></span><b>M.1</b><small>Secondary 1</small></span></a><a class="spell s-m2" href="m2/" data-k="m2" data-d="12 units and 77 games, with lesson plans and worksheets." style="--gem:#b4b9fb"><span class="sp-in"><span class="sp-pic"><img src="img/adv/m2.webp?v=58c1af80" alt="" width="240" height="240" decoding="async"></span><b>M.2</b><small>Secondary 2</small></span></a><a class="spell s-m3" href="m3/" data-k="m3" data-d="12 units and 77 games, with lesson plans and worksheets." style="--gem:#a6d5fc"><span class="sp-in"><span class="sp-pic"><img src="img/adv/m3.webp?v=6f51bdb9" alt="" width="240" height="240" decoding="async"></span><b>M.3</b><small>Secondary 3</small></span></a><a class="spell s-plus" href="plus/" data-k="plus" data-d="Additional English for M.1 to M.3, 6 courses." style="--gem:#ffe9a8"><span class="sp-in"><span class="sp-pic"><img src="img/adv/plus.webp?v=56ea54f6" alt="" width="240" height="240" decoding="async"></span><b>Plus</b><small>English Plus</small></span></a><a class="spell s-games" href="games/" data-k="games" data-d="Class games for the TV or board, and practice games for a phone." style="--gem:#89e7d4"><span class="sp-in"><span class="sp-pic"><img src="img/adv/c-games.webp?v=c453572b" alt="" width="240" height="240" decoding="async"></span><b>Games</b><small>339 games</small></span></a><a class="spell s-plans" href="#classes" data-k="plans" data-d="77 unit plans in Word and PDF. Open a class, then a unit." style="--gem:#ffce79"><span class="sp-in"><span class="sp-pic"><img src="img/adv/c-plans.webp?v=6164fc5a" alt="" width="240" height="240" decoding="async"></span><b>Plans</b><small>Lesson plans</small></span></a><a class="spell s-sheets" href="#classes" data-k="sheets" data-d="620 printable worksheets. Open a class, then a unit." style="--gem:#c9b5ff"><span class="sp-in"><span class="sp-pic"><img src="img/adv/c-sheets.webp?v=31d1595e" alt="" width="240" height="240" decoding="async"></span><b>Sheets</b><small>Worksheets</small></span></a><a class="spell s-drive" href="https://drive.google.com/drive/folders/1XKAmhmnSjJNN1szqLBo0ijGZmDf7bciw" target="_blank" rel="noopener" data-k="drive" data-d="All lesson plans and worksheets in one Google Drive folder." style="--gem:#a6d5fc"><span class="sp-in"><span class="sp-pic"><img src="img/adv/c-drive.webp?v=e5f0f4e8" alt="" width="240" height="240" decoding="async"></span><b>Drive</b><small>Google Drive</small></span></a></nav>
+<nav class="ring" id="ring" aria-label="Menu"><a class="spell s-teach" href="#find" data-k="teach" data-d="Type a unit or a word, pick a period, and teach it on screen step by step." style="--gem:#ffe9a8"><span class="sp-in"><span class="sp-pic"><img src="img/adv/hb-teach.webp?v=7f3e6dee" alt="" width="240" height="240" decoding="async"></span><b>Teach</b><small>Find a lesson</small></span></a><a class="spell s-classes" href="#classes" data-k="classes" data-d="5 classes. Pick a class to see its units, lesson plans, worksheets and games." style="--gem:#ffd27a"><span class="sp-in"><span class="sp-pic"><img src="img/adv/c-teach.webp?v=d8065f82" alt="" width="240" height="240" decoding="async"></span><b>Classes</b><small>P.4 to M.3</small></span></a><a class="spell s-plus" href="plus/" data-k="plus" data-d="Additional English for M.1 to M.3, 6 courses." style="--gem:#ffe9a8"><span class="sp-in"><span class="sp-pic"><img src="img/adv/plus.webp?v=56ea54f6" alt="" width="240" height="240" decoding="async"></span><b>Plus</b><small>English Plus</small></span></a><a class="spell s-games" href="games/" data-k="games" data-d="Class games for the TV or board, and practice games for a phone." style="--gem:#89e7d4"><span class="sp-in"><span class="sp-pic"><img src="img/adv/c-games.webp?v=c453572b" alt="" width="240" height="240" decoding="async"></span><b>Games</b><small>339 games</small></span></a><a class="spell s-plans" href="#classes" data-k="plans" data-d="77 unit plans in Word and PDF. Open a class, then a unit." style="--gem:#ffce79"><span class="sp-in"><span class="sp-pic"><img src="img/adv/c-plans.webp?v=6164fc5a" alt="" width="240" height="240" decoding="async"></span><b>Plans</b><small>Lesson plans</small></span></a><a class="spell s-sheets" href="#classes" data-k="sheets" data-d="620 printable worksheets. Open a class, then a unit." style="--gem:#c9b5ff"><span class="sp-in"><span class="sp-pic"><img src="img/adv/c-sheets.webp?v=31d1595e" alt="" width="240" height="240" decoding="async"></span><b>Sheets</b><small>Worksheets</small></span></a><a class="spell s-drive" href="https://drive.google.com/drive/folders/1XKAmhmnSjJNN1szqLBo0ijGZmDf7bciw" target="_blank" rel="noopener" data-k="drive" data-d="All lesson plans and worksheets in one Google Drive folder." style="--gem:#a6d5fc"><span class="sp-in"><span class="sp-pic"><img src="img/adv/c-drive.webp?v=e5f0f4e8" alt="" width="240" height="240" decoding="async"></span><b>Drive</b><small>Google Drive</small></span></a></nav><div id="ringC" hidden><a class="spell s-p4" href="p4/" data-k="p4" data-d="8 units and 49 games, with lesson plans and worksheets." style="--gem:#fccc73"><span class="sp-in"><span class="sp-pic"><img src="img/adv/p4.webp?v=2cc6d954" alt="" width="240" height="240" decoding="async"></span><b>P.4</b><small>Primary 4</small></span></a><a class="spell s-p5" href="p5/" data-k="p5" data-d="8 units and 42 games, with lesson plans and worksheets." style="--gem:#82daca"><span class="sp-in"><span class="sp-pic"><img src="img/adv/p5.webp?v=26f16654" alt="" width="240" height="240" decoding="async"></span><b>P.5</b><small>Primary 5</small></span></a><a class="spell s-m1" href="m1/" data-k="m1" data-d="13 units and 87 games, with lesson plans and worksheets." style="--gem:#fea18a"><span class="sp-in"><span class="sp-pic"><img src="img/adv/m1.webp?v=1b08aeac" alt="" width="240" height="240" decoding="async"></span><b>M.1</b><small>Secondary 1</small></span></a><a class="spell s-m2" href="m2/" data-k="m2" data-d="12 units and 77 games, with lesson plans and worksheets." style="--gem:#b4b9fb"><span class="sp-in"><span class="sp-pic"><img src="img/adv/m2.webp?v=58c1af80" alt="" width="240" height="240" decoding="async"></span><b>M.2</b><small>Secondary 2</small></span></a><a class="spell s-m3" href="m3/" data-k="m3" data-d="12 units and 77 games, with lesson plans and worksheets." style="--gem:#a6d5fc"><span class="sp-in"><span class="sp-pic"><img src="img/adv/m3.webp?v=6f51bdb9" alt="" width="240" height="240" decoding="async"></span><b>M.3</b><small>Secondary 3</small></span></a></div>
 </div>
 <div class="focus" id="focus" aria-hidden="true"><button type="button" class="turn" id="turnL" aria-label="Previous card" tabindex="-1">‹</button>
 <p><b id="fT"></b><span id="fD"></span></p><button type="button" class="turn" id="turnR" aria-label="Next card" tabindex="-1">›</button></div>
@@ -618,19 +639,20 @@ html.fx .dial{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s ease
   }catch(e){}
   function geo(){
     var w=dial.clientWidth,h=innerHeight,low=h<520&&w>h;
-    if(w>=900&&!low){G={cw:Math.max(98,Math.min(150,w*.086,h*.165)),rx:Math.min(w*.44,780),kh:Math.max(290,Math.min(540,h*.46)),step:15.6,max:82,all:1,rbk:.42,ryk:.7}}
-    else if(w>=600){G={cw:low?76:104,rx:Math.min(w*.41,330),kh:low?Math.max(138,h*.4):Math.max(280,Math.min(380,h*.36)),step:21,max:80,all:0,hi:low,rbk:low?.42:.78,ryk:low?.7:.5}}
-    else{G={cw:Math.max(88,Math.min(104,w*.25)),rx:w*.4,kh:low?210:Math.max(230,Math.min(290,h*.32)),step:33,max:72,all:0,rbk:.92,ryk:.44}}
+    if(w>=900&&!low){G={cw:Math.max(92,Math.min(178,w*.1,h*.185)),rx:Math.min(w*.418,900),kh:Math.max(420,Math.min(1100,h*.94)),step:15.6,max:82,all:1,fan:.34,ov:.5,half:1}}
+    else if(w>=600){G={cw:low?76:122,rx:Math.min(w*.41,330),kh:low?Math.max(250,h*.82):Math.max(300,Math.min(560,h*.47)),step:21,max:80,all:0,hi:low,fan:low?.2:.34,ov:low?.5:.04,half:low}}
+    else{G={cw:Math.max(88,Math.min(104,w*.25)),rx:w*.4,kh:low?210:Math.max(230,Math.min(400,h*.42)),step:33,max:72,all:0,fan:.34,ov:.05}}
     st.classList.toggle('wide',!!G.all);st.classList.toggle('low',!!G.hi);
-    function size(){G.rb=Math.round(G.kh*G.rbk);G.ry=Math.round(G.kh*G.ryk);G.lift=G.all?Math.round(G.kh*.3+G.cw*.2):G.hi?Math.round(G.kh*.2+G.cw*.1)+48:Math.round(G.cw*.34);G.dh=Math.round(G.rb+G.ry+G.lift+G.cw*(G.hi?1.18:.86));
-      var s=st.style;s.setProperty('--cw',Math.round(G.cw)+'px');s.setProperty('--kh',Math.round(G.kh)+'px');s.setProperty('--rb',G.rb+'px');s.setProperty('--dh',G.dh+'px');s.setProperty('--kb',G.hi?'4px':'20px')}
+    function size(){ /* v25 hand of cards: the cards lie in a shallow fan along the bottom, the teacher stands above them */
+      G.rb=Math.round(G.cw*1.04);G.ry=Math.round(G.cw*G.fan);G.lift=0;G.kb=Math.round(G.rb+G.ry+G.cw*.8-G.kh*G.ov);if(!G.half)G.kb=Math.max(4,G.kb); /* landscape screens: the teacher is shown from the waist up, rising behind the cards */G.dh=G.kb+Math.round(G.kh)+6;
+      var s=st.style;s.setProperty('--cw',Math.round(G.cw)+'px');s.setProperty('--kh',Math.round(G.kh)+'px');s.setProperty('--rb',G.rb+'px');s.setProperty('--dh',G.dh+'px');s.setProperty('--kb',G.kb+'px')}
     size();
     if(sheet){ /* fixed screen: shrink the scene until wordmark, arch, caption and buttons all fit the window */
       var top=st.querySelector('.st-top'),flow=[top,dial,d.getElementById('focus'),hint,tools];
       function need(){var t=14;flow.forEach(function(el){if(!el)return;var c=getComputedStyle(el);if(c.position==='absolute'||c.display==='none')return;t+=el.offsetHeight+(parseFloat(c.marginTop)||0)+(parseFloat(c.marginBottom)||0)});return t}
       dial.style.marginTop='0px';
       for(var it=0;it<6;it++){var over=need()-st.clientHeight;if(over<=0)break;var f=Math.max(.75,1-over/G.dh);G.kh=Math.max(110,G.kh*f);if(it>1||G.kh<=110)G.cw=Math.max(68,G.cw*f);size()}
-      dial.style.marginTop=Math.max(0,Math.round((st.clientHeight-need())*.5))+'px';
+      dial.style.marginTop=Math.max(0,Math.round(st.clientHeight-need()))+'px';
       st.style.setProperty('--st',(getComputedStyle(top).position==='absolute'?10:top.offsetHeight+10)+'px');
     }
     /* equal spacing along the arch: table of arc length for 0..90 degrees, so cards never crowd at the two ends */
@@ -646,19 +668,20 @@ html.fx .dial{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s ease
       if(s<=G.arc[90]){var lo=0,hi=90;while(hi-lo>1){var m=(lo+hi)>>1;if(G.arc[m]<s)lo=m;else hi=m}ab=lo+(s-G.arc[lo])/((G.arc[hi]-G.arc[lo])||1)}else ab=90+(s-G.arc[90])/G.gap*20;
       var a=i<pos?-ab:ab,r=a*Math.PI/180,x=G.rx*Math.sin(r),y=-G.ry*Math.cos(r)-G.lift*Math.exp(-Math.pow((i-pos)/.62,2)),vis=ab<=G.max+1;
       var near=1-Math.min(1,ab/G.max),sc=G.all?1:.76+.34*near,z=G.all?Math.round(ab*.6):Math.round(near*80);
-      el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,'+z+'px) rotate('+(a*.42).toFixed(1)+'deg) rotateY('+(-a*(G.all?.22:.36)).toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
+      el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,'+z+'px) rotate('+(a*.15).toFixed(1)+'deg) rotateY('+(-a*(G.all?.22:.36)).toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
       el.style.opacity=vis?1:0;el.style.setProperty('--far',(G.all?Math.min(1,ab/G.max)*.3:Math.min(1,(1-near)*1.25)).toFixed(2));el.style.pointerEvents=vis?'':'none';el.style.zIndex=G.all?100+Math.round(ab):100-Math.round(ab);
       el.tabIndex=vis?0:-1;el.classList.toggle('on',!G.all&&i===c);
     });
     show(hov>-1?hov:(G.all?-1:c));
     L.disabled=pos<=0;R.disabled=pos>=n-1;L.hidden=R.hidden=!!G.all;
   }
-  var cap=fT.parentNode,capT=0,capK=null;
+  var cap=fT.parentNode,capT=0,capK=null,fN=null;
   function show(i){
     if(i===capK)return;capK=i;
     var a,b;
+    var rk=i<0?'':cards[i].getAttribute('data-k');scene(rk);if(fN)fN.textContent=rk?REALM[rk]||'':'';
     if(i<0){a='Choose a card';b='Every card opens a part of the classroom. Point at a card to see what is inside.'}
-    else{var el=cards[i];a=el.querySelector('small').textContent==='Continue lesson'?'Teach':(/^(P|M)\./.test(el.querySelector('b').textContent)?el.querySelector('b').textContent+', ':'')+el.querySelector('small').textContent;b=el.getAttribute('data-d')}
+    else{var el=cards[i];a=el.querySelector('small').textContent==='Continue lesson'?'Teach':(/^(P|M)\./.test(el.querySelector('b').textContent)?el.querySelector('b').textContent+', ':'')+el.querySelector('small').textContent;b=el.getAttribute('data-d');if(rk==='classes')a='Classes'}
     clearTimeout(capT);
     if(reduce||!fT.textContent){fT.textContent=a;fD.textContent=b;return}
     cap.classList.add('sw');capT=setTimeout(function(){fT.textContent=a;fD.textContent=b;cap.classList.remove('sw')},180);
@@ -695,8 +718,12 @@ html.fx .dial{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s ease
   cards.forEach(function(el,i){el.style.setProperty('--i',i)});
   /* fixed screen: every menu opens as a sheet over the scene */
   var sheet=null,veil,shT,shD,shN,shO,shB,bk,bg,pring,art,artI,relic,pick,tools=null,nodes={},cur=null,lastEl=null,hint=d.getElementById('hint');
-  var REALM={teach:'The Lantern Trail',p4:'The Maple Treehouse',p5:'The Coral Palace',m1:'The Sky Balloon',m2:'The Moon Observatory',m3:'The Ice Castle',plus:'The Storybook Town',games:'The Dice Hall',plans:'The Great Book',sheets:'The Scroll Room',drive:'The Cloud Castle',about:'The Classroom Crew'};
-  var PA={"teach": {"w": "img/adv/h-teach.webp?v=6de15625", "b": "img/adv/hb-teach.webp?v=7f3e6dee", "bg": "img/adv/bg-teach.webp?v=81fbe5c1"}, "games": {"w": "img/adv/h-games.webp?v=d7e89049", "b": "img/adv/hb-games.webp?v=f0a31ead", "bg": "img/adv/bg-games.webp?v=6fd2e41d"}, "plans": {"w": "img/adv/h-plans.webp?v=41f8a7f5", "b": "img/adv/hb-plans.webp?v=f7c7db64", "bg": "img/adv/bg-plans.webp?v=955074d3"}, "sheets": {"w": "img/adv/h-sheets.webp?v=b57fac74", "b": "img/adv/hb-sheets.webp?v=fa1d5a71", "bg": "img/adv/bg-sheets.webp?v=8e5ad30d"}};
+  var REALM={classes:'The Sky Realm',teach:'The Lantern Trail',p4:'The Maple Treehouse',p5:'The Coral Palace',m1:'The Sky Balloon',m2:'The Moon Observatory',m3:'The Ice Castle',plus:'The Storybook Town',games:'The Dice Hall',plans:'The Great Book',sheets:'The Scroll Room',drive:'The Cloud Castle',about:'The Classroom Crew'};
+  var PA={"teach": {"w": "img/adv/h-teach.webp?v=6de15625", "b": "img/adv/hb-teach.webp?v=7f3e6dee", "bg": "img/adv/bg-teach.webp?v=81fbe5c1"}, "games": {"w": "img/adv/h-games.webp?v=d7e89049", "b": "img/adv/hb-games.webp?v=f0a31ead", "bg": "img/adv/bg-games.webp?v=6fd2e41d"}, "plans": {"w": "img/adv/h-plans.webp?v=41f8a7f5", "b": "img/adv/hb-plans.webp?v=f7c7db64", "bg": "img/adv/bg-plans.webp?v=955074d3"}, "sheets": {"w": "img/adv/h-sheets.webp?v=b57fac74", "b": "img/adv/hb-sheets.webp?v=fa1d5a71", "bg": "img/adv/bg-sheets.webp?v=8e5ad30d"}},SC={"p4": "img/adv/sc-p4.webp?v=01b61906", "p5": "img/adv/sc-p5.webp?v=5f283c9b", "m1": "img/adv/sc-m1.webp?v=675806ab", "m2": "img/adv/sc-m2.webp?v=9ac885ca", "m3": "img/adv/sc-m3.webp?v=7ce0cfb0", "plus": "img/adv/sc-plus.webp?v=a380ddd3", "drive": "img/adv/sc-drive.webp?v=b485c408", "teach": "img/adv/bg-teach.webp?v=81fbe5c1", "games": "img/adv/bg-games.webp?v=6fd2e41d", "plans": "img/adv/bg-plans.webp?v=955074d3", "sheets": "img/adv/bg-sheets.webp?v=8e5ad30d"},scn=null,scI=0,scK;
+  function scene(k){ /* v25: the sky behind the teacher becomes the realm of the card in front */
+    if(!scn||k===scK)return;scK=k;var u=k&&SC[k],L2=scn.children;
+    if(!u){L2[0].classList.remove('on');L2[1].classList.remove('on');return}
+    var im=new Image();im.onload=function(){if(scK!==k)return;scI=1-scI;L2[scI].style.setProperty('--im','url("'+u+'")');L2[scI].style.setProperty('--pos',/^(m3|plus|drive)$/.test(k)?'80%':'18%');L2[scI].classList.add('on');L2[1-scI].classList.remove('on')};im.src=u}
   function mk(tag,cls,txt){var e=d.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
   function build(){
     d.documentElement.classList.add('fx');
@@ -707,17 +734,19 @@ html.fx .dial{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s ease
     nodes.teach=d.getElementById('find');
     [].forEach.call(d.querySelectorAll('.upane'),function(p){nodes[p.getAttribute('data-p')]=p});
     nodes.games=d.querySelector('#games .games');
-    var ch=mk('div','sh-choose');pick=mk('p','pick');ch.appendChild(pick);var sh=d.querySelector('.shelf.s6'),so=d.querySelector('p.soon');if(sh)ch.appendChild(sh);if(so)ch.appendChild(so);nodes.plans=nodes.sheets=ch;
+    var ch=mk('div','sh-choose');pick=mk('p','pick');ch.appendChild(pick);var sh=d.querySelector('.shelf.s6'),so=d.querySelector('p.soon');if(sh)ch.appendChild(sh);if(so)ch.appendChild(so);nodes.plans=nodes.sheets=nodes.classes=ch;
+    ch.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.portal');if(!a||cur!=='classes'||e.metaKey||e.ctrlKey||e.shiftKey)return;var k2=(a.getAttribute('data-h')||a.getAttribute('href')).replace(/\/.*$/,'');if(nodes[k2]){e.preventDefault();openPane(k2,a)}});
     var dr=mk('div','sh-note');dr.appendChild(mk('p','','Every lesson plan and worksheet is also in one Google Drive folder, sorted by class and unit. The folder opens in a new tab.'));nodes.drive=dr;
     var ab=mk('div','sh-note'),ft=d.querySelector('footer>div');if(ft)ab.appendChild(ft);nodes.about=ab;
     for(var k in nodes){if(!nodes[k]){delete nodes[k];continue}nodes[k].hidden=true;shB.appendChild(nodes[k])}
     bk.onclick=veil.onclick=function(){if(history.state&&history.state.ks)history.back();else closePane()};
+    scn=mk('div','scn');scn.appendChild(mk('i'));scn.appendChild(mk('i'));scn.setAttribute('aria-hidden','true');st.insertBefore(scn,st.querySelector('.st-top'));fN=mk('em','rn');cap.insertBefore(fN,fT);
     tools=mk('div','st-tools');var a=mk('button','','About');a.type='button';a.onclick=function(){openPane('about',a)};tools.appendChild(a);var fs=d.getElementById('fsBtn');if(fs)tools.appendChild(fs);st.appendChild(tools);
     addEventListener('popstate',function(){var k=history.state&&history.state.ks;if(k&&nodes[k])openPane(k,null,true);else if(cur)closePane()});
     d.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur)bk.onclick()});
   }
   function openPane(k,el,noPush){
-    var n=nodes[k],card=ring.querySelector('.s-'+k);if(!n)return;
+    var n=nodes[k],card=st.querySelector('.s-'+k);if(!n)return;
     for(var x in nodes)nodes[x].hidden=nodes[x]!==n;
     var b=card?card.querySelector('b').textContent:'',s=card?card.querySelector('small').textContent:'',isClass=/^[pm]\d$/.test(k),cont=k==='teach'&&s==='Continue lesson';
     shT.textContent=k==='about'?'About this site':k==='teach'?'Find a lesson':isClass?b+', '+s:k==='plus'?'English Plus':k==='plans'?'Lesson plans':k==='sheets'?'Worksheets':k==='drive'?'Google Drive':b;
@@ -727,9 +756,9 @@ html.fx .dial{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s ease
     var gem=card?card.style.getPropertyValue('--gem'):'#ffda88',ic=(card||ring.querySelector('.s-teach')).querySelector('img'),cr=d.querySelector('.crew img');
     sheet.style.setProperty('--gem',gem);pring.style.setProperty('--gem',gem);shN.textContent=REALM[k]||'';
     var who=!(isClass||k==='plus'),fly=k==='drive'||k==='about';art.className='pg-art'+(who?' who':'')+(fly?' fly':'');
-    var pa=PA[k],wd=st.classList.contains('wide');artI.src=who?(pa?(wd?pa.w:pa.b):wd?(fly&&'img/adv/kru-fly.webp?v=d4ca5590'||'img/adv/kru.webp?v=020b6fdc'):(fly&&'img/adv/kru-fly-bust.webp?v=e3f975e5'||'img/adv/kru-bust.webp?v=bef1b33e')):(ic.currentSrc||ic.src);relic.hidden=!(who&&!fly&&k!=='teach'&&!pa);art.classList.toggle('half',!!pa);bg.classList.toggle('scene',!!(pa&&pa.bg));if(!relic.hidden)relic.src=ic.currentSrc||ic.src;
-    var bu=pa&&pa.bg?pa.bg:isClass||k==='plus'?(ic&&ic.src):k==='drive'||k==='about'?'img/adv/skyrealm.webp?v=f0cbd244':'img/adv/sea.webp?v=ac4825cc';bg.style.setProperty('--bg',bu?'url("'+bu+'")':'none');
-    if(k==='plans'||k==='sheets'){pick.textContent=k==='plans'?'Pick a class to open its lesson plans':'Pick a class to open its worksheets';[].forEach.call(n.querySelectorAll('a.portal'),function(a){var h=a.getAttribute('data-h')||a.getAttribute('href');a.setAttribute('data-h',h);a.setAttribute('href',/^plus/.test(h)?h:h+'#'+k)})}
+    var pa=PA[k],wd=st.classList.contains('wide');artI.src=who?(pa?(wd?pa.w:pa.b):wd?(fly&&'img/adv/kru-fly.webp?v=d4ca5590'||'img/adv/kru.webp?v=020b6fdc'):(fly&&'img/adv/kru-fly-bust.webp?v=e3f975e5'||'img/adv/kru-bust.webp?v=bef1b33e')):(ic.currentSrc||ic.src);relic.hidden=!(who&&!fly&&k!=='teach'&&!pa);art.classList.toggle('half',!!pa);bg.classList.toggle('scene',!!(pa&&pa.bg||SC[k]));if(!relic.hidden)relic.src=ic.currentSrc||ic.src;
+    var bu=pa&&pa.bg?pa.bg:SC[k]?SC[k]:isClass||k==='plus'?(ic&&ic.src):k==='drive'||k==='about'?'img/adv/skyrealm.webp?v=f0cbd244':'img/adv/sea.webp?v=ac4825cc';bg.style.setProperty('--bg',bu?'url("'+bu+'")':'none');
+    if(k==='plans'||k==='sheets'||k==='classes'){pick.textContent=k==='plans'?'Pick a class to open its lesson plans':k==='sheets'?'Pick a class to open its worksheets':'Pick a class';[].forEach.call(n.querySelectorAll('a.portal'),function(a){var h=a.getAttribute('data-h')||a.getAttribute('href');a.setAttribute('data-h',h);a.setAttribute('href',/^plus/.test(h)||k==='classes'?h:h+'#'+k)})}
     var src=el||card,sr=st.getBoundingClientRect(),ox=sr.width/2,oy=sr.height*.42;if(src){var r=src.getBoundingClientRect();if(r.width){ox=r.left+r.width/2-sr.left;oy=r.top+r.height/2-sr.top}}
     var rr=Math.ceil(Math.sqrt(Math.pow(Math.max(ox,sr.width-ox),2)+Math.pow(Math.max(oy,sr.height-oy),2)))+30;
     [sheet,pring].forEach(function(e){e.style.setProperty('--ox',ox.toFixed(0)+'px');e.style.setProperty('--oy',oy.toFixed(0)+'px');e.style.setProperty('--r',rr+'px')});
@@ -744,7 +773,7 @@ html.fx .dial{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s ease
   build();
   dial.classList.add('ready');geo();
   addEventListener('load',geo);[].forEach.call(st.querySelectorAll('.st-top img,.kru img'),function(im){if(!im.complete)im.addEventListener('load',geo)});if(d.fonts&&d.fonts.ready)d.fonts.ready.then(geo);
-  (function(){var h=location.hash.slice(1),m={classes:'plans',find:'teach'}[h]||h;if(nodes[m])openPane(m,null,true)})();
+  (function(){var h=location.hash.slice(1),m={find:'teach'}[h]||h;if(nodes[m])openPane(m,null,true)})();
   setTimeout(function(){cards.forEach(function(el){el.style.animation='none'})},1700);
   /* swipe hint */
   var hinted=false,nT=[];
