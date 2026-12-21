@@ -23,41 +23,23 @@
   }
   function beep() { try { var C = window.AudioContext || window.webkitAudioContext, c = new C(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(0.25, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.9); o.start(); o.stop(c.currentTime + 0.9); } catch (e) { } }
 
-  /* ---------- the steps of the plan ---------- */
-  /* v16 (13 Dec 2026, the teacher asked): ONE sequence. Next walks through every page of the lesson in teaching order:
-     start > step 1 > the tools that step uses (word cards, sentences, reading, practice, game, worksheet) > step 2 > ... > end.
-     Each tool has one page, right after the first step that uses it. A tool no step names still gets a page (words and
-     sentences after the first Presentation step, the rest after the last Practice step), so nothing is hidden behind a tab. */
-  var TONES = ['warm', 'learn', 'wrap'], ART = L.art || {}, plan = [];
-  L.stages.forEach(function (st, si) { st.steps.forEach(function (s) { plan.push({ stage: st.name, si: si, tone: TONES[Math.min(si, 2)], s: s }); }); });
-  var total = plan.length, HAVE = { words: L.words.length, sents: L.sents.length, read: L.read.length, quiz: L.quiz.length, sheet: !!L.sheet };
-  var after = plan.map(function () { return []; }), seen = {};
+  /* ---------- the parts of the lesson ---------- */
+  /* v29 (21 Dec 2026, the teacher asked): no Class talk and no plan steps on screen, they made the lesson look cluttered.
+     ONE short sequence of what this lesson has: start > vocabulary > content (reading) > examples (key sentences) >
+     practice (questions, games, worksheet) > end. The steps of the plan stay in the lesson plan file. */
+  var ART = L.art || {}, HAVE = { words: L.words.length, sents: L.sents.length, read: L.read.length, quiz: L.quiz.length, sheet: !!L.sheet };
   function okTool(t) { var g = /^game:(\d+)$/.exec(t); return g ? !!L.games[+g[1]] : !!HAVE[t]; }
-  plan.forEach(function (p, n) { p.s.tools.forEach(function (t) { if (!seen[t] && okTool(t)) { seen[t] = 1; after[n].push(t); } }); });
-  if (total) {
-    var s2 = -1, e2 = -1; plan.forEach(function (p, n) { if (p.si === 1) { if (s2 < 0) s2 = n; e2 = n; } }); if (s2 < 0) { s2 = 0; e2 = total - 1; }
-    if (HAVE.words && !seen.words) { seen.words = 1; after[s2].unshift('words'); }
-    if (HAVE.sents && !seen.sents) { seen.sents = 1; var wn = -1; after.forEach(function (a, n) { if (a.indexOf('words') >= 0) wn = n; }); if (wn < 0) after[s2].unshift('sents'); else after[wn].splice(after[wn].indexOf('words') + 1, 0, 'sents'); }
-    ['read', 'quiz'].forEach(function (t) { if (HAVE[t] && !seen[t]) { seen[t] = 1; after[e2].push(t); } });
-    L.games.forEach(function (_, i) { if (!seen['game:' + i]) { seen['game:' + i] = 1; after[e2].push('game:' + i); } });
-    if (HAVE.sheet && !seen.sheet) { seen.sheet = 1; after[total - 1].push('sheet'); }
-    /* word cards come no later than the first Presentation step (a plan may first name them in the wrap-up), key sentences sit right after them */
-    ['words', 'sents'].forEach(function (t) { after.forEach(function (a, n) { var i = a.indexOf(t); if (i >= 0 && n > s2) { a.splice(i, 1); after[s2].push(t); } }); });
-    /* inside one step: learn first, then play, then check */
-    var ORD = ['words', 'sents', 'read', 'game', 'quiz', 'sheet'];
-    after.forEach(function (a) { a.sort(function (x, y) { return ORD.indexOf(x.replace(/:.*/, '')) - ORD.indexOf(y.replace(/:.*/, '')) || (x < y ? -1 : 1); }); });
-  }
+  var SECT = { words: ['Vocabulary', 'warm'], read: ['Content', 'learn'], sents: ['Examples', 'learn'], quiz: ['Practice', 'wrap'], game: ['Practice', 'wrap'], sheet: ['Practice', 'wrap'] };
+  var ORDER = ['words', 'read', 'sents', 'quiz'].filter(okTool); L.games.forEach(function (_, i) { ORDER.push('game:' + i); }); if (HAVE.sheet) ORDER.push('sheet');
+  var plan = ORDER.map(function (t) { var k = SECT[t.replace(/:.*/, '')]; return { tool: t, stage: k[0], tone: k[1] }; }), total = plan.length, after = [];
   var steps = [{ kind: 'start' }], stepAt = [];
-  plan.forEach(function (p, n) {
-    stepAt[n] = steps.length; steps.push({ kind: 'step', n: n, stage: p.stage, tone: p.tone, s: p.s });
-    after[n].forEach(function (t) { steps.push({ kind: 'tool', tool: t, n: n, stage: p.stage, tone: p.tone }); });
-  });
+  plan.forEach(function (p, n) { stepAt[n] = steps.length; steps.push({ kind: 'tool', tool: p.tool, n: n, stage: p.stage, tone: p.tone }); });
   steps.push({ kind: 'end' });
   var cur = Math.min(parseInt(store('page') || '0', 10) || 0, steps.length - 1), view = 'steps', ret = -1, notes = pref('notes') === '1';
   function viewOf(p) { return p.kind === 'tool' ? (/^game/.test(p.tool) ? 'game' : p.tool) : 'steps'; }
   function pageOf(t) { for (var i = 0; i < steps.length; i++) if (steps[i].kind === 'tool' && (steps[i].tool === t || (t === 'game' && /^game/.test(steps[i].tool)))) return i; return -1; }
   function label(t) { var g = /^game:(\d+)$/.exec(t); return g ? 'Game: ' + L.games[+g[1]].name : NAME[t]; }
-  var TOOLS = [['words', 'Words', L.words.length], ['sents', 'Sentences', L.sents.length], ['read', 'Read', L.read.length], ['quiz', 'Practice', L.quiz.length], ['game', L.games.length > 1 ? 'Games' : 'Game', L.games.length], ['sheet', 'Worksheet', !!L.sheet]].filter(function (t) { return t[2]; });
+  var TOOLS = [['words', 'Vocabulary', L.words.length], ['read', 'Content', L.read.length], ['sents', 'Examples', L.sents.length], ['quiz', 'Practice', L.quiz.length], ['game', L.games.length > 1 ? 'Games' : 'Game', L.games.length], ['sheet', 'Worksheet', !!L.sheet]].filter(function (t) { return t[2]; });
   var NAME = { words: 'Word cards', sents: 'Key sentences', read: 'Reading', quiz: 'Practice', sheet: 'Worksheet', game: 'Game' };
 
   /* ---------- frame ---------- */
@@ -70,7 +52,7 @@
   var fsB = h('button', 't-btn t-ghost t-fs', 'Fullscreen', { type: 'button' });
   var spB = h('button', 't-btn t-ghost t-speed', RATES[speed][0], { type: 'button', 'aria-label': 'Reading speed' });
   spB.onclick = function () { speed = (speed + 1) % 3; pref('speed', String(speed)); spB.textContent = RATES[speed][0]; speak('This is how fast I read.'); };
-  add(top, back, ttl, timerB, spB, notesB, document.fullscreenEnabled ? fsB : null);
+  add(top, back, ttl, spB, document.fullscreenEnabled ? fsB : null);
   var prevB = h('button', 't-btn t-ghost t-nav', '‹ Back', { type: 'button' }), nextB = h('button', 't-btn t-go t-nav', 'Next ›', { type: 'button' }), dots = h('div', 't-dots', null, { 'aria-hidden': 'true' });
   add(foot, prevB, dots, nextB);
   add(app, top, tabs, main, foot);
@@ -98,7 +80,7 @@
     var st = steps[cur]; view = viewOf(st); if (st.kind === 'step') setTimer(st.s.min); else if (st.kind !== 'tool') setTimer(0); render();
   }
   function toolBtn(t) { var b = h('button', 't-btn t-tool k-' + (/^game/.test(t) ? 'game' : t), label(t), { type: 'button' }); b.onclick = function () { show(t); }; return b; }
-  function toolHead(p) { return add(h('div', 't-meta'), add(h('span', 't-num'), h('b', null, String(p.n + 1)), document.createTextNode(' of ' + total)), h('span', 't-stage', p.stage), h('span', 't-crumb', label(p.tool))); }
+  function toolHead(p) { return add(h('div', 't-meta'), add(h('span', 't-num'), h('b', null, String(p.n + 1)), document.createTextNode(' of ' + total)), h('span', 't-stage', p.stage), label(p.tool) === p.stage ? null : h('span', 't-crumb', label(p.tool))); }
   function sayBtn(t, cls) { var b = h('button', cls || 't-say', t, { type: 'button' }); b.onclick = function () { [].forEach.call(main.querySelectorAll('.speaking'), function (x) { x.classList.remove('speaking'); }); b.classList.add('speaking'); speak(b.dataset.say || t, function () { b.classList.remove('speaking'); }); }; return b; }
 
   function vSteps() {
@@ -106,7 +88,7 @@
     if (st.kind === 'start') {
       box.classList.add('t-start');
       var txt = add(h('div', 't-start-txt'), h('p', 't-eyebrow', L.who), h('h1', 't-h1', L.title), h('p', 't-sub', L.unit));
-      var facts = h('ul', 't-facts'); [[total, total === 1 ? 'step' : 'steps'], [L.mins, 'minutes'], [L.words.length, 'words'], [L.quiz.length, 'questions']].forEach(function (f) { if (f[0]) add(facts, add(h('li'), h('b', null, String(f[0])), document.createTextNode(' ' + f[1]))); });
+      var facts = h('ul', 't-facts'); [[total, total === 1 ? 'part' : 'parts'], [L.words.length, 'words'], [L.quiz.length, 'questions']].forEach(function (f) { if (f[0]) add(facts, add(h('li'), h('b', null, String(f[0])), document.createTextNode(' ' + f[1]))); });
       add(txt, facts);
       if (L.goals.length) { var gl = h('ul', 't-goals'); L.goals.forEach(function (g) { gl.appendChild(h('li', null, g)); }); add(txt, h('h2', 't-h2', 'Today I can'), gl); }
       var sb = h('button', 't-btn t-go t-big', 'Start the lesson ›', { type: 'button' }); sb.onclick = function () { go(1); }; add(txt, sb);
@@ -240,7 +222,7 @@
     var box = h('section', 't-view'), grid = h('div', 't-games'), one = /^game:(\d+)$/.exec(steps[cur].tool || ''), list = one ? [L.games[+one[1]]] : L.games;
     if (list.length === 1) grid.classList.add('one');
     list.forEach(function (g) { var c = h('button', 't-game-card', null, { type: 'button' }); var im = h('img', null, null, { src: g.cover, alt: '', loading: 'lazy' }); im.onerror = function () { im.remove(); }; add(c, im, h('b', null, g.name), h('span', 't-btn t-go', 'Play')); c.onclick = function () { openGame(g); }; grid.appendChild(c); });
-    return add(box, add(h('div', 't-vhead'), h('h2', 't-h2', list.length > 1 ? 'Class games' : 'Class game')), grid, h('p', 't-hint', 'The game opens on top of the lesson. Close it to come back to your step.'));
+    return add(box, add(h('div', 't-vhead'), h('h2', 't-h2', list.length > 1 ? 'Class games' : 'Class game')), grid, h('p', 't-hint', 'The game opens on top of the lesson. Close it to come back to the lesson.'));
   }
   var gameEl = null;
   function openGame(g) {
@@ -265,7 +247,7 @@
     prevB.disabled = cur === 0; nextB.hidden = cur === steps.length - 1;
     var nxp = steps[cur + 1]; nextB.textContent = '';
     if (cur === 0) nextB.textContent = 'Start ›';
-    else if (ret >= 0) add(nextB, h('span', 't-nx', 'Back to step ' + (steps[ret].n + 1) + ' ›'), h('span', 't-ns', 'Back ›'));
+    else if (ret >= 0) add(nextB, h('span', 't-nx', 'Back to part ' + (steps[ret].n + 1) + ' ›'), h('span', 't-ns', 'Back ›'));
     else if (nxp && nxp.kind === 'tool') add(nextB, h('span', 't-nx', 'Next: ' + label(nxp.tool).replace(/^Game: /, 'Game, ') + ' ›'), h('span', 't-ns', 'Next ›'));
     else nextB.textContent = 'Next ›';
     var dn = dotOf(pg); [].forEach.call(dots.children, function (d, i) { d.className = i === dn ? 'on' : i < dn ? 'past' : ''; });

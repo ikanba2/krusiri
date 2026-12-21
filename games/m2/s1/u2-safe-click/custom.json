@@ -1,1 +1,1 @@
-{"acts": ["race", "cards", "order", "reader", "battle"], "labels": ["Team Race", "Word Cards", "Sentence Builder", "Read and Listen", "True or False Talk"]}
+{"acts": ["race", "cards", "memory", "order", "whack"], "labels": ["Team Race", "Word Cards", "Picture Pairs", "Sentence Builder", "Clue Pop"]}
