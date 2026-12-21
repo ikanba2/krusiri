@@ -52,8 +52,8 @@
       vs.find(function (v) { return /^en/i.test(v.lang); }) || null;
   }
   if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-  /* what the voice says: a gap ( ___ ) is said as "blank", stray symbols are dropped */
-  KS.sayable = function (text) { return String(text == null ? '' : text).replace(/[_\uFF3F]{2,}|\(\s*\)|\.{4,}/g, ' blank ').replace(/[_*#|~^<>{}\[\]\\]/g, ' ').replace(/\s*\/\s*/g, ' ').replace(/\s+/g, ' ').replace(/ ([,.?!])/g, '$1').trim(); };
+  /* what the voice says: a gap ( ___ ) is a short silent pause (the word "blank" confused the class), stray symbols are dropped */
+  KS.sayable = function (text) { return String(text == null ? '' : text).replace(/[_\uFF3F]{2,}|\(\s*\)|\.{4,}/g, ' , ').replace(/[_*#|~^<>{}\[\]\\]/g, ' ').replace(/\s*\/\s*/g, ' ').replace(/\s+/g, ' ').replace(/ ([,.?!])/g, '$1').replace(/,(\s*,)+/g, ',').replace(/^[\s,]+/, '').replace(/,\s*([.?!])/g, '$1').trim(); };
   KS.speak = function (text) {
     if (muted || !('speechSynthesis' in window)) return;
     speechSynthesis.cancel();

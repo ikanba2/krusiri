@@ -15,7 +15,7 @@
   if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; }
   /* reading speed: slow by default (the teacher asked 12 Dec 2026), the Voice button changes it */
   var RATES = [['Voice: slow', 0.66], ['Voice: very slow', 0.5], ['Voice: normal', 0.9]], speed = Math.max(0, Math.min(2, parseInt(pref('speed') || '0', 10) || 0));
-  function sayable(t) { return String(t).replace(/[_＿]{2,}|\(\s*\)|\.{4,}/g, ' blank ').replace(/[_*#|~^<>{}\[\]\\]/g, ' ').replace(/\s*\/\s*/g, ' or ').replace(/\s+/g, ' ').trim(); }
+  function sayable(t) { return String(t).replace(/[_＿]{2,}|\(\s*\)|\.{4,}/g, ' , ').replace(/[_*#|~^<>{}\[\]\\]/g, ' ').replace(/\s*\/\s*/g, ' or ').replace(/\s+/g, ' ').replace(/ ([,.?!])/g, '$1').replace(/,(\s*,)+/g, ',').replace(/^[\s,]+/, '').replace(/,\s*([.?!])/g, '$1').trim(); }
   function speak(t, done) {
     if (!synth) { if (done) setTimeout(done, 900); return; }
     synth.cancel(); var u = new SpeechSynthesisUtterance(sayable(t)); u.lang = voice ? voice.lang : 'en-GB'; if (voice) u.voice = voice; u.rate = RATES[speed][1] * (/\s/.test(String(t).trim()) ? 1 : 0.9);
