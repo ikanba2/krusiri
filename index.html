@@ -661,8 +661,10 @@ html.fx .circle{transform:translateX(-50%) translateZ(calc(var(--kh,380px)*-.6))
 (function(){
   var d=document,st=d.getElementById('stage'),dial=d.getElementById('dial'),ring=d.getElementById('ring');
   if(!dial||!ring)return;
+  /* phone: the deck opens on Classes, with a card on each side */
+  if(innerWidth<600){var cl=ring.querySelector('.s-classes'),pl=ring.querySelector('.s-plus');if(cl&&pl&&cl.compareDocumentPosition(pl)&4)cl.parentNode.insertBefore(pl,cl)}
   var cards=[].slice.call(ring.querySelectorAll('.spell')),n=cards.length,fT=d.getElementById('fT'),fD=d.getElementById('fD'),L=d.getElementById('turnL'),R=d.getElementById('turnR');
-  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,pos=innerWidth>=600?3:1,G={},hov=-1;
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,pos=innerWidth>=600?2:1,G={},hov=-1;
   try{var last=JSON.parse(localStorage.getItem('ks-last')||'null');
     if(last&&last.h&&/^\/[^\/].*\/p\d+\/$/.test(last.h)){var tc=ring.querySelector('.s-teach');tc.href=last.h;tc.querySelector('small').textContent='Continue lesson';
       tc.setAttribute('data-d','Continue '+String(last.g||'').replace(/^([pm])(\d)$/,function(_,a,b){return a.toUpperCase()+'.'+b})+', '+(last.u||'')+', Period '+(last.n||'')+'.')}
