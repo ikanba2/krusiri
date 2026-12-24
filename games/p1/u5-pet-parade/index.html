@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Pet Parade · P.1 Unit 5 · KruSiri</title>
+<meta name="description" content="Pet Parade: class game for P.1 Unit 5 My pets. Look and Choose, Word Cards, Listen and Find, Peek and Guess, Pop Up Pictures. KruSiri.">
+<meta name="theme-color" content="#fff5dc">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pet Parade">
+<link rel="apple-touch-icon" href="../../vendor/ui/icon-180.png">
+<link rel="icon" href="../../vendor/ui/logo.webp">
+<link rel="preload" href="../../vendor/fonts/Mali-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mali;font-weight:400;font-display:block;src:url(../../vendor/fonts/Mali-400.woff2) format("woff2")}
+@font-face{font-family:Mali;font-weight:600;font-display:block;src:url(../../vendor/fonts/Mali-600.woff2) format("woff2")}
+@font-face{font-family:Sarabun;font-weight:400;font-display:block;src:url(../../vendor/fonts/Sarabun-400.woff2) format("woff2")}
+@font-face{font-family:Sarabun;font-weight:700;font-display:block;src:url(../../vendor/fonts/Sarabun-700.woff2) format("woff2")}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#fff5dc}
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-touch-callout:none;
+  font-family:Mali,Sarabun,system-ui,sans-serif;color:#1b2659}
+.ks-back{position:fixed;inset:0;background:url(../../vendor/ui/bg.webp) center/cover;filter:blur(14px) saturate(1.1);transform:scale(1.08)}
+.ks-back::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.35)}
+#game{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#game canvas{display:block;border-radius:clamp(0px,1.4vmin,14px)}
+
+/* phones and tablets held upright: the game is landscape */
+#rotate{display:none;position:fixed;inset:0;z-index:20;align-items:center;justify-content:center;padding:24px;background:rgba(255,245,220,.92);text-align:center}
+#rotate .rb{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:340px;padding:28px 26px;border-radius:30px;background:#fff;box-shadow:0 12px 36px rgba(60,30,120,.18)}
+#rotate img{width:110px;height:auto;animation:ks-tilt 2.4s ease-in-out infinite}
+#rotate h2{margin:0;font-weight:600;font-size:1.6rem;line-height:1.2;color:#2f6fe4}
+#rotate p{margin:0;font-family:Sarabun,system-ui,sans-serif;font-size:1.05rem;color:#48548a}
+#rotate button{margin-top:6px;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:#dfeaff;color:#2f6fe4;font:600 1rem Mali,Sarabun,sans-serif;cursor:pointer}
+@keyframes ks-tilt{0%,30%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:700px){body:not(.rot-off) #rotate{display:flex}}
+@media (prefers-reduced-motion:reduce){#rotate img{animation:none}}
+
+/* iPhone: how to play full screen */
+#ks-ios{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(23,32,79,.55);font-family:Sarabun,system-ui,sans-serif}
+#ks-ios .kb{width:min(540px,100%);max-height:calc(100% - 8px);overflow:auto;padding:20px 22px 18px;border-radius:26px;background:#fff;box-shadow:0 0 0 4px #d6e0ff,0 14px 40px rgba(0,0,0,.3)}
+#ks-ios h3{margin:0 0 4px;font:600 1.35rem/1.25 Mali,Sarabun,sans-serif;color:#2f6fe4}
+#ks-ios p{margin:0 0 12px;font-size:1rem;line-height:1.4;color:#48548a}
+#ks-ios ol{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#ks-ios li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:#f1f5ff;font-size:1.02rem;line-height:1.35}
+#ks-ios li i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2f6fe4;color:#fff;font:600 1rem Mali,sans-serif;font-style:normal}
+#ks-ios .bt{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:14px}
+#ks-ios button,#ks-ios a{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border:0;border-radius:999px;font:600 1rem Mali,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+#ks-ios .ok{background:#2f6fe4;color:#fff}
+#ks-ios .no{background:#efedf5;color:#4a4470}
+@media (max-height:440px){#ks-ios ol{grid-template-columns:repeat(3,1fr)}#ks-ios li{flex-direction:column;text-align:center;gap:6px;font-size:.92rem}}
+</style>
+</head>
+<body>
+<div class="ks-back" aria-hidden="true"></div>
+<div id="game"></div>
+<div id="rotate" role="dialog" aria-label="Turn your device sideways">
+  <div class="rb">
+    <img src="../../vendor/ui/logo.webp" alt="" width="110" height="110">
+    <h2>Turn your device sideways</h2>
+    <p>Pet Parade plays in landscape.</p>
+    <button type="button" id="rotOff">Play anyway</button>
+  </div>
+</div>
+<script src="../../vendor/phaser-3.90.0.min.js"></script>
+<script>window.KS_DATA = {"id": "p1-u5-pet-parade", "title": "Pet Parade", "subtitle": "P.1 · Unit 5 · My pets", "unitLabel": "Unit 5", "back": "../../../p1/u5/#media", "ui": "../../vendor/ui/", "arcade": true, "cast": ["h_shibu", "h_fumiriya"], "titleBg": "p1u5_story_lucky", "acts": [{"type": "choose", "label": "Look and Choose", "sub": "What is in the picture?", "kind": "pic", "ask": "Which word is right?", "rounds": 8, "opts": ["fish", "short", "long", "cat", "dog", "bird", "hamster", "rabbit"], "items": [{"a": "fish", "k": "p1u2_fish", "say": "fish"}, {"a": "short", "k": "p1u5_short", "say": "short"}, {"a": "long", "k": "p1u5_long", "say": "long"}, {"a": "cat", "k": "p1u1_cat", "say": "cat"}, {"a": "dog", "k": "p1u1_dog", "say": "dog"}, {"a": "bird", "k": "p1u5_bird", "say": "bird"}, {"a": "hamster", "k": "p1u5_hamster", "say": "hamster"}, {"a": "rabbit", "k": "p1u5_rabbit", "say": "rabbit"}], "id": "choose0", "bg": "p1u5_story_lucky"}, {"type": "cards", "label": "Word Cards", "sub": "Look, listen and say", "words": [{"w": "cat", "k": "p1u1_cat"}, {"w": "dog", "k": "p1u1_dog"}, {"w": "bird", "k": "p1u5_bird"}, {"w": "hamster", "k": "p1u5_hamster"}, {"w": "rabbit", "k": "p1u5_rabbit"}, {"w": "fish", "k": "p1u2_fish"}, {"w": "short", "k": "p1u5_short"}, {"w": "long", "k": "p1u5_long"}], "id": "cards1", "bg": "p1u5_story_lucky"}, {"type": "choose", "label": "Listen and Find", "sub": "Listen, then tap the picture", "kind": "listen", "ask": "Which one do you hear?", "rounds": 8, "opts": ["fish", "short", "long", "cat", "dog", "bird", "hamster", "rabbit"], "optArt": {"fish": "p1u2_fish", "short": "p1u5_short", "long": "p1u5_long", "cat": "p1u1_cat", "dog": "p1u1_dog", "bird": "p1u5_bird", "hamster": "p1u5_hamster", "rabbit": "p1u5_rabbit"}, "items": [{"a": "fish", "say": "fish"}, {"a": "short", "say": "short"}, {"a": "long", "say": "long"}, {"a": "cat", "say": "cat"}, {"a": "dog", "say": "dog"}, {"a": "bird", "say": "bird"}, {"a": "hamster", "say": "hamster"}, {"a": "rabbit", "say": "rabbit"}], "id": "choose2", "bg": "p1u5_story_lucky"}, {"type": "choose", "label": "Peek and Guess", "sub": "Open the doors and guess", "kind": "tiles", "ask": "What is behind the doors?", "rounds": 8, "opts": ["fish", "short", "long", "cat", "dog", "bird", "hamster", "rabbit"], "items": [{"a": "fish", "k": "p1u2_fish", "say": "fish"}, {"a": "short", "k": "p1u5_short", "say": "short"}, {"a": "long", "k": "p1u5_long", "say": "long"}, {"a": "cat", "k": "p1u1_cat", "say": "cat"}, {"a": "dog", "k": "p1u1_dog", "say": "dog"}, {"a": "bird", "k": "p1u5_bird", "say": "bird"}, {"a": "hamster", "k": "p1u5_hamster", "say": "hamster"}, {"a": "rabbit", "k": "p1u5_rabbit", "say": "rabbit"}], "id": "choose3", "bg": "p1u5_story_lucky"}, {"type": "whack", "label": "Pop Up Pictures", "sub": "Tap the right picture", "pool": [{"w": "cat", "k": "p1u1_cat"}, {"w": "dog", "k": "p1u1_dog"}, {"w": "bird", "k": "p1u5_bird"}, {"w": "hamster", "k": "p1u5_hamster"}, {"w": "rabbit", "k": "p1u5_rabbit"}, {"w": "fish", "k": "p1u2_fish"}, {"w": "short", "k": "p1u5_short"}, {"w": "long", "k": "p1u5_long"}], "noLabel": true, "rounds": 8, "items": [{"q": "Find: cat", "a": "cat", "say": "cat"}, {"q": "Find: dog", "a": "dog", "say": "dog"}, {"q": "Find: bird", "a": "bird", "say": "bird"}, {"q": "Find: hamster", "a": "hamster", "say": "hamster"}, {"q": "Find: rabbit", "a": "rabbit", "say": "rabbit"}, {"q": "Find: fish", "a": "fish", "say": "fish"}, {"q": "Find: short", "a": "short", "say": "short"}, {"q": "Find: long", "a": "long", "say": "long"}], "id": "whack4", "bg": "p1u5_story_lucky"}], "art": {"p1u1_cat": "../../vendor/art/p1u1_cat.webp?v=427ed223", "p1u1_dog": "../../vendor/art/p1u1_dog.webp?v=13e58b0a", "p1u2_fish": "../../vendor/art/p1u2_fish.webp?v=24d4d65d", "p1u5_bird": "../../vendor/art/p1u5_bird.webp?v=a707d14e", "p1u5_hamster": "../../vendor/art/p1u5_hamster.webp?v=f7ad130b", "p1u5_long": "../../vendor/art/p1u5_long.webp?v=f0ae48b7", "p1u5_rabbit": "../../vendor/art/p1u5_rabbit.webp?v=492c3d7b", "p1u5_short": "../../vendor/art/p1u5_short.webp?v=ec88bb87"}, "bgs": {"p1u5_story_lucky": "../../vendor/bg/p1u5_story_lucky.webp?v=92e70ccb"}, "heroes": {"h_fumiriya": {"fw": 252, "fh": 300, "anims": {"idle": [0, 1, 2, 3], "run": [4, 5, 6, 7, 8, 9, 10, 11], "jump": [12, 13], "cheer": [14, 15, 16, 17, 18, 19, 20, 21], "hit": [22, 23], "throw": [24, 25, 26, 27, 28], "talk": [29, 30, 31, 32], "yes": [33, 34, 35], "walk": [36, 37, 38, 39, 40, 41, 42, 43]}, "url": "../../vendor/heroes/h_fumiriya.webp?v=720df3f0"}, "h_shibu": {"fw": 230, "fh": 300, "anims": {"idle": [0, 1, 2, 3], "run": [4, 5, 6, 7, 8, 9, 10, 11], "jump": [12, 13], "cheer": [14, 15, 16, 17, 18, 19, 20, 21], "hit": [22, 23], "throw": [24, 25, 26, 27, 28], "talk": [29, 30, 31, 32], "yes": [33, 34, 35], "walk": [36, 37, 38, 39, 40, 41, 42, 43]}, "url": "../../vendor/heroes/h_shibu.webp?v=b399dbad"}}};</script>
+<script src="../../vendor/ks-phaser.js?v=86cd7f70"></script>
+<script src="../../vendor/ks-acts.js?v=42d5f158"></script>
+<script src="../../vendor/ks-arcade.js?v=0c7192f2"></script>
+</body>
+</html>

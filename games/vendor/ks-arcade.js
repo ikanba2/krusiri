@@ -79,7 +79,7 @@
       setQ(s, (s.teams ? (s.turn ? 'Blue: ' : 'Red: ') : '') + (it.q || s.act.ask), it.say || it.q);
       s.qt.setColor(s.teams ? (s.turn ? C.blueDeep : C.redDeep) : C.ink);
       if (p.cur() !== 'walk') p.act('talk'); s.time.delayedCall(1900, function () { if (p.active && p === s.pal && p.cur() === 'talk') p.act('idle'); });
-      o.forEach(function (t, i) { var b = KS.button(s, 50 + w / 2 + i * (w + 14), 632, w, 116, t, { style: ['main', 'pink', 'teal', 'vio'][i % 4], size: 44, radius: 28, id: 'opt-' + i, fast: true, onTap: function () { s.pick(b, t); } }); b.ksOpt = t; b.ksLabel.setWordWrapWidth(w - 24, true).setAlign('center'); if (b.ksLabel.height > 100) b.ksLabel.setScale(100 / b.ksLabel.height); shrink2(b.ksLabel, w - 20); s.opts.push(b); KS.pop(s, b, 1, 240 + i * 50); });
+      o.forEach(function (t, i) { var b = KS.button(s, 50 + w / 2 + i * (w + 14), 632, w, 116, t, { style: ['main', 'pink', 'teal', 'vio'][i % 4], size: 44, radius: 28, id: 'opt-' + i, fast: true, onTap: function () { s.pick(b, t); } }); b.ksOpt = t; b.ksLabel.setWordWrapWidth(t.indexOf(' ') < 0 ? null : w - 24, true).setAlign('center'); if (b.ksLabel.height > 100) b.ksLabel.setScale(100 / b.ksLabel.height); shrink2(b.ksLabel, w - 20); s.opts.push(b); KS.pop(s, b, 1, 240 + i * 50); });
     }
     next(wait) {
       var s = this; s.seen++; var done = s.seen >= s.need;

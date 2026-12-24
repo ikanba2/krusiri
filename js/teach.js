@@ -97,7 +97,7 @@
     } else if (st.kind === 'end') {
       box.classList.add('t-end');
       if (ART.friends) add(box, h('img', 't-end-st', null, { src: ART.friends, alt: '' }));
-      add(box, h('p', 't-eyebrow', L.who), h('h1', 't-h1', 'Well done, class!'), h('p', 't-sub', 'That is the end of ' + L.title + '.'));
+      add(box, h('p', 't-eyebrow', L.who), h('h1', 't-h1', 'Well done, class!'), h('p', 't-sub', 'That is the end of ' + L.title + (/[.!?]$/.test(L.title) ? '' : '.')));
       var row = h('div', 't-row'); var gb = sayBtn('Goodbye, class. See you next time!'); add(row, gb);
       add(box, row);
       var links = h('div', 't-row');

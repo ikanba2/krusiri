@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Open House · P.2 Unit 2 · KruSiri</title>
+<meta name="description" content="Open House: class game for P.2 Unit 2 At home. Look and Choose, Word Cards, Listen and Find, Peek and Guess, Pop Up Pictures. KruSiri.">
+<meta name="theme-color" content="#fff5dc">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Open House">
+<link rel="apple-touch-icon" href="../../vendor/ui/icon-180.png">
+<link rel="icon" href="../../vendor/ui/logo.webp">
+<link rel="preload" href="../../vendor/fonts/Mali-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mali;font-weight:400;font-display:block;src:url(../../vendor/fonts/Mali-400.woff2) format("woff2")}
+@font-face{font-family:Mali;font-weight:600;font-display:block;src:url(../../vendor/fonts/Mali-600.woff2) format("woff2")}
+@font-face{font-family:Sarabun;font-weight:400;font-display:block;src:url(../../vendor/fonts/Sarabun-400.woff2) format("woff2")}
+@font-face{font-family:Sarabun;font-weight:700;font-display:block;src:url(../../vendor/fonts/Sarabun-700.woff2) format("woff2")}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#fff5dc}
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-touch-callout:none;
+  font-family:Mali,Sarabun,system-ui,sans-serif;color:#1b2659}
+.ks-back{position:fixed;inset:0;background:url(../../vendor/ui/bg.webp) center/cover;filter:blur(14px) saturate(1.1);transform:scale(1.08)}
+.ks-back::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.35)}
+#game{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#game canvas{display:block;border-radius:clamp(0px,1.4vmin,14px)}
+
+/* phones and tablets held upright: the game is landscape */
+#rotate{display:none;position:fixed;inset:0;z-index:20;align-items:center;justify-content:center;padding:24px;background:rgba(255,245,220,.92);text-align:center}
+#rotate .rb{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:340px;padding:28px 26px;border-radius:30px;background:#fff;box-shadow:0 12px 36px rgba(60,30,120,.18)}
+#rotate img{width:110px;height:auto;animation:ks-tilt 2.4s ease-in-out infinite}
+#rotate h2{margin:0;font-weight:600;font-size:1.6rem;line-height:1.2;color:#2f6fe4}
+#rotate p{margin:0;font-family:Sarabun,system-ui,sans-serif;font-size:1.05rem;color:#48548a}
+#rotate button{margin-top:6px;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:#dfeaff;color:#2f6fe4;font:600 1rem Mali,Sarabun,sans-serif;cursor:pointer}
+@keyframes ks-tilt{0%,30%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:700px){body:not(.rot-off) #rotate{display:flex}}
+@media (prefers-reduced-motion:reduce){#rotate img{animation:none}}
+
+/* iPhone: how to play full screen */
+#ks-ios{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(23,32,79,.55);font-family:Sarabun,system-ui,sans-serif}
+#ks-ios .kb{width:min(540px,100%);max-height:calc(100% - 8px);overflow:auto;padding:20px 22px 18px;border-radius:26px;background:#fff;box-shadow:0 0 0 4px #d6e0ff,0 14px 40px rgba(0,0,0,.3)}
+#ks-ios h3{margin:0 0 4px;font:600 1.35rem/1.25 Mali,Sarabun,sans-serif;color:#2f6fe4}
+#ks-ios p{margin:0 0 12px;font-size:1rem;line-height:1.4;color:#48548a}
+#ks-ios ol{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#ks-ios li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:#f1f5ff;font-size:1.02rem;line-height:1.35}
+#ks-ios li i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2f6fe4;color:#fff;font:600 1rem Mali,sans-serif;font-style:normal}
+#ks-ios .bt{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:14px}
+#ks-ios button,#ks-ios a{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border:0;border-radius:999px;font:600 1rem Mali,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+#ks-ios .ok{background:#2f6fe4;color:#fff}
+#ks-ios .no{background:#efedf5;color:#4a4470}
+@media (max-height:440px){#ks-ios ol{grid-template-columns:repeat(3,1fr)}#ks-ios li{flex-direction:column;text-align:center;gap:6px;font-size:.92rem}}
+</style>
+</head>
+<body>
+<div class="ks-back" aria-hidden="true"></div>
+<div id="game"></div>
+<div id="rotate" role="dialog" aria-label="Turn your device sideways">
+  <div class="rb">
+    <img src="../../vendor/ui/logo.webp" alt="" width="110" height="110">
+    <h2>Turn your device sideways</h2>
+    <p>Open House plays in landscape.</p>
+    <button type="button" id="rotOff">Play anyway</button>
+  </div>
+</div>
+<script src="../../vendor/phaser-3.90.0.min.js"></script>
+<script>window.KS_DATA = {"id": "p2-u2-open-house", "title": "Open House", "subtitle": "P.2 · Unit 2 · At home", "unitLabel": "Unit 2", "back": "../../../p2/u2/#media", "ui": "../../vendor/ui/", "arcade": true, "cast": ["h_shino", "h_hairf"], "titleBg": "p2u2_story_house", "acts": [{"type": "choose", "label": "Look and Choose", "sub": "What is in the picture?", "kind": "pic", "ask": "Which word is right?", "rounds": 8, "opts": ["dining room", "kitchen", "bathroom", "bedroom", "ten", "hen", "pen", "living room"], "items": [{"a": "dining room", "k": "p2u2_dining_room", "say": "dining room"}, {"a": "kitchen", "k": "m1u3_kitchen", "say": "kitchen"}, {"a": "bathroom", "k": "m1u3_bathroom", "say": "bathroom"}, {"a": "bedroom", "k": "m1u3_bedroom", "say": "bedroom"}, {"a": "ten", "k": "p2u2_ten", "say": "ten"}, {"a": "hen", "k": "p2u2_hen", "say": "hen"}, {"a": "pen", "k": "m1u0_pen", "say": "pen"}, {"a": "living room", "k": "p2u2_living_room", "say": "living room"}], "id": "choose0", "bg": "p2u2_story_house"}, {"type": "cards", "label": "Word Cards", "sub": "Look, listen and say", "words": [{"w": "living room", "k": "p2u2_living_room"}, {"w": "dining room", "k": "p2u2_dining_room"}, {"w": "kitchen", "k": "m1u3_kitchen"}, {"w": "bathroom", "k": "m1u3_bathroom"}, {"w": "bedroom", "k": "m1u3_bedroom"}, {"w": "ten", "k": "p2u2_ten"}, {"w": "hen", "k": "p2u2_hen"}, {"w": "pen", "k": "m1u0_pen"}, {"w": "men", "k": "p2u2_men"}], "id": "cards1", "bg": "p2u2_story_house"}, {"type": "choose", "label": "Listen and Find", "sub": "Listen, then tap the picture", "kind": "listen", "ask": "Which one do you hear?", "rounds": 8, "opts": ["dining room", "kitchen", "bathroom", "bedroom", "ten", "hen", "pen", "living room"], "optArt": {"dining room": "p2u2_dining_room", "kitchen": "m1u3_kitchen", "bathroom": "m1u3_bathroom", "bedroom": "m1u3_bedroom", "ten": "p2u2_ten", "hen": "p2u2_hen", "pen": "m1u0_pen", "living room": "p2u2_living_room"}, "items": [{"a": "dining room", "say": "dining room"}, {"a": "kitchen", "say": "kitchen"}, {"a": "bathroom", "say": "bathroom"}, {"a": "bedroom", "say": "bedroom"}, {"a": "ten", "say": "ten"}, {"a": "hen", "say": "hen"}, {"a": "pen", "say": "pen"}, {"a": "living room", "say": "living room"}], "id": "choose2", "bg": "p2u2_story_house"}, {"type": "choose", "label": "Peek and Guess", "sub": "Open the doors and guess", "kind": "tiles", "ask": "What is behind the doors?", "rounds": 8, "opts": ["dining room", "kitchen", "bathroom", "bedroom", "ten", "hen", "pen", "living room"], "items": [{"a": "dining room", "k": "p2u2_dining_room", "say": "dining room"}, {"a": "kitchen", "k": "m1u3_kitchen", "say": "kitchen"}, {"a": "bathroom", "k": "m1u3_bathroom", "say": "bathroom"}, {"a": "bedroom", "k": "m1u3_bedroom", "say": "bedroom"}, {"a": "ten", "k": "p2u2_ten", "say": "ten"}, {"a": "hen", "k": "p2u2_hen", "say": "hen"}, {"a": "pen", "k": "m1u0_pen", "say": "pen"}, {"a": "living room", "k": "p2u2_living_room", "say": "living room"}], "id": "choose3", "bg": "p2u2_story_house"}, {"type": "whack", "label": "Pop Up Pictures", "sub": "Tap the right picture", "pool": [{"w": "living room", "k": "p2u2_living_room"}, {"w": "dining room", "k": "p2u2_dining_room"}, {"w": "kitchen", "k": "m1u3_kitchen"}, {"w": "bathroom", "k": "m1u3_bathroom"}, {"w": "bedroom", "k": "m1u3_bedroom"}, {"w": "ten", "k": "p2u2_ten"}, {"w": "hen", "k": "p2u2_hen"}, {"w": "pen", "k": "m1u0_pen"}], "noLabel": true, "rounds": 8, "items": [{"q": "Find: living room", "a": "living room", "say": "living room"}, {"q": "Find: dining room", "a": "dining room", "say": "dining room"}, {"q": "Find: kitchen", "a": "kitchen", "say": "kitchen"}, {"q": "Find: bathroom", "a": "bathroom", "say": "bathroom"}, {"q": "Find: bedroom", "a": "bedroom", "say": "bedroom"}, {"q": "Find: ten", "a": "ten", "say": "ten"}, {"q": "Find: hen", "a": "hen", "say": "hen"}, {"q": "Find: pen", "a": "pen", "say": "pen"}], "id": "whack4", "bg": "p2u2_story_house"}], "art": {"m1u0_pen": "../../vendor/art/m1u0_pen.webp?v=547fa294", "m1u3_bathroom": "../../vendor/art/m1u3_bathroom.webp?v=4fcaab5c", "m1u3_bedroom": "../../vendor/art/m1u3_bedroom.webp?v=6d067a66", "m1u3_kitchen": "../../vendor/art/m1u3_kitchen.webp?v=8bebc39a", "p2u2_dining_room": "../../vendor/art/p2u2_dining_room.webp?v=454118f5", "p2u2_hen": "../../vendor/art/p2u2_hen.webp?v=a19acf78", "p2u2_living_room": "../../vendor/art/p2u2_living_room.webp?v=60121fbd", "p2u2_men": "../../vendor/art/p2u2_men.webp?v=5115d8a2", "p2u2_ten": "../../vendor/art/p2u2_ten.webp?v=7f845fea"}, "bgs": {"p2u2_story_house": "../../vendor/bg/p2u2_story_house.webp?v=0e162d52"}, "heroes": {"h_hairf": {"fw": 234, "fh": 300, "anims": {"idle": [0, 1, 2, 3], "run": [4, 5, 6, 7, 8, 9, 10, 11], "jump": [12, 13], "cheer": [14, 15, 16, 17, 18, 19, 20, 21], "hit": [22, 23], "throw": [24, 25, 26, 27, 28], "talk": [29, 30, 31, 32], "yes": [33, 34, 35], "walk": [36, 37, 38, 39, 40, 41, 42, 43]}, "url": "../../vendor/heroes/h_hairf.webp?v=60e6883f"}, "h_shino": {"fw": 233, "fh": 300, "anims": {"idle": [0, 1, 2, 3], "run": [4, 5, 6, 7, 8, 9, 10, 11], "jump": [12, 13], "cheer": [14, 15, 16, 17, 18, 19, 20, 21], "hit": [22, 23], "throw": [24, 25, 26, 27, 28], "talk": [29, 30, 31, 32], "yes": [33, 34, 35], "walk": [36, 37, 38, 39, 40, 41, 42, 43]}, "url": "../../vendor/heroes/h_shino.webp?v=68113b9f"}}};</script>
+<script src="../../vendor/ks-phaser.js?v=86cd7f70"></script>
+<script src="../../vendor/ks-acts.js?v=42d5f158"></script>
+<script src="../../vendor/ks-arcade.js?v=0c7192f2"></script>
+</body>
+</html>

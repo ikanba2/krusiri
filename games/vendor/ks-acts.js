@@ -196,7 +196,7 @@
         if (picOpt) {
           var key = a.optArt[o], im = s.add.image(0, -18, s.textures.exists('b-' + key) ? 'b-' + key : A(key)); fit(im, p[2] - 24, p[3] - 74); b.add(im);
           var t = s.add.text(0, p[3] / 2 - 30, o, { fontFamily: KS.HF, fontSize: '28px', fontStyle: '600', color: C.ink, resolution: 2 }).setOrigin(0.5); shrink(t, p[2] - 20); b.add(t); b.ksLabel = t;
-        } else { b.ksLabel.setWordWrapWidth(p[2] - 36, true).setAlign('center'); if (b.ksLabel.height > p[3] - 20) b.ksLabel.setScale((p[3] - 20) / b.ksLabel.height); shrink2(b.ksLabel, p[2] - 30); }
+        } else { b.ksLabel.setWordWrapWidth(o.indexOf(' ') < 0 ? null : p[2] - 36, true).setAlign('center'); if (b.ksLabel.height > p[3] - 20) b.ksLabel.setScale((p[3] - 20) / b.ksLabel.height); shrink2(b.ksLabel, p[2] - 30); }
         b.ksOpt = o; s.opts.push(b); KS.pop(s, b, 1, 260 + i * 60);
       });
       KS.sfx('swish'); if (k === 'listen' || a.speak) s.time.delayedCall(350, function () { KS.speak(s.sayText); });
@@ -208,7 +208,7 @@
         var b = KS.button(s, x0 + (i % n + 0.5) * w, y0 + (Math.floor(i / n) + 0.5) * w, w - 4, w - 4, String(i + 1), { style: STYLES[i % 4], size: 35, radius: 14, id: 'tile-' + i, onTap: function () { s.used++; KS.sfx('pop'); b.setVisible(false); b.setEnabled(false); } });
         s.extra.push(b);
       })(i);
-      fit(s.pic, 340, 340); s.pic.setY(y0 + w * 1.5); s.clue.setVisible(false);
+      fit(s.pic, 340, 340); s.pic.setY(y0 + w * 1.5); s.clue.setVisible(false); s.ask.setY(y0 + w * 3 + 30);
     }
     missing(it) {   // five pictures, then one goes away
       var s = this, ks = it.set, cells = [];
@@ -376,10 +376,12 @@
     constructor() { super('Reader'); }
     create() {
       var s = this, a = s.act, T = s.T = a.text; back(s); bar(s); s.cur = -1; s.playing = false; s.lines = [];
-      var pw = has(s, a.k) ? 800 : 1160; KS.panel(s, 60, 100, pw, 500, { radius: 36, alpha: 0.96, id: 'page' });
+      var sc = a.scene && s.textures.exists('b-' + a.scene) ? 'b-' + a.scene : null;   // the story picture beside the text
+      var pw = sc ? (T.length > 9 ? 760 : 640) : has(s, a.k) ? 800 : 1160; KS.panel(s, 60, 100, pw, 500, { radius: 36, alpha: 0.96, id: 'page' });
+      if (sc) { var cw = 1140 - pw; KS.panel(s, 80 + pw, 100, cw, 500, { radius: 36, alpha: 0.96, id: 'pic-card' }); cw -= 28; var im2 = s.add.image(1220 - 14 - cw / 2, 350, sc), z = Math.max(cw / im2.width, 472 / im2.height); im2.setScale(z).setCrop((im2.width - cw / z) / 2, (im2.height - 472 / z) / 2, cw / z, 472 / z); }
       if (has(s, a.k)) { KS.panel(s, 880, 100, 340, 500, { radius: 36, alpha: 0.96, id: 'pic-card' }); var im = s.add.image(1050, 350, A(a.k)); fit(im, 300, 440); }
       else if (a.pic && s.textures.exists('b-' + a.pic)) { /* scene picture is the background */ }
-      var size = T.length > 9 ? 34 : T.length > 7 ? 38 : 42, y = 128, lh;
+      var size = T.length > 9 ? 34 : T.length > 7 ? 38 : sc ? 44 : 42, y = 128, lh;
       var mk = function () { s.lines.forEach(function (l) { l.destroy(); }); s.lines = []; y = 128; T.forEach(function (t, i) {
         var l = s.add.text(92, y, t, { fontFamily: KS.BF, fontSize: size + 'px', fontStyle: '400', color: C.ink, resolution: 2, wordWrap: { width: pw - 64, useAdvancedWrap: true }, padding: { x: 6, y: 1 } }).setInteractive({ useHandCursor: true });
         l.on('pointerdown', function () { s.stop(); s.read(i, false); }); KS.reg(s, 'text', 'line-' + i, l); s.lines.push(l); y += l.height; }); };

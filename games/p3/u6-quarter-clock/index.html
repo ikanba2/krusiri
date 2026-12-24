@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Quarter Clock · P.3 Unit 6 · KruSiri</title>
+<meta name="description" content="Quarter Clock: class game for P.3 Unit 6 Playtime. Picture Pairs, Word Run, Word Cards, Pop Up Pictures, Sentence Builder. KruSiri.">
+<meta name="theme-color" content="#fff5dc">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Quarter Clock">
+<link rel="apple-touch-icon" href="../../vendor/ui/icon-180.png">
+<link rel="icon" href="../../vendor/ui/logo.webp">
+<link rel="preload" href="../../vendor/fonts/Mali-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mali;font-weight:400;font-display:block;src:url(../../vendor/fonts/Mali-400.woff2) format("woff2")}
+@font-face{font-family:Mali;font-weight:600;font-display:block;src:url(../../vendor/fonts/Mali-600.woff2) format("woff2")}
+@font-face{font-family:Sarabun;font-weight:400;font-display:block;src:url(../../vendor/fonts/Sarabun-400.woff2) format("woff2")}
+@font-face{font-family:Sarabun;font-weight:700;font-display:block;src:url(../../vendor/fonts/Sarabun-700.woff2) format("woff2")}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#fff5dc}
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-touch-callout:none;
+  font-family:Mali,Sarabun,system-ui,sans-serif;color:#1b2659}
+.ks-back{position:fixed;inset:0;background:url(../../vendor/ui/bg.webp) center/cover;filter:blur(14px) saturate(1.1);transform:scale(1.08)}
+.ks-back::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.35)}
+#game{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#game canvas{display:block;border-radius:clamp(0px,1.4vmin,14px)}
+
+/* phones and tablets held upright: the game is landscape */
+#rotate{display:none;position:fixed;inset:0;z-index:20;align-items:center;justify-content:center;padding:24px;background:rgba(255,245,220,.92);text-align:center}
+#rotate .rb{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:340px;padding:28px 26px;border-radius:30px;background:#fff;box-shadow:0 12px 36px rgba(60,30,120,.18)}
+#rotate img{width:110px;height:auto;animation:ks-tilt 2.4s ease-in-out infinite}
+#rotate h2{margin:0;font-weight:600;font-size:1.6rem;line-height:1.2;color:#2f6fe4}
+#rotate p{margin:0;font-family:Sarabun,system-ui,sans-serif;font-size:1.05rem;color:#48548a}
+#rotate button{margin-top:6px;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:#dfeaff;color:#2f6fe4;font:600 1rem Mali,Sarabun,sans-serif;cursor:pointer}
+@keyframes ks-tilt{0%,30%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:700px){body:not(.rot-off) #rotate{display:flex}}
+@media (prefers-reduced-motion:reduce){#rotate img{animation:none}}
+
+/* iPhone: how to play full screen */
+#ks-ios{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(23,32,79,.55);font-family:Sarabun,system-ui,sans-serif}
+#ks-ios .kb{width:min(540px,100%);max-height:calc(100% - 8px);overflow:auto;padding:20px 22px 18px;border-radius:26px;background:#fff;box-shadow:0 0 0 4px #d6e0ff,0 14px 40px rgba(0,0,0,.3)}
+#ks-ios h3{margin:0 0 4px;font:600 1.35rem/1.25 Mali,Sarabun,sans-serif;color:#2f6fe4}
+#ks-ios p{margin:0 0 12px;font-size:1rem;line-height:1.4;color:#48548a}
+#ks-ios ol{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#ks-ios li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:#f1f5ff;font-size:1.02rem;line-height:1.35}
+#ks-ios li i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2f6fe4;color:#fff;font:600 1rem Mali,sans-serif;font-style:normal}
+#ks-ios .bt{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:14px}
+#ks-ios button,#ks-ios a{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border:0;border-radius:999px;font:600 1rem Mali,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+#ks-ios .ok{background:#2f6fe4;color:#fff}
+#ks-ios .no{background:#efedf5;color:#4a4470}
+@media (max-height:440px){#ks-ios ol{grid-template-columns:repeat(3,1fr)}#ks-ios li{flex-direction:column;text-align:center;gap:6px;font-size:.92rem}}
+</style>
+</head>
+<body>
+<div class="ks-back" aria-hidden="true"></div>
+<div id="game"></div>
+<div id="rotate" role="dialog" aria-label="Turn your device sideways">
+  <div class="rb">
+    <img src="../../vendor/ui/logo.webp" alt="" width="110" height="110">
+    <h2>Turn your device sideways</h2>
+    <p>Quarter Clock plays in landscape.</p>
+    <button type="button" id="rotOff">Play anyway</button>
+  </div>
+</div>
+<script src="../../vendor/phaser-3.90.0.min.js"></script>
+<script>window.KS_DATA = {"id": "p3-u6-quarter-clock", "title": "Quarter Clock", "subtitle": "P.3 · Unit 6 · Playtime", "unitLabel": "Unit 6", "back": "../../../p3/u6/#media", "ui": "../../vendor/ui/", "arcade": true, "cast": ["h_hairf", "h_shibu"], "titleBg": "p3u6_story_surprise", "acts": [{"type": "memory", "label": "Picture Pairs", "sub": "Find the picture and the word", "noLabel": true, "n": 6, "pairs": [[{"w": "fishing", "k": "p3u6_fishing"}, "fishing"], [{"w": "cooking", "k": "m1u10_cooking"}, "cooking"], [{"w": "dancing", "k": "p2u6_dancing"}, "dancing"], [{"w": "reading", "k": "p3u6_reading"}, "reading"], [{"w": "taking photos", "k": "p3u6_photos"}, "taking photos"], [{"w": "playing the guitar", "k": "m1u8_guitar"}, "playing the guitar"], [{"w": "playing chess", "k": "p3u6_chess"}, "playing chess"], [{"w": "playing badminton", "k": "m1u8_play_badminton"}, "playing badminton"]], "id": "memory0", "bg": "p3u6_story_surprise"}, {"type": "run", "label": "Word Run", "sub": "Run to the right answer", "items": [{"q": "Is Mei dancing? No, she ___.", "a": "isn’t", "opts": ["isn’t", "is"]}, {"q": "What’s he doing?", "a": "He’s fishing.", "opts": ["He’s fishing.", "He’s nine.", "He’s tall."]}, {"q": "Is she dancing?", "a": "Yes, she is.", "opts": ["Yes, she is.", "Yes, he is.", "Yes, she does."]}, {"q": "2.30 is ___.", "a": "half past two", "opts": ["half past two", "quarter past two", "quarter to two"]}, {"q": "Mei is playing ___ piano.", "a": "the", "opts": ["the", "a", "in"]}, {"q": "Which word sounds like sheep?", "a": "seat", "opts": ["seat", "sit", "pig"]}], "rounds": 6, "id": "run1", "bg": "p3u6_story_surprise"}, {"type": "cards", "label": "Word Cards", "sub": "Look, listen and say", "words": [{"w": "fishing", "k": "p3u6_fishing"}, {"w": "cooking", "k": "m1u10_cooking"}, {"w": "dancing", "k": "p2u6_dancing"}, {"w": "reading", "k": "p3u6_reading"}, {"w": "taking photos", "k": "p3u6_photos"}, {"w": "playing the guitar", "k": "m1u8_guitar"}], "id": "cards2", "bg": "p3u6_story_surprise"}, {"type": "whack", "label": "Pop Up Pictures", "sub": "Tap the right picture", "pool": [{"w": "fishing", "k": "p3u6_fishing"}, {"w": "cooking", "k": "m1u10_cooking"}, {"w": "dancing", "k": "p2u6_dancing"}, {"w": "reading", "k": "p3u6_reading"}, {"w": "taking photos", "k": "p3u6_photos"}, {"w": "playing the guitar", "k": "m1u8_guitar"}, {"w": "playing chess", "k": "p3u6_chess"}, {"w": "playing badminton", "k": "m1u8_play_badminton"}], "noLabel": true, "rounds": 8, "items": [{"q": "Find: fishing", "a": "fishing", "say": "fishing"}, {"q": "Find: cooking", "a": "cooking", "say": "cooking"}, {"q": "Find: dancing", "a": "dancing", "say": "dancing"}, {"q": "Find: reading", "a": "reading", "say": "reading"}, {"q": "Find: taking photos", "a": "taking photos", "say": "taking photos"}, {"q": "Find: playing the guitar", "a": "playing the guitar", "say": "playing the guitar"}, {"q": "Find: playing chess", "a": "playing chess", "say": "playing chess"}, {"q": "Find: playing badminton", "a": "playing badminton", "say": "playing badminton"}], "id": "whack3", "bg": "p3u6_story_surprise"}, {"type": "order", "label": "Sentence Builder", "sub": "Put the words in order", "sentences": ["It’s half past nine.", "It’s quarter past two.", "It’s quarter to five."], "id": "order4", "bg": "p3u6_story_surprise"}], "art": {"m1u10_cooking": "../../vendor/art/m1u10_cooking.webp?v=30eb73a2", "m1u8_guitar": "../../vendor/art/m1u8_guitar.webp?v=f3fda3c7", "m1u8_play_badminton": "../../vendor/art/m1u8_play_badminton.webp?v=32e5e14a", "p2u6_dancing": "../../vendor/art/p2u6_dancing.webp?v=4bce8dc9", "p3u6_chess": "../../vendor/art/p3u6_chess.webp?v=1cb73d52", "p3u6_fishing": "../../vendor/art/p3u6_fishing.webp?v=681609ca", "p3u6_photos": "../../vendor/art/p3u6_photos.webp?v=360a5356", "p3u6_reading": "../../vendor/art/p3u6_reading.webp?v=7f0287df"}, "bgs": {"p3u6_story_surprise": "../../vendor/bg/p3u6_story_surprise.webp?v=851e4365"}, "heroes": {"h_hairf": {"fw": 234, "fh": 300, "anims": {"idle": [0, 1, 2, 3], "run": [4, 5, 6, 7, 8, 9, 10, 11], "jump": [12, 13], "cheer": [14, 15, 16, 17, 18, 19, 20, 21], "hit": [22, 23], "throw": [24, 25, 26, 27, 28], "talk": [29, 30, 31, 32], "yes": [33, 34, 35], "walk": [36, 37, 38, 39, 40, 41, 42, 43]}, "url": "../../vendor/heroes/h_hairf.webp?v=60e6883f"}, "h_shibu": {"fw": 230, "fh": 300, "anims": {"idle": [0, 1, 2, 3], "run": [4, 5, 6, 7, 8, 9, 10, 11], "jump": [12, 13], "cheer": [14, 15, 16, 17, 18, 19, 20, 21], "hit": [22, 23], "throw": [24, 25, 26, 27, 28], "talk": [29, 30, 31, 32], "yes": [33, 34, 35], "walk": [36, 37, 38, 39, 40, 41, 42, 43]}, "url": "../../vendor/heroes/h_shibu.webp?v=b399dbad"}}};</script>
+<script src="../../vendor/ks-phaser.js?v=86cd7f70"></script>
+<script src="../../vendor/ks-acts.js?v=42d5f158"></script>
+<script src="../../vendor/ks-arcade.js?v=0c7192f2"></script>
+</body>
+</html>

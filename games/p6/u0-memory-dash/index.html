@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Memory Dash · P.6 Unit 0 · KruSiri</title>
+<meta name="description" content="Memory Dash: class game for P.6 Unit 0 Can you remember?. Catch and Sort, Team Race, Word Cards, Picture Pairs, Sentence Builder. KruSiri.">
+<meta name="theme-color" content="#fff5dc">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Memory Dash">
+<link rel="apple-touch-icon" href="../../vendor/ui/icon-180.png">
+<link rel="icon" href="../../vendor/ui/logo.webp">
+<link rel="preload" href="../../vendor/fonts/Mali-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mali;font-weight:400;font-display:block;src:url(../../vendor/fonts/Mali-400.woff2) format("woff2")}
+@font-face{font-family:Mali;font-weight:600;font-display:block;src:url(../../vendor/fonts/Mali-600.woff2) format("woff2")}
+@font-face{font-family:Sarabun;font-weight:400;font-display:block;src:url(../../vendor/fonts/Sarabun-400.woff2) format("woff2")}
+@font-face{font-family:Sarabun;font-weight:700;font-display:block;src:url(../../vendor/fonts/Sarabun-700.woff2) format("woff2")}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#fff5dc}
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-touch-callout:none;
+  font-family:Mali,Sarabun,system-ui,sans-serif;color:#1b2659}
+.ks-back{position:fixed;inset:0;background:url(../../vendor/ui/bg.webp) center/cover;filter:blur(14px) saturate(1.1);transform:scale(1.08)}
+.ks-back::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.35)}
+#game{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#game canvas{display:block;border-radius:clamp(0px,1.4vmin,14px)}
+
+/* phones and tablets held upright: the game is landscape */
+#rotate{display:none;position:fixed;inset:0;z-index:20;align-items:center;justify-content:center;padding:24px;background:rgba(255,245,220,.92);text-align:center}
+#rotate .rb{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:340px;padding:28px 26px;border-radius:30px;background:#fff;box-shadow:0 12px 36px rgba(60,30,120,.18)}
+#rotate img{width:110px;height:auto;animation:ks-tilt 2.4s ease-in-out infinite}
+#rotate h2{margin:0;font-weight:600;font-size:1.6rem;line-height:1.2;color:#2f6fe4}
+#rotate p{margin:0;font-family:Sarabun,system-ui,sans-serif;font-size:1.05rem;color:#48548a}
+#rotate button{margin-top:6px;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:#dfeaff;color:#2f6fe4;font:600 1rem Mali,Sarabun,sans-serif;cursor:pointer}
+@keyframes ks-tilt{0%,30%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:700px){body:not(.rot-off) #rotate{display:flex}}
+@media (prefers-reduced-motion:reduce){#rotate img{animation:none}}
+
+/* iPhone: how to play full screen */
+#ks-ios{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(23,32,79,.55);font-family:Sarabun,system-ui,sans-serif}
+#ks-ios .kb{width:min(540px,100%);max-height:calc(100% - 8px);overflow:auto;padding:20px 22px 18px;border-radius:26px;background:#fff;box-shadow:0 0 0 4px #d6e0ff,0 14px 40px rgba(0,0,0,.3)}
+#ks-ios h3{margin:0 0 4px;font:600 1.35rem/1.25 Mali,Sarabun,sans-serif;color:#2f6fe4}
+#ks-ios p{margin:0 0 12px;font-size:1rem;line-height:1.4;color:#48548a}
+#ks-ios ol{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#ks-ios li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:#f1f5ff;font-size:1.02rem;line-height:1.35}
+#ks-ios li i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2f6fe4;color:#fff;font:600 1rem Mali,sans-serif;font-style:normal}
+#ks-ios .bt{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:14px}
+#ks-ios button,#ks-ios a{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border:0;border-radius:999px;font:600 1rem Mali,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+#ks-ios .ok{background:#2f6fe4;color:#fff}
+#ks-ios .no{background:#efedf5;color:#4a4470}
+@media (max-height:440px){#ks-ios ol{grid-template-columns:repeat(3,1fr)}#ks-ios li{flex-direction:column;text-align:center;gap:6px;font-size:.92rem}}
+</style>
+</head>
+<body>
+<div class="ks-back" aria-hidden="true"></div>
+<div id="game"></div>
+<div id="rotate" role="dialog" aria-label="Turn your device sideways">
+  <div class="rb">
+    <img src="../../vendor/ui/logo.webp" alt="" width="110" height="110">
+    <h2>Turn your device sideways</h2>
+    <p>Memory Dash plays in landscape.</p>
+    <button type="button" id="rotOff">Play anyway</button>
+  </div>
+</div>
+<script src="../../vendor/phaser-3.90.0.min.js"></script>
+<script>window.KS_DATA = {"id": "p6-u0-memory-dash", "title": "Memory Dash", "subtitle": "P.6 · Unit 0 · Can you remember?", "unitLabel": "Unit 0", "back": "../../../p6/u0/#media", "ui": "../../vendor/ui/", "arcade": true, "cast": ["h_fumiriya", "h_rubin"], "titleBg": "place_playground", "acts": [{"type": "catch", "label": "Catch and Sort", "sub": "Catch the words for: Places", "rule": "Catch the words for: Places", "say": "Catch the words for Places", "goal": 8, "good": [{"w": "airport", "k": "p5u2_airport"}, {"w": "bank", "k": "p4u5_bank"}, {"w": "hospital", "k": "p5u2_hospital"}, {"w": "market", "k": "p6u0_market"}, {"w": "post office", "k": "m3u2_post_office"}], "bad": [{"w": "maths", "k": "subj_maths"}, {"w": "science", "k": "subj_science"}, {"w": "art", "k": "subj_art"}, {"w": "P.E.", "k": "subj_pe", "say": "P. E."}, {"w": "tiger", "k": "p4u4_tiger"}, {"w": "eagle", "k": "p5u4_eagle"}, {"w": "elephant", "k": "p5u4_elephant"}, {"w": "pilot", "k": "p5u2_pilot"}, {"w": "reporter", "k": "p5u2_reporter"}], "id": "catch0", "bg": "place_playground"}, {"type": "race", "label": "Team Race", "sub": "Red and Blue race", "items": [{"q": "___ your book.", "a": "Open", "opts": ["Open", "Stand"]}, {"q": "___ carefully.", "a": "Listen", "opts": ["Listen", "Raise"]}, {"q": "___ your hand.", "a": "Raise", "opts": ["Raise", "Line"]}, {"q": "I ___ at the bank.", "a": "was", "opts": ["was", "were"]}, {"q": "They ___ happy.", "a": "were", "opts": ["were", "was"]}, {"q": "___ you at school?", "a": "Were", "opts": ["Were", "Was"]}, {"q": "Tom: ___ were you at ten o’clock yesterday?", "a": "Where", "opts": ["Where", "fun", "mum", "Yes", "market", "Who"]}, {"q": "Mei: I was at the ___.", "a": "market", "opts": ["market", "fun", "mum", "Where", "Yes", "Who"]}], "rounds": 8, "id": "race1", "bg": "place_playground"}, {"type": "cards", "label": "Word Cards", "sub": "Look, listen and say", "words": [{"w": "maths", "k": "subj_maths"}, {"w": "science", "k": "subj_science"}, {"w": "art", "k": "subj_art"}, {"w": "P.E.", "k": "subj_pe", "say": "P. E."}, {"w": "tiger", "k": "p4u4_tiger"}, {"w": "eagle", "k": "p5u4_eagle"}, {"w": "elephant", "k": "p5u4_elephant"}, {"w": "airport", "k": "p5u2_airport"}, {"w": "bank", "k": "p4u5_bank"}, {"w": "hospital", "k": "p5u2_hospital"}], "id": "cards2", "bg": "place_playground"}, {"type": "memory", "label": "Picture Pairs", "sub": "Find the picture and the word", "noLabel": true, "n": 6, "pairs": [[{"w": "maths", "k": "subj_maths"}, "maths"], [{"w": "science", "k": "subj_science"}, "science"], [{"w": "art", "k": "subj_art"}, "art"], [{"w": "P.E.", "k": "subj_pe", "say": "P. E."}, "P.E."], [{"w": "tiger", "k": "p4u4_tiger"}, "tiger"], [{"w": "eagle", "k": "p5u4_eagle"}, "eagle"], [{"w": "elephant", "k": "p5u4_elephant"}, "elephant"], [{"w": "airport", "k": "p5u2_airport"}, "airport"]], "id": "memory3", "bg": "place_playground"}, {"type": "order", "label": "Sentence Builder", "sub": "Put the words in order", "sentences": ["Open your book.", "Raise your hand.", "Look at the picture.", "Point to the word.", "Read after me."], "id": "order4", "bg": "place_playground"}], "art": {"m3u2_post_office": "../../vendor/art/m3u2_post_office.webp?v=40f909c1", "p4u4_tiger": "../../vendor/art/p4u4_tiger.webp?v=5264794f", "p4u5_bank": "../../vendor/art/p4u5_bank.webp?v=242c0261", "p5u2_airport": "../../vendor/art/p5u2_airport.webp?v=19d6c1df", "p5u2_hospital": "../../vendor/art/p5u2_hospital.webp?v=e68de7c4", "p5u2_pilot": "../../vendor/art/p5u2_pilot.webp?v=54c82fda", "p5u2_reporter": "../../vendor/art/p5u2_reporter.webp?v=d88f1054", "p5u4_eagle": "../../vendor/art/p5u4_eagle.webp?v=09289b37", "p5u4_elephant": "../../vendor/art/p5u4_elephant.webp?v=90bb6f8d", "p6u0_market": "../../vendor/art/p6u0_market.webp?v=9886cd70", "subj_art": "../../vendor/art/subj_art.webp?v=da26142f", "subj_maths": "../../vendor/art/subj_maths.webp?v=11b42512", "subj_pe": "../../vendor/art/subj_pe.webp?v=3c482595", "subj_science": "../../vendor/art/subj_science.webp?v=587932e3"}, "bgs": {"place_playground": "../../vendor/bg/place_playground.webp?v=d3e5390d"}, "heroes": {"h_fumiriya": {"fw": 252, "fh": 300, "anims": {"idle": [0, 1, 2, 3], "run": [4, 5, 6, 7, 8, 9, 10, 11], "jump": [12, 13], "cheer": [14, 15, 16, 17, 18, 19, 20, 21], "hit": [22, 23], "throw": [24, 25, 26, 27, 28], "talk": [29, 30, 31, 32], "yes": [33, 34, 35], "walk": [36, 37, 38, 39, 40, 41, 42, 43]}, "url": "../../vendor/heroes/h_fumiriya.webp?v=720df3f0"}, "h_rubin": {"fw": 236, "fh": 300, "anims": {"idle": [0, 1, 2, 3], "run": [4, 5, 6, 7, 8, 9, 10, 11], "jump": [12, 13], "cheer": [14, 15, 16, 17, 18, 19, 20, 21], "hit": [22, 23], "throw": [24, 25, 26, 27, 28], "talk": [29, 30, 31, 32], "yes": [33, 34, 35], "walk": [36, 37, 38, 39, 40, 41, 42, 43]}, "url": "../../vendor/heroes/h_rubin.webp?v=41e1d77a"}}};</script>
+<script src="../../vendor/ks-phaser.js?v=86cd7f70"></script>
+<script src="../../vendor/ks-acts.js?v=42d5f158"></script>
+<script src="../../vendor/ks-arcade.js?v=0c7192f2"></script>
+</body>
+</html>

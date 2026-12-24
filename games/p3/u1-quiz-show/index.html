@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Quiz Show · P.3 Unit 1 · KruSiri</title>
+<meta name="description" content="Quiz Show: class game for P.3 Unit 1 Back to school again. Team Talk, Friend Chat, Read and Listen, True or False Talk, Peek and Guess. KruSiri.">
+<meta name="theme-color" content="#fff5dc">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Quiz Show">
+<link rel="apple-touch-icon" href="../../vendor/ui/icon-180.png">
+<link rel="icon" href="../../vendor/ui/logo.webp">
+<link rel="preload" href="../../vendor/fonts/Mali-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mali;font-weight:400;font-display:block;src:url(../../vendor/fonts/Mali-400.woff2) format("woff2")}
+@font-face{font-family:Mali;font-weight:600;font-display:block;src:url(../../vendor/fonts/Mali-600.woff2) format("woff2")}
+@font-face{font-family:Sarabun;font-weight:400;font-display:block;src:url(../../vendor/fonts/Sarabun-400.woff2) format("woff2")}
+@font-face{font-family:Sarabun;font-weight:700;font-display:block;src:url(../../vendor/fonts/Sarabun-700.woff2) format("woff2")}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#fff5dc}
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-touch-callout:none;
+  font-family:Mali,Sarabun,system-ui,sans-serif;color:#1b2659}
+.ks-back{position:fixed;inset:0;background:url(../../vendor/ui/bg.webp) center/cover;filter:blur(14px) saturate(1.1);transform:scale(1.08)}
+.ks-back::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.35)}
+#game{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#game canvas{display:block;border-radius:clamp(0px,1.4vmin,14px)}
+
+/* phones and tablets held upright: the game is landscape */
+#rotate{display:none;position:fixed;inset:0;z-index:20;align-items:center;justify-content:center;padding:24px;background:rgba(255,245,220,.92);text-align:center}
+#rotate .rb{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:340px;padding:28px 26px;border-radius:30px;background:#fff;box-shadow:0 12px 36px rgba(60,30,120,.18)}
+#rotate img{width:110px;height:auto;animation:ks-tilt 2.4s ease-in-out infinite}
+#rotate h2{margin:0;font-weight:600;font-size:1.6rem;line-height:1.2;color:#2f6fe4}
+#rotate p{margin:0;font-family:Sarabun,system-ui,sans-serif;font-size:1.05rem;color:#48548a}
+#rotate button{margin-top:6px;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:#dfeaff;color:#2f6fe4;font:600 1rem Mali,Sarabun,sans-serif;cursor:pointer}
+@keyframes ks-tilt{0%,30%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:700px){body:not(.rot-off) #rotate{display:flex}}
+@media (prefers-reduced-motion:reduce){#rotate img{animation:none}}
+
+/* iPhone: how to play full screen */
+#ks-ios{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(23,32,79,.55);font-family:Sarabun,system-ui,sans-serif}
+#ks-ios .kb{width:min(540px,100%);max-height:calc(100% - 8px);overflow:auto;padding:20px 22px 18px;border-radius:26px;background:#fff;box-shadow:0 0 0 4px #d6e0ff,0 14px 40px rgba(0,0,0,.3)}
+#ks-ios h3{margin:0 0 4px;font:600 1.35rem/1.25 Mali,Sarabun,sans-serif;color:#2f6fe4}
+#ks-ios p{margin:0 0 12px;font-size:1rem;line-height:1.4;color:#48548a}
+#ks-ios ol{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#ks-ios li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:#f1f5ff;font-size:1.02rem;line-height:1.35}
+#ks-ios li i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2f6fe4;color:#fff;font:600 1rem Mali,sans-serif;font-style:normal}
+#ks-ios .bt{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:14px}
+#ks-ios button,#ks-ios a{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border:0;border-radius:999px;font:600 1rem Mali,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+#ks-ios .ok{background:#2f6fe4;color:#fff}
+#ks-ios .no{background:#efedf5;color:#4a4470}
+@media (max-height:440px){#ks-ios ol{grid-template-columns:repeat(3,1fr)}#ks-ios li{flex-direction:column;text-align:center;gap:6px;font-size:.92rem}}
+</style>
+</head>
+<body>
+<div class="ks-back" aria-hidden="true"></div>
+<div id="game"></div>
+<div id="rotate" role="dialog" aria-label="Turn your device sideways">
+  <div class="rb">
+    <img src="../../vendor/ui/logo.webp" alt="" width="110" height="110">
+    <h2>Turn your device sideways</h2>
+    <p>Quiz Show plays in landscape.</p>
+    <button type="button" id="rotOff">Play anyway</button>
+  </div>
+</div>
+<script src="../../vendor/phaser-3.90.0.min.js"></script>
+<script>window.KS_DATA = {"id": "p3-u1-quiz-show", "title": "Quiz Show", "subtitle": "P.3 · Unit 1 · Back to school again", "unitLabel": "Unit 1", "back": "../../../p3/u1/#media", "ui": "../../vendor/ui/", "arcade": true, "cast": ["h_shibu", "h_fumiriya"], "titleBg": "p3u1_story_clock", "acts": [{"type": "battle", "label": "Team Talk", "sub": "Red and Blue take turns to answer", "items": [{"q": "I ___ breakfast at seven o’clock.", "a": "have", "opts": ["have", "go", "get"]}, {"q": "I go to bed ___ nine o’clock.", "a": "at", "opts": ["at", "in", "on"]}, {"q": "Which word starts like goat?", "a": "girl", "opts": ["girl", "key", "cat"]}, {"q": "I go ___ at four o’clock.", "a": "home", "opts": ["home", "to home", "at home"]}, {"q": "Good morning! I ___ up at six o’clock.", "a": "get", "opts": ["get", "have", "go"]}, {"q": "Where are you from?", "a": "I’m from China.", "opts": ["I’m from China.", "I’m fine.", "I’m nine."]}, {"q": "What’s the time, please?", "a": "It’s two o’clock.", "opts": ["It’s two o’clock.", "It’s a clock.", "It’s Sunday."]}], "rounds": 6, "mode": "teams", "id": "battle0", "bg": "p3u1_story_clock", "pals": ["h_shino"]}, {"type": "battle", "label": "Friend Chat", "sub": "Answer your friends", "items": [{"q": "What’s the time, please?", "a": "It’s two o’clock.", "opts": ["It’s two o’clock.", "It’s a clock.", "It’s Sunday."]}, {"q": "Where are you from?", "a": "I’m from China.", "opts": ["I’m from China.", "I’m fine.", "I’m nine."]}, {"q": "Good morning! I ___ up at six o’clock.", "a": "get", "opts": ["get", "have", "go"]}, {"q": "I go ___ at four o’clock.", "a": "home", "opts": ["home", "to home", "at home"]}, {"q": "Which word starts like goat?", "a": "girl", "opts": ["girl", "key", "cat"]}, {"q": "I go to bed ___ nine o’clock.", "a": "at", "opts": ["at", "in", "on"]}, {"q": "I ___ breakfast at seven o’clock.", "a": "have", "opts": ["have", "go", "get"]}], "rounds": 7, "id": "battle1", "bg": "p3u1_story_clock", "pals": ["h_hairf", "h_hairm"]}, {"type": "reader", "label": "Read and Listen", "sub": "Listen and read", "text": ["It’s six o’clock. Tom gets up.", "He has breakfast at seven o’clock.", "He goes to school at eight o’clock with Lucky.", "The gate is closed.", "Where are my friends? Woof, woof!", "Lucky is happy. Oh, no! It’s Sunday.", "There is no school today!"], "k": null, "scene": "p3u1_story_clock", "bg": "p3u1_story_clock", "quiz": 3, "id": "reader2"}, {"type": "battle", "label": "True or False Talk", "sub": "Tell your friend: true or false?", "opts": ["True", "False"], "fixed": true, "items": [{"q": "Tom gets up at six o’clock.", "a": "True"}, {"q": "Tom has breakfast at eight o’clock.", "a": "False"}, {"q": "The gate is open.", "a": "False"}, {"q": "It’s Sunday.", "a": "True"}], "id": "battle3", "bg": "p3u1_story_clock", "pals": ["h_vivi", "h_hairf"]}, {"type": "choose", "label": "Peek and Guess", "sub": "Open the doors and guess", "kind": "tiles", "ask": "What is behind the doors?", "rounds": 8, "opts": ["Japan", "Spain", "India", "Thailand", "the United Kingdom", "China", "get up", "have breakfast"], "items": [{"a": "Japan", "k": "p5u2_flag_japan", "say": "Japan"}, {"a": "Spain", "k": "p3u1_flag_spain", "say": "Spain"}, {"a": "India", "k": "p3u1_flag_india", "say": "India"}, {"a": "Thailand", "k": "p5u2_flag_thailand", "say": "Thailand"}, {"a": "the United Kingdom", "k": "p3u1_flag_uk", "say": "the United Kingdom"}, {"a": "China", "k": "p5u2_flag_china", "say": "China"}, {"a": "get up", "k": "rt_get_up", "say": "get up"}, {"a": "have breakfast", "k": "rt_breakfast", "say": "have breakfast"}], "id": "choose4", "bg": "p3u1_story_clock"}], "art": {"p3u1_flag_india": "../../vendor/art/p3u1_flag_india.webp?v=222ec483", "p3u1_flag_spain": "../../vendor/art/p3u1_flag_spain.webp?v=272e3741", "p3u1_flag_uk": "../../vendor/art/p3u1_flag_uk.webp?v=a3e0f775", "p5u2_flag_china": "../../vendor/art/p5u2_flag_china.webp?v=47ef21fd", "p5u2_flag_japan": "../../vendor/art/p5u2_flag_japan.webp?v=67468d36", "p5u2_flag_thailand": "../../vendor/art/p5u2_flag_thailand.webp?v=064bb07b", "rt_breakfast": "../../vendor/art/rt_breakfast.webp?v=c0d4914d", "rt_get_up": "../../vendor/art/rt_get_up.webp?v=fb7d0be9"}, "bgs": {"p3u1_story_clock": "../../vendor/bg/p3u1_story_clock.webp?v=10ac9323"}, "heroes": {"h_fumiriya": {"fw": 252, "fh": 300, "anims": {"idle": [0, 1, 2, 3], "run": [4, 5, 6, 7, 8, 9, 10, 11], "jump": [12, 13], "cheer": [14, 15, 16, 17, 18, 19, 20, 21], "hit": [22, 23], "throw": [24, 25, 26, 27, 28], "talk": [29, 30, 31, 32], "yes": [33, 34, 35], "walk": [36, 37, 38, 39, 40, 41, 42, 43]}, "url": "../../vendor/heroes/h_fumiriya.webp?v=720df3f0"}, "h_hairf": {"fw": 234, "fh": 300, "anims": {"idle": [0, 1, 2, 3], "run": [4, 5, 6, 7, 8, 9, 10, 11], "jump": [12, 13], "cheer": [14, 15, 16, 17, 18, 19, 20, 21], "hit": [22, 23], "throw": [24, 25, 26, 27, 28], "talk": [29, 30, 31, 32], "yes": [33, 34, 35], "walk": [36, 37, 38, 39, 40, 41, 42, 43]}, "url": "../../vendor/heroes/h_hairf.webp?v=60e6883f"}, "h_hairm": {"fw": 235, "fh": 300, "anims": {"idle": [0, 1, 2, 3], "run": [4, 5, 6, 7, 8, 9, 10, 11], "jump": [12, 13], "cheer": [14, 15, 16, 17, 18, 19, 20, 21], "hit": [22, 23], "throw": [24, 25, 26, 27, 28], "talk": [29, 30, 31, 32], "yes": [33, 34, 35], "walk": [36, 37, 38, 39, 40, 41, 42, 43]}, "url": "../../vendor/heroes/h_hairm.webp?v=5c6b3395"}, "h_shibu": {"fw": 230, "fh": 300, "anims": {"idle": [0, 1, 2, 3], "run": [4, 5, 6, 7, 8, 9, 10, 11], "jump": [12, 13], "cheer": [14, 15, 16, 17, 18, 19, 20, 21], "hit": [22, 23], "throw": [24, 25, 26, 27, 28], "talk": [29, 30, 31, 32], "yes": [33, 34, 35], "walk": [36, 37, 38, 39, 40, 41, 42, 43]}, "url": "../../vendor/heroes/h_shibu.webp?v=b399dbad"}, "h_shino": {"fw": 233, "fh": 300, "anims": {"idle": [0, 1, 2, 3], "run": [4, 5, 6, 7, 8, 9, 10, 11], "jump": [12, 13], "cheer": [14, 15, 16, 17, 18, 19, 20, 21], "hit": [22, 23], "throw": [24, 25, 26, 27, 28], "talk": [29, 30, 31, 32], "yes": [33, 34, 35], "walk": [36, 37, 38, 39, 40, 41, 42, 43]}, "url": "../../vendor/heroes/h_shino.webp?v=68113b9f"}, "h_vivi": {"fw": 238, "fh": 300, "anims": {"idle": [0, 1, 2, 3], "run": [4, 5, 6, 7, 8, 9, 10, 11], "jump": [12, 13], "cheer": [14, 15, 16, 17, 18, 19, 20, 21], "hit": [22, 23], "throw": [24, 25, 26, 27, 28], "talk": [29, 30, 31, 32], "yes": [33, 34, 35], "walk": [36, 37, 38, 39, 40, 41, 42, 43]}, "url": "../../vendor/heroes/h_vivi.webp?v=f3505e5b"}}};</script>
+<script src="../../vendor/ks-phaser.js?v=86cd7f70"></script>
+<script src="../../vendor/ks-acts.js?v=42d5f158"></script>
+<script src="../../vendor/ks-arcade.js?v=0c7192f2"></script>
+</body>
+</html>
