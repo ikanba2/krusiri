@@ -380,3 +380,11 @@ body.teach{margin:0;font-family:var(--f);color:var(--ink);background:var(--bg);o
 
 /* v20 (20 Dec 2026) top bar in the site's navy and gold; the lesson itself stays bright for the classroom TV */
 .t-top{background:linear-gradient(100deg,#16245a,#0a1440);box-shadow:0 5px 0 #f2c14e,0 22px 28px -22px rgba(23,32,79,.8)}
+
+/* v30: white text on these fills passes 4.5:1 */
+.t-go{background:var(--t2);box-shadow:0 5px 0 #0d2c78,0 16px 22px -16px rgba(23,32,79,.8)}
+.t-app[data-tone=quiz] .t-go{background:var(--t1);box-shadow:0 5px 0 var(--t2)}
+.t-facts li:nth-child(2),.t-opt.c1,.t-say:nth-child(4n+2){background:#c93a2c}
+.t-facts li:nth-child(3),.t-opt.c2,.t-say:nth-child(4n+3){background:#0a7d71}
+@media (max-width:760px){.t-top{flex-wrap:nowrap}.t-top>:nth-child(2){flex:1;min-width:0}.t-top .t-btn{white-space:nowrap}}
+@media (max-width:760px){.t-title{overflow:hidden}.t-title b,.t-title small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.t-top .t-btn{padding:0 11px}}
